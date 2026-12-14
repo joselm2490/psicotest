@@ -80,7 +80,7 @@
                 Ventas (IPV/DISC)
               </button>
               <button type="button" onclick="setTelemetryPreset('analitico')" id="preset-analitico" class="preset-btn rounded px-2.5 py-1 text-slate-300 transition-colors hover:text-white">
-                Analítico (Raven)
+                Personalidad (16PF-5)
               </button>
             </div>
           </div>
@@ -288,7 +288,7 @@
                 </li>
                 <li class="flex items-start gap-2">
                   <span class="font-mono font-bold text-cobalt">04.</span>
-                  <span>Su agilidad mental, lógica y resolución de problemas (<strong>Raven, Dominó, Wonderlic, Terman-Merrill</strong>).</span>
+                  <span>Su ajuste vocacional y motivacional al puesto (<strong>RIASEC / Holland</strong>).</span>
                 </li>
               </ul>
             </div>
@@ -517,7 +517,7 @@
 
         <div id="empty-search-state" class="hidden px-4 py-12 text-center">
           <p class="font-sans text-sm font-bold text-ink">Sin coincidencias en la batería psicométrica.</p>
-          <p class="mt-1 text-xs text-slate-500">Prueba buscando por nombre o categoría (Otis, Big Five, Cleaver, DISC, Raven, 16PF).</p>
+          <p class="mt-1 text-xs text-slate-500">Prueba buscando por nombre o categoría (Big Five, RIASEC, Cleaver, DISC, 16PF, IPV).</p>
         </div>
       </div>
 
@@ -623,13 +623,13 @@
       summary: 'Alta receptividad interpersonal (R), agresividad comercial (A) y tolerancia al rechazo.',
     },
     analitico: {
-      title: 'Raven SPM & Dominó: Factor G',
-      badge: 'RANGO V',
+      title: '16PF-5 & Big Five: Rasgos Globales',
+      badge: 'Q3+ / C+',
       tCurve: [64, 44, 76, 94],
       lCurve: [68, 42, 78, 96],
       disc: [64, 42, 76, 95],
       percentile: 'P95 · Decatipo 9',
-      summary: 'Abstracción lógica no verbal superior, precisión sistemática y consistencia por serie.',
+      summary: 'Alto autocontrol, estabilidad emocional y apertura intelectual con estilos de respuesta válidos.',
     },
   };
 

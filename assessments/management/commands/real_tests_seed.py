@@ -699,8 +699,5 @@ def _seed_ipv():
 
 
 def seed_extended_assessments() -> None:
-    from .cognitive_tests_seed import seed_cognitive_tests
-
-    Assessment.objects.filter(category=Assessment.Category.PROJECTIVE).delete()
+    Assessment.objects.exclude(category=Assessment.Category.PERSONALITY).delete()
     seed_personality_tests()
-    seed_cognitive_tests()

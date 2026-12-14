@@ -10,11 +10,10 @@ class Command(BaseCommand):
 
     @transaction.atomic
     def handle(self, *args, **options):
-        self._seed_otis()
         self._seed_big_five()
         self._seed_riasec()
         seed_extended_assessments()
-        self.stdout.write(self.style.SUCCESS('Se cargaron correctamente los 3 tests psicológicos.'))
+        self.stdout.write(self.style.SUCCESS('Se cargaron correctamente los tests de personalidad y conducta.'))
 
     def _seed_otis(self):
         Assessment.objects.filter(slug='ci').update(slug='otis')

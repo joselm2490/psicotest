@@ -24,25 +24,22 @@ class AssessmentsFlowTests(TestCase):
         self.assertContains(response, 'Explorador de Intereses Vocacionales (O*NET Interest Profiler · RIASEC)')
         self.assertContains(response, 'Test Conductual DISC')
 
-    def test_iq_test_submission_and_scoring(self):
-        iq = Assessment.objects.get(slug='otis')
+    def test_big_five_guest_submission_and_scoring(self):
+        big_five = Assessment.objects.get(slug='personalidad')
         post_data = {'guest_name': 'José', 'duration_seconds': '120'}
-        for question in iq.questions.prefetch_related('choices'):
-            correct_choice = question.choices.get(is_correct=True)
-            post_data[f'question_{question.id}'] = str(correct_choice.id)
+        for question in big_five.questions.all():
+            post_data[f'question_{question.id}'] = '1' if question.is_reversed else '5'
 
         response = self.client.post(
-            reverse('assessments:take_assessment', args=[iq.slug]),
+            reverse('assessments:take_assessment', args=[big_five.slug]),
             data=post_data,
         )
-        attempt = TestAttempt.objects.get(assessment=iq)
+        attempt = TestAttempt.objects.get(assessment=big_five)
         self.assertRedirects(
             response,
             reverse('assessments:attempt_result', args=[attempt.id]),
         )
-        self.assertEqual(attempt.results_payload['estimated_iq'], 140)
-        self.assertEqual(attempt.results_payload['correct_count'], 12)
-        self.assertEqual(attempt.summary_code, 'Muy superior')
+        self.assertEqual(attempt.summary_score, 100.0)
 
     def test_big_five_reverses_negative_items(self):
         big_five = Assessment.objects.get(slug='personalidad')
@@ -84,9 +81,9 @@ class AssessmentsFlowTests(TestCase):
         self.assertNotContains(home_response, 'Historial de la Sesión Actual')
 
     def test_incomplete_submission_does_not_create_attempt(self):
-        iq = Assessment.objects.get(slug='otis')
+        big_five = Assessment.objects.get(slug='personalidad')
         response = self.client.post(
-            reverse('assessments:take_assessment', args=[iq.slug]),
+            reverse('assessments:take_assessment', args=[big_five.slug]),
             data={'duration_seconds': '10'},
         )
         self.assertEqual(response.status_code, 200)
@@ -241,26 +238,25 @@ class PatientRegistrationAndAuthTests(TestCase):
         self.assertEqual(login_resp.status_code, 200)
         self.assertContains(login_resp, 'ANA ROJAS')
 
-        iq = Assessment.objects.get(slug='otis')
+        big_five = Assessment.objects.get(slug='personalidad')
         post_data = {'duration_seconds': '80'}
-        for question in iq.questions.prefetch_related('choices'):
-            correct_choice = question.choices.get(is_correct=True)
-            post_data[f'question_{question.id}'] = str(correct_choice.id)
+        for question in big_five.questions.all():
+            post_data[f'question_{question.id}'] = '5'
 
         mail.outbox.clear()
         result_resp = self.client.post(
-            reverse('assessments:take_assessment', args=[iq.slug]),
+            reverse('assessments:take_assessment', args=[big_five.slug]),
             data=post_data,
             follow=True,
         )
         self.assertEqual(result_resp.status_code, 200)
-        attempt = TestAttempt.objects.get(assessment=iq)
+        attempt = TestAttempt.objects.get(assessment=big_five)
         self.assertEqual(attempt.user.email, 'ana@clinica.com')
         self.assertIsNotNone(attempt.result_email_sent_at)
         self.assertEqual(attempt.result_email_error, '')
         self.assertEqual(attempt.patient_snapshot['nombre_completo'], 'ANA ROJAS')
         self.assertEqual(attempt.patient_snapshot['correo'], 'ana@clinica.com')
-        self.assertEqual(attempt.patient_snapshot['test_titulo'], iq.title)
+        self.assertEqual(attempt.patient_snapshot['test_titulo'], big_five.title)
         self.assertTrue(attempt.patient_snapshot['fecha_hora_completado'])
 
         # Email sent to Personal user with personal data and PDF link
@@ -270,7 +266,7 @@ class PatientRegistrationAndAuthTests(TestCase):
         pdf_path = reverse('assessments:attempt_pdf', args=[attempt.id])
         self.assertIn(pdf_path, sent_email.alternatives[0][0])
         self.assertIn('ANA ROJAS', sent_email.body)
-        self.assertIn(iq.title, sent_email.body)
+        self.assertIn(big_five.title, sent_email.body)
 
         # PDF endpoint returns valid downloadable PDF
         pdf_resp = self.client.get(pdf_path)
@@ -282,7 +278,7 @@ class PatientRegistrationAndAuthTests(TestCase):
         profile_resp = self.client.get(reverse('assessments:profile'))
         self.assertEqual(profile_resp.status_code, 200)
         self.assertContains(profile_resp, 'ANA ROJAS')
-        self.assertContains(profile_resp, iq.title)
+        self.assertContains(profile_resp, big_five.title)
 
     def test_profile_requires_authentication(self):
         resp = self.client.get(reverse('assessments:profile'))
@@ -454,14 +450,14 @@ class SuperuserDashboardAndUsersModuleTests(TestCase):
         home_resp = self.client.get(reverse('assessments:home'))
         self.assertRedirects(home_resp, reverse('assessments:superuser_dashboard'))
 
-        take_resp = self.client.get(reverse('assessments:take_assessment', args=['otis']))
+        take_resp = self.client.get(reverse('assessments:take_assessment', args=['personalidad']))
         self.assertRedirects(take_resp, reverse('assessments:superuser_dashboard'))
 
     def test_superuser_results_analysis_filters(self):
-        iq = Assessment.objects.get(slug='otis')
+        big_five = Assessment.objects.get(slug='personalidad')
         attempt = TestAttempt.objects.create(
             user=self.personal_user,
-            assessment=iq,
+            assessment=big_five,
             summary_score=85.0,
             summary_code='Superior',
             duration_seconds=110,
@@ -470,7 +466,7 @@ class SuperuserDashboardAndUsersModuleTests(TestCase):
         self.client.force_login(self.superuser)
         res_resp = self.client.get(
             reverse('assessments:superuser_results'),
-            data={'assessment': 'otis', 'tipo': 'personal', 'q': 'maria'},
+            data={'assessment': 'personalidad', 'tipo': 'personal', 'q': 'maria'},
         )
         self.assertEqual(res_resp.status_code, 200)
         self.assertContains(res_resp, 'MARÍA GONZÁLEZ')
@@ -621,10 +617,10 @@ class AccountSettingsAndRecoveryTests(TestCase):
         self.assertContains(login_resp, 'MARÍA GONZÁLEZ')
 
     def test_personal_test_results_and_pdf_are_private(self):
-        iq = Assessment.objects.get(slug='otis')
+        big_five = Assessment.objects.get(slug='personalidad')
         attempt = TestAttempt.objects.create(
             user=self.user,
-            assessment=iq,
+            assessment=big_five,
             summary_score=90.0,
             summary_code='Superior',
             completed_at=datetime.datetime.now(datetime.timezone.utc),
@@ -679,11 +675,10 @@ class ExtendedPsychometricTestsSuite(TestCase):
     def setUpTestData(cls):
         call_command('seed_assessments')
 
-    def test_all_11_real_psychometric_tests_are_seeded(self):
+    def test_all_6_personality_tests_are_seeded(self):
         expected_slugs = {
-            'otis', 'personalidad', 'orientacion-profesional',
+            'personalidad', 'orientacion-profesional',
             'disc', 'cleaver', '16pf', 'ipv',
-            'raven', 'domino', 'wonderlic', 'terman-merrill',
         }
         actual_slugs = set(Assessment.objects.values_list('slug', flat=True))
         self.assertEqual(actual_slugs, expected_slugs)
@@ -753,137 +748,6 @@ class ExtendedPsychometricTestsSuite(TestCase):
         self.assertIn(b'PERFIL DE RESULTADOS', pdf_resp.content)
         self.assertIn(b'9 RASGOS DE PERSONALIDAD', pdf_resp.content)
 
-    def test_raven_domino_wonderlic_terman_scoring(self):
-        for slug in ('raven', 'domino', 'wonderlic', 'terman-merrill'):
-            test_obj = Assessment.objects.get(slug=slug)
-            post_data = {'duration_seconds': '100'}
-            for q in test_obj.questions.prefetch_related('choices'):
-                correct = q.choices.get(is_correct=True)
-                post_data[f'question_{q.id}'] = str(correct.id)
-            resp = self.client.post(
-                reverse('assessments:take_assessment', args=[slug]),
-                data=post_data,
-                follow=True,
-            )
-            self.assertEqual(resp.status_code, 200)
-            attempt = TestAttempt.objects.get(assessment=test_obj)
-            self.assertEqual(attempt.results_payload['estimated_iq'], 140)
-
-    def test_raven_official_percentile_rank_discrepancy_and_pdf(self):
-        raven = Assessment.objects.get(slug='raven')
-        post_data = {'duration_seconds': '240'}
-        for q in raven.questions.prefetch_related('choices'):
-            correct = q.choices.get(is_correct=True)
-            post_data[f'question_{q.id}'] = str(correct.id)
-        resp = self.client.post(
-            reverse('assessments:take_assessment', args=['raven']),
-            data=post_data,
-            follow=True,
-        )
-        self.assertEqual(resp.status_code, 200)
-        attempt = TestAttempt.objects.get(assessment=raven)
-        rp = attempt.results_payload['raven_profile']
-        self.assertEqual(rp['score_60'], 60)
-        self.assertEqual(rp['percentile'], 99)
-        self.assertEqual(rp['rank'], 'I')
-        self.assertEqual(rp['diagnosis'], 'Superior')
-        self.assertTrue(rp['is_consistent'])
-        self.assertEqual([r['series'] for r in rp['discrepancy_rows']], ['A', 'B', 'C', 'D', 'E'])
-        self.assertContains(resp, 'Protocolo Oficial de Raven')
-
-        pdf_resp = self.client.get(reverse('assessments:attempt_pdf', args=[attempt.id]))
-        self.assertEqual(pdf_resp.status_code, 200)
-        self.assertEqual(pdf_resp['Content-Type'], 'application/pdf')
-        self.assertTrue(pdf_resp.content.startswith(b'%PDF-'))
-        self.assertIn(b'PROTOCOLO OFICIAL RAVEN', pdf_resp.content)
-        self.assertIn(b'TABLA DE DISCREPANCIA', pdf_resp.content)
-        self.assertIn(b'SERIE', pdf_resp.content)
-
-    def test_domino_official_percentile_rank_and_pdf(self):
-        domino = Assessment.objects.get(slug='domino')
-        post_data = {'duration_seconds': '300'}
-        for q in domino.questions.prefetch_related('choices'):
-            correct = q.choices.get(is_correct=True)
-            post_data[f'question_{q.id}'] = str(correct.id)
-        resp = self.client.post(
-            reverse('assessments:take_assessment', args=['domino']),
-            data=post_data,
-            follow=True,
-        )
-        self.assertEqual(resp.status_code, 200)
-        attempt = TestAttempt.objects.get(assessment=domino)
-        dp = attempt.results_payload['domino_profile']
-        self.assertEqual(dp['score_44'], 44)
-        self.assertEqual(dp['percentile'], 99)
-        self.assertEqual(dp['rank'], 'I')
-        self.assertEqual(dp['diagnosis'], 'Superior')
-        self.assertContains(resp, 'Protocolo Oficial Dominó (D-48 / D-70 · Factor G)')
-
-        pdf_resp = self.client.get(reverse('assessments:attempt_pdf', args=[attempt.id]))
-        self.assertEqual(pdf_resp.status_code, 200)
-        self.assertEqual(pdf_resp['Content-Type'], 'application/pdf')
-        self.assertTrue(pdf_resp.content.startswith(b'%PDF-'))
-        self.assertIn(b'D-48 / D-70', pdf_resp.content)
-        self.assertIn(b'PRINCIPIO', pdf_resp.content)
-
-    def test_wonderlic_official_age_adjustment_diagnosis_and_pdf(self):
-        wonderlic = Assessment.objects.get(slug='wonderlic')
-        post_data = {'duration_seconds': '480'}
-        for q in wonderlic.questions.prefetch_related('choices'):
-            correct = q.choices.get(is_correct=True)
-            post_data[f'question_{q.id}'] = str(correct.id)
-        resp = self.client.post(
-            reverse('assessments:take_assessment', args=['wonderlic']),
-            data=post_data,
-            follow=True,
-        )
-        self.assertEqual(resp.status_code, 200)
-        attempt = TestAttempt.objects.get(assessment=wonderlic)
-        wp = attempt.results_payload['wonderlic_profile']
-        self.assertEqual(wp['raw_score'], 30)
-        self.assertEqual(wp['errors_count'], 0)
-        self.assertEqual(wp['score_50'], 50)
-        self.assertEqual(wp['corrected_score'], 50)
-        self.assertEqual(wp['diagnosis'], 'Muy Superior')
-        self.assertContains(resp, 'Protocolo Oficial Wonderlic (Forma A')
-
-        pdf_resp = self.client.get(reverse('assessments:attempt_pdf', args=[attempt.id]))
-        self.assertEqual(pdf_resp.status_code, 200)
-        self.assertEqual(pdf_resp['Content-Type'], 'application/pdf')
-        self.assertTrue(pdf_resp.content.startswith(b'%PDF-'))
-        self.assertIn(b'PROTOCOLO OFICIAL WONDERLIC', pdf_resp.content)
-        self.assertIn(b'FACTOR COGNITIVO', pdf_resp.content)
-
-    def test_terman_official_ci_series_levels_and_pdf(self):
-        terman = Assessment.objects.get(slug='terman-merrill')
-        post_data = {'duration_seconds': '600'}
-        for q in terman.questions.prefetch_related('choices'):
-            correct = q.choices.get(is_correct=True)
-            post_data[f'question_{q.id}'] = str(correct.id)
-        resp = self.client.post(
-            reverse('assessments:take_assessment', args=['terman-merrill']),
-            data=post_data,
-            follow=True,
-        )
-        self.assertEqual(resp.status_code, 200)
-        attempt = TestAttempt.objects.get(assessment=terman)
-        tp = attempt.results_payload['terman_profile']
-        self.assertEqual(tp['score_207'], 207)
-        self.assertEqual(tp['terman_ci'], 130)
-        self.assertEqual(tp['diagnosis'], 'Inteligencia Sobresaliente')
-        self.assertEqual(tp['learning_capacity'], 'Superior')
-        self.assertEqual(len(tp['series_rows']), 10)
-        self.assertTrue(all(sr['level_code'] == 'M.A.' for sr in tp['series_rows']))
-        self.assertContains(resp, 'Protocolo Oficial Terman-Merrill (10 Series)')
-
-        pdf_resp = self.client.get(reverse('assessments:attempt_pdf', args=[attempt.id]))
-        self.assertEqual(pdf_resp.status_code, 200)
-        self.assertEqual(pdf_resp['Content-Type'], 'application/pdf')
-        self.assertTrue(pdf_resp.content.startswith(b'%PDF-'))
-        self.assertIn(b'PROTOCOLO OFICIAL TERMAN-MERRILL', pdf_resp.content)
-        self.assertIn(b'RENDIMIENTO INDIVIDUAL', pdf_resp.content)
-        self.assertIn(b'INTERPRETACI', pdf_resp.content)
-
     def test_scientific_info_page_renders_all_references_and_links(self):
         resp = self.client.get(reverse('assessments:scientific_info'))
         self.assertEqual(resp.status_code, 200)
@@ -891,8 +755,6 @@ class ExtendedPsychometricTestsSuite(TestCase):
         self.assertContains(resp, 'https://www.cop.es/uploads/pdf/16pf5.pdf')
         self.assertContains(resp, 'https://ipip.ori.org/new_ipip-50-item-scale.htm')
         self.assertContains(resp, 'https://www.onetcenter.org/IP.html')
-        self.assertContains(resp, 'https://www.psychaanalyse.com/pdf/test_terman_merril_espanol.pdf')
-        self.assertContains(resp, 'https://dialnet.unirioja.es/descarga/articulo/6123420.pdf')
 
     def test_system_purpose_page_renders(self):
         resp = self.client.get(reverse('assessments:system_purpose'))
@@ -1020,7 +882,7 @@ class EnterpriseInvitationFlowTests(TestCase):
 
     def test_candidate_invitation_full_flow_notices_uppercase_email_and_enterprise_access(self):
         emp_user, enterprise = self._create_enterprise()
-        assessment = Assessment.objects.get(slug='otis')
+        assessment = Assessment.objects.get(slug='personalidad')
         invitation = AssessmentInvitation.objects.create(
             enterprise=enterprise,
             assessment=assessment,
@@ -1063,9 +925,8 @@ class EnterpriseInvitationFlowTests(TestCase):
 
         # 3. Candidate completes the test
         post_data = {'duration_seconds': '200'}
-        for q in assessment.questions.prefetch_related('choices'):
-            correct = q.choices.get(is_correct=True)
-            post_data[f'question_{q.id}'] = str(correct.id)
+        for q in assessment.questions.all():
+            post_data[f'question_{q.id}'] = '5'
 
         mail.outbox.clear()
         submit_resp = self.client.post(take_url, data=post_data, follow=True)

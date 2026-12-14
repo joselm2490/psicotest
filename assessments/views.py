@@ -318,10 +318,17 @@ def system_purpose_view(request):
 
 
 def scientific_info_view(request):
-    """Display methodology, thesis compilation background, and bibliographic links for all tests."""
+    """Display methodology, thesis compilation background, and bibliographic links for active personality tests."""
+    active_slugs = set(
+        Assessment.objects.filter(
+            is_active=True,
+            category=Assessment.Category.PERSONALITY,
+        ).values_list('slug', flat=True)
+    )
+    references = [item for item in SCIENTIFIC_REFERENCES if item['slug'] in active_slugs]
     categories = []
     seen = set()
-    for item in SCIENTIFIC_REFERENCES:
+    for item in references:
         cat = item['category']
         if cat not in seen:
             seen.add(cat)
@@ -331,7 +338,7 @@ def scientific_info_view(request):
         request,
         'assessments/scientific_info.html',
         {
-            'references': SCIENTIFIC_REFERENCES,
+            'references': references,
             'categories': categories,
         },
     )
