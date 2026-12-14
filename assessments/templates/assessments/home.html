@@ -27,22 +27,22 @@
           <a href="{% url 'assessments:system_purpose' %}" class="ml-1 font-semibold text-cobalt underline underline-offset-2 transition-colors hover:text-ink">Ver más...</a>
         </p>
 
-        <!-- Indicadores Técnicos en Tarjetas 1px -->
+        <!-- Indicadores Clave en Tarjetas 1px -->
         <div class="grid grid-cols-3 gap-2.5">
           <div class="rounded-xl border border-slate-900/15 bg-paper p-3">
-            <span class="block font-mono text-[10px] uppercase text-slate-500">Instrumentos</span>
+            <span class="block font-mono text-[10px] uppercase text-slate-500">Pruebas</span>
             <span class="font-mono text-xl font-bold text-ink">{{ assessments|length }}</span>
-            <span class="block text-[11px] text-slate-600">Estandarizados</span>
+            <span class="block text-[11px] text-slate-600">Disponibles</span>
           </div>
           <div class="rounded-xl border border-slate-900/15 bg-paper p-3">
-            <span class="block font-mono text-[10px] uppercase text-slate-500">Validez</span>
-            <span class="font-mono text-xl font-bold text-cobalt">MI·IN·AQ</span>
-            <span class="block text-[11px] text-slate-600">Control sesgo</span>
+            <span class="block font-mono text-[10px] uppercase text-slate-500">Enfoque</span>
+            <span class="font-mono text-xl font-bold text-cobalt">RRHH</span>
+            <span class="block text-[11px] text-slate-600">Y uso personal</span>
           </div>
           <div class="rounded-xl border border-slate-900/15 bg-paper p-3">
-            <span class="block font-mono text-[10px] uppercase text-slate-500">Baremación</span>
-            <span class="font-mono text-xl font-bold text-coral">I – V</span>
-            <span class="block text-[11px] text-slate-600">Decatipos / PDF</span>
+            <span class="block font-mono text-[10px] uppercase text-slate-500">Resultados</span>
+            <span class="font-mono text-xl font-bold text-coral">100%</span>
+            <span class="block text-[11px] text-slate-600">Gráficos y PDF</span>
           </div>
         </div>
 
@@ -69,18 +69,18 @@
               <span class="h-2.5 w-2.5 rounded-full bg-coral"></span>
               <span class="h-2.5 w-2.5 rounded-full bg-cobalt"></span>
               <span class="h-2.5 w-2.5 rounded-full bg-slate-500"></span>
-              <span class="ml-1.5 font-mono text-xs font-semibold text-white">TELEMETRÍA PSICOMÉTRICA · EN VIVO</span>
+              <span class="ml-1.5 font-mono text-xs font-semibold text-white">VISTA PREVIA DE RESULTADOS · EJEMPLO</span>
             </div>
 
             <div class="flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-900 p-1 font-mono text-[11px]">
               <button type="button" onclick="setTelemetryPreset('gerencia')" id="preset-gerencia" class="preset-btn rounded bg-cobalt px-2.5 py-1 font-semibold text-white transition-colors">
-                Gerencia (Cleaver)
+                Gerencia y Liderazgo
               </button>
               <button type="button" onclick="setTelemetryPreset('comercial')" id="preset-comercial" class="preset-btn rounded px-2.5 py-1 text-slate-300 transition-colors hover:text-white">
-                Ventas (IPV/DISC)
+                Ventas y Atención
               </button>
               <button type="button" onclick="setTelemetryPreset('analitico')" id="preset-analitico" class="preset-btn rounded px-2.5 py-1 text-slate-300 transition-colors hover:text-white">
-                Personalidad (16PF-5)
+                Personalidad y Equipo
               </button>
             </div>
           </div>
@@ -88,15 +88,15 @@
           <div class="relative space-y-5 bg-alabaster/60 p-5 sm:p-6">
             <div class="grid grid-cols-1 items-stretch gap-4 md:grid-cols-12">
 
-              <!-- Curvas Conductuales Cleaver -->
+              <!-- Curvas Conductuales -->
               <div class="flex flex-col justify-between rounded-xl border border-slate-900/15 bg-paper p-4 md:col-span-7">
                 <div class="mb-2 flex items-center justify-between">
                   <div>
-                    <span class="block font-mono text-[10px] uppercase tracking-wider text-slate-500">Curvas Conductuales</span>
-                    <h2 id="telemetry-curve-title" class="font-sans text-sm font-bold text-ink">Cleaver: Natural (T) vs Presión (L)</h2>
+                    <span class="block font-mono text-[10px] uppercase tracking-wider text-slate-500">Estilo de Trabajo</span>
+                    <h2 id="telemetry-curve-title" class="font-sans text-sm font-bold text-ink">Comportamiento Diario vs. Bajo Presión</h2>
                   </div>
                   <span id="telemetry-code-badge" class="rounded bg-cobalt/10 px-2 py-0.5 font-mono text-[11px] font-bold text-cobalt">
-                    D+ / C+
+                    Perfil Ejecutivo
                   </span>
                 </div>
                 <div class="h-36 w-full">
@@ -104,10 +104,10 @@
                 </div>
               </div>
 
-              <!-- Barras DISC -->
+              <!-- Barras de Fortalezas -->
               <div class="flex flex-col justify-between rounded-xl border border-slate-900/15 bg-paper p-4 md:col-span-5">
                 <div class="mb-2 flex items-center justify-between">
-                  <span class="font-mono text-[10px] uppercase tracking-wider text-slate-500">Perfil D · I · S · C</span>
+                  <span class="font-mono text-[10px] uppercase tracking-wider text-slate-500">Fortalezas del Perfil</span>
                   <span class="font-serif text-lg leading-none text-ink">Ψ</span>
                 </div>
 
@@ -125,11 +125,11 @@
                     <div id="disc-bar-c" class="w-full rounded-t bg-slate-500 transition-all duration-500" style="height: 88%;"></div>
                   </div>
                 </div>
-                <div class="grid grid-cols-4 gap-2.5 pt-1.5 text-center font-mono text-xs font-bold text-ink">
-                  <span>D</span>
-                  <span>I</span>
-                  <span>S</span>
-                  <span>C</span>
+                <div class="grid grid-cols-4 gap-2.5 pt-1.5 text-center font-mono text-[10px] font-bold text-ink">
+                  <span>Empuje</span>
+                  <span>Trato</span>
+                  <span>Calma</span>
+                  <span>Orden</span>
                 </div>
               </div>
             </div>
@@ -199,19 +199,19 @@
 
               <div class="space-y-2 border-t border-slate-200 pt-3 md:col-span-5 md:border-l md:border-t-0 md:pl-4 md:pt-0">
                 <div class="flex items-center justify-between font-mono text-xs">
-                  <span class="text-slate-500">Percentil Global</span>
-                  <span id="telemetry-percentile" class="rounded border border-slate-900/15 bg-alabaster px-2 py-0.5 font-bold text-ink">P88 · Decatipo 8</span>
+                  <span class="text-slate-500">Ajuste al Puesto</span>
+                  <span id="telemetry-percentile" class="rounded border border-slate-900/15 bg-alabaster px-2 py-0.5 font-bold text-ink">88% · Muy Alto</span>
                 </div>
                 <div class="flex items-center justify-between font-mono text-xs">
-                  <span class="text-slate-500">Escalas Validez</span>
-                  <span class="font-semibold text-emerald-700">MI:5 · IN:1 · AQ:52%</span>
+                  <span class="text-slate-500">Respuestas</span>
+                  <span class="font-semibold text-emerald-700">Coherentes y claras</span>
                 </div>
                 <div class="flex items-center justify-between font-mono text-xs">
-                  <span class="text-slate-500">Suma T / Consistencia</span>
-                  <span class="font-semibold text-cobalt">Verificada ✓</span>
+                  <span class="text-slate-500">Informe PDF</span>
+                  <span class="font-semibold text-cobalt">Listo al finalizar ✓</span>
                 </div>
                 <p id="telemetry-summary" class="pt-1 text-[11px] leading-snug text-slate-600">
-                  Alto empuje ejecutivo (D+) y apego normativo (C+) con estabilidad operativa bajo presión.
+                  Lidera con firmeza, sigue los procesos con orden y mantiene la calma bajo presión.
                 </p>
               </div>
             </div>
@@ -325,7 +325,7 @@
                 Autoconocimiento y orientación profesional
               </h4>
               <p>
-                Cualquier persona puede registrarse y realizar pruebas para descubrir sus fortalezas cognitivas, rasgos de personalidad o qué áreas profesionales y carreras se adaptan mejor a su perfil (<strong>RIASEC / Holland</strong>).
+                Cualquier persona puede registrarse y realizar pruebas para descubrir sus rasgos de personalidad, su estilo conductual o qué áreas profesionales y carreras se adaptan mejor a su perfil (<strong>RIASEC / Holland</strong>).
               </p>
             </div>
 
@@ -354,47 +354,47 @@
         </div>
       </article>
 
-      <!-- 03 PSICÓLOGOS Y CONSULTORES -->
+      <!-- 03 PÚBLICO GENERAL Y ASPIRANTES -->
       <article class="flex flex-col justify-between rounded-2xl border border-slate-900/20 bg-alabaster p-7 transition-colors hover:border-ink">
         <div>
           <div class="mb-5 flex items-center justify-between border-b border-slate-900/15 pb-4">
             <span class="font-serif text-5xl leading-none text-ink">03</span>
             <span class="rounded-md border border-slate-900/15 bg-paper px-2.5 py-1 font-mono text-[11px] font-semibold text-ink">
-              CLÍNICA Y CONSULTORÍA
+              USO COTIDIANO
             </span>
           </div>
 
-          <h3 class="font-sans text-xl font-extrabold text-ink">Psicólogos y Consultores</h3>
+          <h3 class="font-sans text-xl font-extrabold text-ink">Público General y Aspirantes</h3>
           <p class="mb-5 mt-1 font-mono text-xs font-semibold uppercase tracking-wide text-slate-600">
-            Apoyo Clínico y Orientación
+            Uso Cotidiano y Sin Complicaciones
           </p>
 
           <div class="space-y-5 text-sm leading-relaxed text-slate-700">
             <div>
               <h4 class="mb-1 flex items-center gap-2 font-bold text-ink">
                 <span class="h-1.5 w-1.5 rounded-full bg-ink"></span>
-                Automatizar la corrección y baremación
+                Entenderte mejor en minutos
               </h4>
               <p>
-                Evita tener que corregir manualmente hojas de respuesta o buscar en tablas impresas (<strong>decatipos, percentiles, rangos I–V y discrepancias</strong>), generando gráficos e interpretaciones estandarizadas listas para complementar una entrevista clínica o laboral.
+                Cualquier persona puede responder las pruebas de forma rápida y guiada desde su teléfono o computadora, sin necesitar conocimientos técnicos ni ayuda de un especialista.
               </p>
             </div>
 
             <div>
               <h4 class="mb-1 flex items-center gap-2 font-bold text-ink">
                 <span class="h-1.5 w-1.5 rounded-full bg-cobalt"></span>
-                Trazabilidad y evidencia
+                Resultados claros y fáciles de leer
               </h4>
               <p>
-                Cada instrumento cuenta con indicadores de validez (<strong>estilos de respuesta MI/IN/AQ, consistencia por serie o suma T</strong>) y referencias bibliográficas verificables.
+                El sistema convierte tus respuestas en gráficos simples y explicaciones prácticas sobre tu personalidad, tu estilo de comunicación y qué roles o trabajos van mejor contigo.
               </p>
             </div>
           </div>
         </div>
 
         <div class="mt-6 border-t border-slate-900/15 pt-6">
-          <a href="{% url 'assessments:scientific_info' %}" class="flex w-full items-center justify-between rounded-xl border border-slate-900/25 bg-paper px-4 py-3 text-xs font-semibold text-ink transition-colors hover:bg-ink hover:text-white sm:text-sm">
-            <span>Ver respaldo científico y bibliografía</span>
+          <a href="#tests" class="flex w-full items-center justify-between rounded-xl border border-slate-900/25 bg-paper px-4 py-3 text-xs font-semibold text-ink transition-colors hover:bg-ink hover:text-white sm:text-sm">
+            <span>Probar una evaluación ahora</span>
             <span class="font-mono">→</span>
           </a>
         </div>
@@ -605,31 +605,31 @@
 <script>
   const TELEMETRY_PRESETS = {
     gerencia: {
-      title: 'Cleaver: Natural (T) vs Presión (L)',
-      badge: 'D+ / C+',
+      title: 'Comportamiento Diario vs. Bajo Presión',
+      badge: 'Perfil Ejecutivo',
       tCurve: [82, 55, 45, 86],
       lCurve: [88, 48, 42, 91],
       disc: [84, 56, 44, 88],
-      percentile: 'P88 · Decatipo 8',
-      summary: 'Alto empuje ejecutivo (D+) y apego normativo (C+) con estabilidad operativa bajo presión.',
+      percentile: '88% · Muy Alto',
+      summary: 'Lidera con firmeza, sigue los procesos con orden y mantiene la calma bajo presión.',
     },
     comercial: {
-      title: 'IPV & DISC: Disposición Venta (DGV)',
-      badge: 'I+ / D+',
+      title: 'Habilidades de Venta y Trato al Cliente',
+      badge: 'Perfil Comercial',
       tCurve: [78, 92, 52, 48],
       lCurve: [84, 89, 46, 50],
       disc: [78, 92, 52, 48],
-      percentile: 'P91 · Decatipo 9',
-      summary: 'Alta receptividad interpersonal (R), agresividad comercial (A) y tolerancia al rechazo.',
+      percentile: '91% · Sobresaliente',
+      summary: 'Facilidad de palabra, buena empatía con clientes y constancia ante el rechazo.',
     },
     analitico: {
-      title: '16PF-5 & Big Five: Rasgos Globales',
-      badge: 'Q3+ / C+',
+      title: 'Rasgos de Personalidad y Trabajo en Equipo',
+      badge: 'Perfil Equilibrado',
       tCurve: [64, 44, 76, 94],
       lCurve: [68, 42, 78, 96],
       disc: [64, 42, 76, 95],
-      percentile: 'P95 · Decatipo 9',
-      summary: 'Alto autocontrol, estabilidad emocional y apertura intelectual con estilos de respuesta válidos.',
+      percentile: '95% · Muy Alto',
+      summary: 'Persona responsable, serena en momentos difíciles y abierta a aprender cosas nuevas.',
     },
   };
 
@@ -673,10 +673,10 @@
       telemetryChart = new Chart(canvas.getContext('2d'), {
         type: 'line',
         data: {
-          labels: ['Empuje (D)', 'Influencia (I)', 'Constancia (S)', 'Apego (C)'],
+          labels: ['Empuje', 'Trato', 'Calma', 'Orden'],
           datasets: [
             {
-              label: 'Natural (T)',
+              label: 'Día a día',
               data: preset.tCurve,
               borderColor: '#0F172A',
               backgroundColor: 'rgba(15, 23, 42, 0.06)',
@@ -686,7 +686,7 @@
               pointBackgroundColor: '#0F172A',
             },
             {
-              label: 'Presión (L)',
+              label: 'Bajo presión',
               data: preset.lCurve,
               borderColor: '#2563EB',
               backgroundColor: 'rgba(37, 99, 235, 0.08)',

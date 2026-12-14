@@ -91,10 +91,7 @@
           data-question-id="{{ question.id }}"
           data-question-type="{{ question.question_type }}"
         >
-          <div class="mb-3 flex items-center justify-between text-xs">
-            <span class="inline-flex items-center rounded-md border border-slate-900/15 bg-alabaster px-2.5 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-ink">
-              {{ question.dimension.name }}
-            </span>
+          <div class="mb-3 flex items-center justify-end text-xs">
             <span class="font-mono text-slate-500 font-medium">Ítem #{{ forloop.counter }} / {{ questions|length }}</span>
           </div>
 
