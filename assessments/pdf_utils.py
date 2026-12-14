@@ -3,20 +3,21 @@ import textwrap
 
 from django.utils import timezone
 
-# Neutral clinical slate palette
-C_SLATE_900 = (0.059, 0.090, 0.165)    # #0f172a
+# Neutral clinical editorial palette (Ink / Alabaster / Paper)
+C_SLATE_900 = (0.059, 0.090, 0.165)    # #0F172A (Ink)
 C_SLATE_700 = (0.200, 0.255, 0.333)    # #334155
 C_SLATE_500 = (0.392, 0.455, 0.545)    # #64748b
-C_SLATE_300 = (0.796, 0.835, 0.882)    # #cbd5e1
+C_SLATE_300 = (0.796, 0.835, 0.882)    # #CBD5E1 (Slateborder)
 C_SLATE_200 = (0.886, 0.910, 0.941)    # #e2e8f0
-C_SLATE_50 = (0.973, 0.980, 0.988)     # #f8fafc
+C_SLATE_50 = (0.992, 0.988, 0.980)     # #FDFCFA (Paper)
 C_WHITE = (1.0, 1.0, 1.0)
 
-# Unified system clinical palette (Teal) for all PDFs; structure & logic differ per test type
-_SYS_HEADER = (0.043, 0.231, 0.286)   # #0b3b49 Clinical Teal-900
-_SYS_ACCENT = (0.059, 0.463, 0.431)   # #0f766e Teal-700
-_SYS_SOFT = (0.941, 0.992, 0.980)     # #f0fdfa Teal-50
-_SYS_BORDER = (0.600, 0.965, 0.894)   # #99f6e4 Teal-200
+# Unified Swiss-editorial clinical palette (Ink + Cobalt + Alabaster + Coral) for all PDFs
+_SYS_HEADER = (0.059, 0.090, 0.165)   # #0F172A Ink
+_SYS_ACCENT = (0.145, 0.388, 0.922)   # #2563EB Cobalt
+_SYS_CORAL = (0.878, 0.478, 0.373)    # #E07A5F Coral
+_SYS_SOFT = (0.969, 0.965, 0.949)     # #F7F6F2 Alabaster
+_SYS_BORDER = (0.796, 0.835, 0.882)   # #CBD5E1 Slateborder
 
 THEMES = {
     'iq': {
@@ -429,11 +430,13 @@ def build_attempt_pdf(attempt) -> bytes:
     def start_page():
         nonlocal cmds
         cmds = []
-        # Top clinical banner with medical cross
+        # Top Swiss-editorial clinical banner (Ink + Cobalt rule + Coral dot)
         _draw_rect(cmds, 0, 742, 612, 50, fill=theme['header'])
+        _draw_rect(cmds, 0, 740, 612, 2, fill=theme['accent'])
         _draw_medical_cross(cmds, margin_x, 756, theme['header'])
-        _draw_text(cmds, margin_x + 32, 770, 'PSICOTEST  ·  SISTEMA DE EVALUACIÓN CLÍNICA', size=10, bold=True, color=C_WHITE)
-        _draw_text(cmds, margin_x + 32, 757, theme['subtitle'], size=7.8, color=(0.86, 0.92, 0.96))
+        _draw_text(cmds, margin_x + 32, 770, 'PSICOTEST  ·  UNIDAD DE EVALUACIÓN PSICOMÉTRICA', size=10, bold=True, color=C_WHITE)
+        _draw_rect(cmds, margin_x + 32, 758, 4.5, 4.5, fill=_SYS_CORAL)
+        _draw_text(cmds, margin_x + 41, 757, theme['subtitle'], size=7.8, color=(0.80, 0.85, 0.92))
         _draw_text(cmds, 448, 764, f'Reg. #{str(attempt.id)[:8]}', size=8.5, bold=True, color=C_WHITE)
 
     def finish_page():
