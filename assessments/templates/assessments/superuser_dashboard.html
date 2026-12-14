@@ -1,0 +1,203 @@
+{% extends 'assessments/base.html' %}
+
+{% block title %}Estadísticas Generales · Superusuario · PsicoTest{% endblock %}
+
+{% block content %}
+<section class="mx-auto max-w-6xl px-4 py-10 sm:px-6 space-y-8">
+  <!-- Header -->
+  <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <div>
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-teal-700">
+        Panel de Superusuario · Vista Detallada
+      </p>
+      <h1 class="mt-1 text-2xl font-bold text-slate-900">Estadísticas Generales del Sistema</h1>
+      <p class="mt-1 text-sm text-slate-600">
+        Resumen completo de registros de usuarios, cuentas comerciales y actividad psicométrica.
+      </p>
+    </div>
+    <div class="flex flex-wrap items-center gap-2.5">
+      <a
+        href="{% url 'assessments:superuser_results' %}"
+        class="rounded-xl bg-teal-700 px-4 py-2 text-xs font-semibold text-white shadow-xs hover:bg-teal-800 transition"
+      >
+        Analizar Resultados →
+      </a>
+      <a
+        href="{% url 'assessments:superuser_users' %}"
+        class="rounded-xl border border-teal-200 bg-teal-50 px-4 py-2 text-xs font-semibold text-teal-800 hover:bg-teal-100 transition"
+      >
+        Control de Usuarios
+      </a>
+      <a
+        href="/admin/"
+        class="rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition"
+      >
+        Django Admin
+      </a>
+    </div>
+  </div>
+
+  <!-- KPI Cards: Usuarios y Registros -->
+  <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+      <p class="text-xs font-semibold text-slate-500">Total Usuarios Registrados</p>
+      <p class="mt-2 font-mono text-3xl font-bold text-slate-900">{{ total_users }}</p>
+      <p class="mt-1 text-xs text-slate-500">{{ active_users }} activos · {{ superuser_count }} superusuario(s)</p>
+    </div>
+
+    <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+      <p class="text-xs font-semibold text-slate-500">Cuentas Personales (Natural)</p>
+      <p class="mt-2 font-mono text-3xl font-bold text-teal-700">{{ personal_count }}</p>
+      <p class="mt-1 text-xs text-slate-500">
+        Edad promedio: {% if avg_patient_age %}{{ avg_patient_age|floatformat:1 }} años{% else %}—{% endif %}
+      </p>
+    </div>
+
+    <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+      <p class="text-xs font-semibold text-slate-500">Cuentas Empresariales</p>
+      <p class="mt-2 font-mono text-3xl font-bold text-indigo-700">{{ enterprise_count }}</p>
+      <p class="mt-1 text-xs text-slate-500">{{ juridico_count }} Jurídico · {{ firma_personal_count }} Firma Personal</p>
+    </div>
+
+    <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+      <p class="text-xs font-semibold text-slate-500">Evaluaciones Completadas</p>
+      <p class="mt-2 font-mono text-3xl font-bold text-emerald-700">{{ total_attempts }}</p>
+      <p class="mt-1 text-xs text-slate-500">{{ authenticated_attempts }} registradas · {{ guest_attempts }} invitados</p>
+    </div>
+  </div>
+
+  <!-- Registros por Período & Demografía -->
+  <div class="grid gap-6 lg:grid-cols-2">
+    <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+      <h2 class="text-base font-bold text-slate-900">Ritmo de Registros</h2>
+      <p class="text-xs text-slate-500">Nuevas cuentas creadas recientemente.</p>
+      <dl class="mt-4 grid grid-cols-3 gap-4 rounded-xl border border-slate-100 bg-slate-50 p-4 text-center">
+        <div>
+          <dt class="text-[11px] font-semibold uppercase text-slate-500">Hoy</dt>
+          <dd class="mt-1 font-mono text-2xl font-bold text-slate-900">{{ registered_today }}</dd>
+        </div>
+        <div>
+          <dt class="text-[11px] font-semibold uppercase text-slate-500">Últimos 7 días</dt>
+          <dd class="mt-1 font-mono text-2xl font-bold text-slate-900">{{ registered_7d }}</dd>
+        </div>
+        <div>
+          <dt class="text-[11px] font-semibold uppercase text-slate-500">Últimos 30 días</dt>
+          <dd class="mt-1 font-mono text-2xl font-bold text-slate-900">{{ registered_30d }}</dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+      <h2 class="text-base font-bold text-slate-900">Distribución Demográfica (Personal)</h2>
+      <p class="text-xs text-slate-500">Desglose por género de los evaluados personales.</p>
+      {% if gender_stats %}
+        <div class="mt-4 space-y-2.5">
+          {% for item in gender_stats %}
+            <div class="flex items-center justify-between rounded-xl border border-slate-100 bg-slate-50 px-4 py-2.5 text-xs">
+              <span class="font-semibold text-slate-700">{{ item.label }}</span>
+              <span class="font-mono font-bold text-teal-800">{{ item.total }}</span>
+            </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="mt-4 text-xs text-slate-500">Aún no hay registros personales.</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Estadísticas por Instrumento -->
+  <div class="rounded-2xl border border-slate-200 bg-white shadow-xs overflow-hidden">
+    <div class="border-b border-slate-100 px-6 py-4">
+      <h2 class="text-base font-bold text-slate-900">Rendimiento por Instrumento Psicométrico</h2>
+      <p class="text-xs text-slate-500">Total de aplicaciones, puntaje promedio y tiempo medio por test.</p>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="w-full text-left text-xs">
+        <thead class="bg-slate-50 text-[11px] font-semibold uppercase text-slate-500">
+          <tr>
+            <th class="px-6 py-3">Instrumento</th>
+            <th class="px-6 py-3">Tipo</th>
+            <th class="px-6 py-3 text-right">Completados</th>
+            <th class="px-6 py-3 text-right">Puntaje Promedio</th>
+            <th class="px-6 py-3 text-right">Duración Promedio</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          {% for item in assessment_stats %}
+            <tr class="hover:bg-slate-50/70">
+              <td class="px-6 py-3.5 font-semibold text-slate-900">{{ item.title }}</td>
+              <td class="px-6 py-3.5 font-mono text-slate-600">{{ item.get_test_type_display }}</td>
+              <td class="px-6 py-3.5 text-right font-mono font-bold text-teal-700">{{ item.completed_count }}</td>
+              <td class="px-6 py-3.5 text-right font-mono text-slate-700">
+                {% if item.avg_score is not None %}{{ item.avg_score|floatformat:1 }}%{% else %}—{% endif %}
+              </td>
+              <td class="px-6 py-3.5 text-right font-mono text-slate-700">
+                {% if item.avg_duration is not None %}{{ item.avg_duration|floatformat:0 }} s{% else %}—{% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Últimos usuarios y últimos intentos -->
+  <div class="grid gap-6 lg:grid-cols-2">
+    <div class="rounded-2xl border border-slate-200 bg-white shadow-xs overflow-hidden">
+      <div class="flex items-center justify-between border-b border-slate-100 px-6 py-4">
+        <h2 class="text-base font-bold text-slate-900">Últimos Usuarios Registrados</h2>
+        <a href="{% url 'assessments:superuser_users' %}" class="text-xs font-semibold text-teal-700 hover:underline">Ver todos →</a>
+      </div>
+      <div class="divide-y divide-slate-100">
+        {% for u in recent_users %}
+          <div class="flex items-center justify-between px-6 py-3 text-xs">
+            <div>
+              <p class="font-semibold text-slate-900">
+                {% if u.enterprise_profile %}
+                  {{ u.enterprise_profile.business_name }}
+                {% else %}
+                  {{ u.get_full_name|default:u.username|upper }}
+                {% endif %}
+              </p>
+              <p class="text-slate-500">{{ u.email|default:u.username }} · {{ u.date_joined|date:"d/m/Y H:i" }}</p>
+            </div>
+            <span class="rounded-full px-2.5 py-0.5 text-[11px] font-semibold {% if u.is_superuser %}bg-amber-100 text-amber-800{% elif u.enterprise_profile %}bg-indigo-100 text-indigo-800{% else %}bg-teal-100 text-teal-800{% endif %}">
+              {% if u.is_superuser %}Superusuario{% elif u.enterprise_profile %}{{ u.enterprise_profile.get_entity_type_display }}{% else %}Personal{% endif %}
+            </span>
+          </div>
+        {% empty %}
+          <p class="px-6 py-6 text-xs text-slate-500">Sin usuarios registrados.</p>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="rounded-2xl border border-slate-200 bg-white shadow-xs overflow-hidden">
+      <div class="border-b border-slate-100 px-6 py-4">
+        <h2 class="text-base font-bold text-slate-900">Últimas Evaluaciones Completadas</h2>
+      </div>
+      <div class="divide-y divide-slate-100">
+        {% for attempt in recent_attempts %}
+          <div class="flex items-center justify-between px-6 py-3 text-xs">
+            <div>
+              <p class="font-semibold text-slate-900">{{ attempt.assessment.title }}</p>
+              <p class="text-slate-500">
+                {% if attempt.user %}
+                  {% if attempt.user.enterprise_profile %}{{ attempt.user.enterprise_profile.business_name }}{% else %}{{ attempt.user.get_full_name|default:attempt.user.username|upper }}{% endif %}
+                {% else %}
+                  {{ attempt.guest_name|default:"Invitado" }}
+                {% endif %}
+                · {{ attempt.summary_code }}
+              </p>
+            </div>
+            <a href="{% url 'assessments:attempt_result' attempt.id %}" class="font-semibold text-teal-700 hover:underline">
+              Ver →
+            </a>
+          </div>
+        {% empty %}
+          <p class="px-6 py-6 text-xs text-slate-500">Aún no hay evaluaciones completadas.</p>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

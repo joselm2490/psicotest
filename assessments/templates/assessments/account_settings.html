@@ -1,0 +1,244 @@
+{% extends 'assessments/base.html' %}
+
+{% block title %}Configuración de Cuenta · PsicoTest{% endblock %}
+
+{% block content %}
+<section class="mx-auto max-w-2xl px-4 py-10 sm:px-6">
+  <div class="rounded-2xl border border-slate-200 bg-white shadow-xs overflow-hidden">
+    <div class="border-b border-slate-100 bg-slate-50/80 px-6 py-5 sm:px-8">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-teal-700">
+        Configuración ·
+        {% if mode == 'empresarial' %}Cuenta Empresarial{% elif mode == 'personal' %}Cuenta Personal{% else %}Superusuario{% endif %}
+      </p>
+      <h1 class="mt-1 text-2xl font-bold text-slate-900">Modificar Datos de Usuario</h1>
+      <p class="mt-1 text-sm text-slate-600">
+        Actualice su información de perfil, correo electrónico o contraseña de acceso.
+      </p>
+    </div>
+
+    <form method="post" id="settings-form" class="p-6 sm:p-8 space-y-5" novalidate>
+      {% csrf_token %}
+
+      {% if form.non_field_errors %}
+        <div class="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800">
+          {% for error in form.non_field_errors %}
+            <p>{{ error }}</p>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      {% if mode == 'empresarial' %}
+        <div class="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-xs text-slate-600 flex items-center justify-between">
+          <span>RIF registrado: <strong class="font-mono text-slate-900">{{ enterprise.rif }}</strong></span>
+          <span>{{ enterprise.get_entity_type_display }}</span>
+        </div>
+
+        <div class="grid gap-5 sm:grid-cols-2">
+          <div>
+            <label for="{{ form.business_name.id_for_label }}" class="block text-xs font-semibold text-slate-700">
+              {{ form.business_name.label }} <span class="text-rose-600">*</span>
+            </label>
+            {{ form.business_name }}
+            {% if form.business_name.errors %}
+              <p class="mt-1 text-xs text-rose-600">{{ form.business_name.errors.0 }}</p>
+            {% endif %}
+          </div>
+
+          <div>
+            <label for="{{ form.correo.id_for_label }}" class="block text-xs font-semibold text-slate-700">
+              {{ form.correo.label }} <span class="text-rose-600">*</span>
+            </label>
+            {{ form.correo }}
+            {% if form.correo.errors %}
+              <p class="mt-1 text-xs text-rose-600">{{ form.correo.errors.0 }}</p>
+            {% endif %}
+          </div>
+        </div>
+
+        <div class="grid gap-5 sm:grid-cols-2">
+          {% include 'assessments/includes/phone_input.html' with field=form.phone_number required=True label='Teléfono móvil' placeholder='1234567' phone_type='mobile' %}
+          {% include 'assessments/includes/phone_input.html' with field=form.landline required=False label='Teléfono fijo' placeholder='1234567' phone_type='landline' %}
+        </div>
+
+        <div>
+          <label for="{{ form.address.id_for_label }}" class="block text-xs font-semibold text-slate-700">
+            {{ form.address.label }} <span class="font-normal text-slate-400">(Opcional)</span>
+          </label>
+          {{ form.address }}
+        </div>
+      {% elif mode == 'personal' %}
+        <div>
+          <label for="{{ form.cedula.id_for_label }}" class="block text-xs font-semibold text-slate-700">
+            Cédula <span class="text-rose-600">*</span>
+          </label>
+          <div class="mt-1.5 flex gap-2">
+            {{ form.nacionalidad }}
+            {{ form.cedula }}
+          </div>
+          <p class="mt-1 text-[11px] text-slate-500">
+            V o E seguido de 6 a 10 dígitos.
+          </p>
+          {% if form.nacionalidad.errors %}
+            <p class="mt-1 text-xs text-rose-600">{{ form.nacionalidad.errors.0 }}</p>
+          {% endif %}
+          {% if form.cedula.errors %}
+            <p class="mt-1 text-xs text-rose-600">{{ form.cedula.errors.0 }}</p>
+          {% endif %}
+        </div>
+
+        <div class="grid gap-5 sm:grid-cols-2">
+          <div>
+            <label for="{{ form.nombre.id_for_label }}" class="block text-xs font-semibold text-slate-700">
+              {{ form.nombre.label }} <span class="text-rose-600">*</span>
+            </label>
+            {{ form.nombre }}
+            {% if form.nombre.errors %}
+              <p class="mt-1 text-xs text-rose-600">{{ form.nombre.errors.0 }}</p>
+            {% endif %}
+          </div>
+
+          <div>
+            <label for="{{ form.apellido.id_for_label }}" class="block text-xs font-semibold text-slate-700">
+              {{ form.apellido.label }} <span class="text-rose-600">*</span>
+            </label>
+            {{ form.apellido }}
+            {% if form.apellido.errors %}
+              <p class="mt-1 text-xs text-rose-600">{{ form.apellido.errors.0 }}</p>
+            {% endif %}
+          </div>
+        </div>
+
+        <div class="grid gap-5 sm:grid-cols-2">
+          <div>
+            <label for="{{ form.fecha_nacimiento.id_for_label }}" class="block text-xs font-semibold text-slate-700">
+              {{ form.fecha_nacimiento.label }} <span class="text-rose-600">*</span>
+            </label>
+            {{ form.fecha_nacimiento }}
+            {% if form.fecha_nacimiento.errors %}
+              <p class="mt-1 text-xs text-rose-600">{{ form.fecha_nacimiento.errors.0 }}</p>
+            {% endif %}
+          </div>
+
+          <div>
+            <label for="{{ form.genero.id_for_label }}" class="block text-xs font-semibold text-slate-700">
+              {{ form.genero.label }} <span class="text-rose-600">*</span>
+            </label>
+            {{ form.genero }}
+            {% if form.genero.errors %}
+              <p class="mt-1 text-xs text-rose-600">{{ form.genero.errors.0 }}</p>
+            {% endif %}
+          </div>
+        </div>
+
+        <div>
+          <label for="{{ form.correo.id_for_label }}" class="block text-xs font-semibold text-slate-700">
+            {{ form.correo.label }} <span class="text-rose-600">*</span>
+          </label>
+          {{ form.correo }}
+          {% if form.correo.errors %}
+            <p class="mt-1 text-xs text-rose-600">{{ form.correo.errors.0 }}</p>
+          {% endif %}
+        </div>
+      {% else %}
+        <div class="grid gap-5 sm:grid-cols-2">
+          <div>
+            <label for="{{ form.nombre.id_for_label }}" class="block text-xs font-semibold text-slate-700">
+              {{ form.nombre.label }}
+            </label>
+            {{ form.nombre }}
+          </div>
+
+          <div>
+            <label for="{{ form.apellido.id_for_label }}" class="block text-xs font-semibold text-slate-700">
+              {{ form.apellido.label }}
+            </label>
+            {{ form.apellido }}
+          </div>
+        </div>
+
+        <div>
+          <label for="{{ form.correo.id_for_label }}" class="block text-xs font-semibold text-slate-700">
+            {{ form.correo.label }} <span class="text-rose-600">*</span>
+          </label>
+          {{ form.correo }}
+          {% if form.correo.errors %}
+            <p class="mt-1 text-xs text-rose-600">{{ form.correo.errors.0 }}</p>
+          {% endif %}
+        </div>
+      {% endif %}
+
+      <div class="border-t border-slate-200 pt-5 space-y-4">
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-teal-700">
+          Seguridad (Opcional)
+        </p>
+        <div class="grid gap-5 sm:grid-cols-2">
+          <div>
+            <label for="{{ form.new_password.id_for_label }}" class="block text-xs font-semibold text-slate-700">
+              {{ form.new_password.label }}
+            </label>
+            {{ form.new_password }}
+            {% if form.new_password.errors %}
+              <p class="mt-1 text-xs text-rose-600">{{ form.new_password.errors.0 }}</p>
+            {% endif %}
+          </div>
+
+          <div>
+            <label for="{{ form.new_password_confirm.id_for_label }}" class="block text-xs font-semibold text-slate-700">
+              {{ form.new_password_confirm.label }}
+            </label>
+            {{ form.new_password_confirm }}
+            {% if form.new_password_confirm.errors %}
+              <p class="mt-1 text-xs text-rose-600">{{ form.new_password_confirm.errors.0 }}</p>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-2 flex items-center justify-end gap-3 border-t border-slate-100">
+        <button
+          type="submit"
+          class="rounded-xl bg-teal-700 px-6 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-teal-800 transition"
+        >
+          Guardar Cambios
+        </button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const formEl = document.getElementById('settings-form');
+  if (!formEl) return;
+
+  formEl.querySelectorAll('.phone-group').forEach((group) => {
+    const hiddenInput = group.querySelector('.phone-hidden');
+    const selectPrefix = group.querySelector('.phone-prefix');
+    const inputDigits = group.querySelector('.phone-digits');
+    if (!hiddenInput || !selectPrefix || !inputDigits) return;
+
+    if (hiddenInput.value) {
+      const digitsOnly = hiddenInput.value.replace(/\D/g, '');
+      if (digitsOnly.length >= 7) {
+        const rest = digitsOnly.slice(-7);
+        const pref = digitsOnly.slice(0, -7);
+        if (Array.from(selectPrefix.options).some((opt) => opt.value === pref)) {
+          selectPrefix.value = pref;
+        }
+        inputDigits.value = rest;
+      }
+    }
+
+    const updateHidden = () => {
+      hiddenInput.value = (selectPrefix.value && inputDigits.value) ? (selectPrefix.value + inputDigits.value) : '';
+    };
+
+    selectPrefix.addEventListener('change', updateHidden);
+    inputDigits.addEventListener('input', function () {
+      this.value = this.value.replace(/\D/g, '').slice(0, 7);
+      updateHidden();
+    });
+  });
+});
+</script>
+{% endblock %}

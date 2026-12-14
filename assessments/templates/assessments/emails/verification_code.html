@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>{{ email_title|default:"Código de Verificación · PsicoTest" }}</title>
+</head>
+<body style="margin:0;padding:0;background-color:#f8fafc;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#0f172a;">
+  <table width="100%" cellpadding="0" cellspacing="0" style="padding:32px 16px;">
+    <tr>
+      <td align="center">
+        <table width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#ffffff;border:1px solid #e2e8f0;border-radius:16px;overflow:hidden;">
+          <tr>
+            <td style="background:#0b3b49;padding:24px 28px;color:#ffffff;">
+              <p style="margin:0;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#99f6e4;font-weight:700;">
+                {{ header_tag|default:"PsicoTest · Verificación de Correo" }}
+              </p>
+              <h1 style="margin:6px 0 0;font-size:20px;font-weight:700;">
+                {{ email_title|default:"Código de Verificación Único" }}
+              </h1>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:28px;">
+              <p style="margin:0 0 16px;font-size:14px;line-height:1.6;color:#334155;">
+                {{ intro_text }}
+              </p>
+              <div style="margin:20px 0;padding:18px;background:#f0fdfa;border:1px dashed #0f766e;border-radius:12px;text-align:center;">
+                <span style="font-family:monospace;font-size:32px;font-weight:800;letter-spacing:0.28em;color:#0f766e;">
+                  {{ code }}
+                </span>
+              </div>
+              <p style="margin:0 0 8px;font-size:12px;color:#64748b;">
+                Este código es de un solo uso y expira en <strong>15 minutos</strong>.
+              </p>
+              <p style="margin:0;font-size:12px;color:#64748b;">
+                {{ ignore_text }}
+              </p>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

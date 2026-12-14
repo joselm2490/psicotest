@@ -1,0 +1,583 @@
+{% extends 'assessments/base.html' %}
+
+{% block title %}{{ assessment.title }} · PsicoTest{% endblock %}
+
+{% block content %}
+<section class="mx-auto max-w-3xl px-4 py-10 sm:px-6">
+  <div class="mb-5 flex items-center justify-between gap-4">
+    <a href="{% url 'assessments:home' %}" class="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-teal-800 transition">
+      <span aria-hidden="true">←</span>
+      <span>Volver a instrumentos</span>
+    </a>
+    <div class="flex items-center gap-2.5 text-xs">
+      <span id="timer-display" class="rounded-lg border border-slate-200 bg-white px-2.5 py-1 font-mono font-semibold text-slate-700 shadow-2xs">
+        00:00
+      </span>
+      <span id="step-counter" class="rounded-lg border border-teal-200 bg-teal-50 px-2.5 py-1 font-mono font-semibold text-teal-800">
+        Pregunta 1 de {{ questions|length }}
+      </span>
+    </div>
+  </div>
+
+  <div class="rounded-2xl border border-slate-200 bg-white shadow-xs overflow-hidden">
+    <!-- Clinical Progress Header -->
+    <div class="border-b border-slate-100 bg-slate-50/70 px-6 py-5 sm:px-8">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-teal-700">
+        Protocolo de Evaluación en Curso
+      </p>
+      <h1 class="mt-1 text-xl sm:text-2xl font-bold text-slate-900">{{ assessment.title }}</h1>
+      <p class="mt-1.5 text-sm text-slate-600 leading-relaxed">{{ assessment.instructions }}</p>
+
+      <div class="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-slate-200">
+        <div
+          id="progress-bar"
+          class="h-full rounded-full bg-teal-700 transition-all duration-300"
+          style="width: 0%;"
+        ></div>
+      </div>
+    </div>
+
+    <form id="assessment-form" method="post" action="{{ form_action_url|default:'' }}" novalidate class="p-6 sm:p-8">
+      {% csrf_token %}
+      <input type="hidden" name="duration_seconds" id="duration_seconds" value="0" />
+      <input type="hidden" name="auto_submitted" id="auto_submitted" value="0" />
+
+      {% if invitation %}
+        <div id="guest-name-box" class="mb-6 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-teal-200 bg-teal-50/60 px-4 py-3 text-xs">
+          <div>
+            <span class="font-semibold text-teal-900">Evaluado:</span>
+            <span class="font-semibold text-slate-900">{{ invitation.candidate_full_name }}</span>
+            <span class="text-slate-600"> · Solicitado por <strong class="text-slate-800">{{ invitation.enterprise.business_name }}</strong></span>
+          </div>
+          <span class="font-mono text-[11px] text-teal-800">Tiempo límite: {{ invitation.time_limit_minutes }} min</span>
+        </div>
+      {% elif request.user.is_authenticated %}
+        <div id="guest-name-box" class="mb-6 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-teal-200 bg-teal-50/60 px-4 py-3 text-xs">
+          <div>
+            <span class="font-semibold text-teal-900">Evaluado registrado:</span>
+            <span class="font-semibold text-slate-900">{{ request.user.get_full_name|default:request.user.username|upper }}</span>
+            {% if request.user.patient_profile %}
+              <span class="font-mono text-slate-600"> · {{ request.user.patient_profile.cedula }}</span>
+            {% endif %}
+          </div>
+          <span class="font-mono text-[11px] text-teal-800">Se vinculará a tu ficha clínica</span>
+        </div>
+      {% else %}
+        <div id="guest-name-box" class="mb-6 rounded-xl border border-slate-200 bg-slate-50/80 p-4">
+          <label for="guest_name" class="block text-xs font-semibold text-slate-700">
+            Identificador o nombre del evaluado (opcional)
+          </label>
+          <p class="mt-0.5 text-[11px] text-slate-500">
+            Se incluirá en el encabezado del informe clínico final, o puedes
+            <a href="{% url 'assessments:register' %}?next={{ request.path|urlencode }}" class="font-semibold text-teal-700 underline underline-offset-2">registrarte</a>
+            para guardar tu historial.
+          </p>
+          <input
+            type="text"
+            id="guest_name"
+            name="guest_name"
+            maxlength="80"
+            placeholder="Ej. Invitado o nombre completo"
+            class="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder-slate-400 focus:border-teal-600 focus:ring-2 focus:ring-teal-600/15 focus:outline-none transition"
+          />
+        </div>
+      {% endif %}
+
+      {% for question in questions %}
+        <fieldset
+          class="question-step {% if not forloop.first %}hidden{% endif %}"
+          data-step="{{ forloop.counter0 }}"
+          data-question-id="{{ question.id }}"
+          data-question-type="{{ question.question_type }}"
+        >
+          <div class="mb-3 flex items-center justify-between text-xs">
+            <span class="inline-flex items-center rounded-md border border-teal-200 bg-teal-50 px-2.5 py-0.5 font-semibold uppercase tracking-wider text-teal-800">
+              {{ question.dimension.name }}
+            </span>
+            <span class="font-mono text-slate-400 font-medium">Ítem #{{ forloop.counter }} / {{ questions|length }}</span>
+          </div>
+
+          <legend class="text-lg sm:text-xl font-semibold text-slate-900 leading-snug mb-6">
+            {{ question.text }}
+          </legend>
+
+          {% if question.question_type == 'multiple_choice' %}
+            <div class="space-y-2.5">
+              {% for choice in question.choices.all %}
+                <label class="option-card flex cursor-pointer items-center gap-3.5 rounded-xl border border-slate-200 bg-white p-4 transition hover:border-teal-500 hover:bg-teal-50/30">
+                  <input
+                    type="radio"
+                    name="question_{{ question.id }}"
+                    value="{{ choice.id }}"
+                    class="h-4 w-4 accent-teal-700"
+                    required
+                  />
+                  <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-slate-300 bg-slate-50 font-mono text-xs font-bold text-slate-700">
+                    {{ choice.label }}
+                  </span>
+                  <span class="text-sm sm:text-base text-slate-800">{{ choice.text }}</span>
+                </label>
+              {% endfor %}
+            </div>
+          {% elif question.question_type == 'trichotomous' %}
+            <div class="space-y-2.5">
+              {% for val, label in trichotomous_options %}
+                <label class="option-card flex cursor-pointer items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-3.5 transition hover:border-teal-500 hover:bg-teal-50/30">
+                  <div class="flex items-center gap-3">
+                    <input
+                      type="radio"
+                      name="question_{{ question.id }}"
+                      value="{{ val }}"
+                      class="h-4 w-4 accent-teal-700"
+                      required
+                    />
+                    <span class="text-sm sm:text-base text-slate-800">{{ label }}</span>
+                  </div>
+                </label>
+              {% endfor %}
+            </div>
+          {% elif question.question_type == 'forced_choice' %}
+            <div class="overflow-hidden rounded-xl border border-slate-200">
+              <table class="w-full text-left text-sm">
+                <thead class="bg-slate-50 text-xs font-semibold uppercase text-slate-500">
+                  <tr>
+                    <th class="px-4 py-3">Descriptor</th>
+                    <th class="px-4 py-3 text-center">MÁS (+)</th>
+                    <th class="px-4 py-3 text-center">MENOS (-)</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 bg-white">
+                  {% for choice in question.choices.all %}
+                    <tr class="hover:bg-slate-50/60">
+                      <td class="px-4 py-3 font-medium text-slate-900">{{ choice.text }}</td>
+                      <td class="px-4 py-3 text-center">
+                        <input
+                          type="radio"
+                          name="question_{{ question.id }}_most"
+                          value="{{ choice.label }}"
+                          data-fc-group="{{ question.id }}"
+                          data-fc-role="most"
+                          class="h-4 w-4 accent-emerald-700 cursor-pointer"
+                        />
+                      </td>
+                      <td class="px-4 py-3 text-center">
+                        <input
+                          type="radio"
+                          name="question_{{ question.id }}_least"
+                          value="{{ choice.label }}"
+                          data-fc-group="{{ question.id }}"
+                          data-fc-role="least"
+                          class="h-4 w-4 accent-rose-700 cursor-pointer"
+                        />
+                      </td>
+                    </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          {% elif question.question_type == 'luscher_round' %}
+            <div class="luscher-widget space-y-4" data-question-id="{{ question.id }}">
+              <input type="hidden" name="question_{{ question.id }}_order" class="luscher-order-input" value="" />
+              <div class="flex items-center justify-between text-xs text-slate-600">
+                <span>Haz clic en orden de preferencia (1.° al 8.°).</span>
+                <button type="button" class="luscher-reset rounded-lg border border-slate-300 px-3 py-1 font-semibold text-slate-700 hover:bg-slate-50">
+                  Reiniciar orden
+                </button>
+              </div>
+              <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                {% for code, cname, bg, fg in luscher_colors %}
+                  <button
+                    type="button"
+                    data-color-code="{{ code }}"
+                    style="background-color: {{ bg }}; color: {{ fg }};"
+                    class="luscher-card relative flex h-24 flex-col items-center justify-center rounded-xl border-2 border-slate-200 font-semibold shadow-xs transition hover:scale-[1.02] cursor-pointer"
+                  >
+                    <span class="luscher-rank hidden absolute top-2 right-2 flex h-6 w-6 items-center justify-center rounded-full bg-white text-xs font-bold text-slate-900 shadow"></span>
+                    <span class="text-sm">{{ cname }}</span>
+                  </button>
+                {% endfor %}
+              </div>
+            </div>
+          {% elif question.question_type == 'projective_canvas' %}
+            <div class="projective-widget space-y-4" data-stimulus="{{ question.explanation|default:'' }}">
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+                <span>Dibuja libremente en el recuadro y escribe un título o descripción.</span>
+                <button type="button" class="canvas-clear rounded-lg border border-slate-300 px-3 py-1 font-semibold text-slate-700 hover:bg-slate-50">
+                  Limpiar lienzo
+                </button>
+              </div>
+              <div class="rounded-xl border-2 border-slate-300 bg-white overflow-hidden">
+                <canvas
+                  width="560"
+                  height="300"
+                  class="projective-canvas w-full touch-none cursor-crosshair bg-white block"
+                ></canvas>
+              </div>
+              <input type="hidden" name="question_{{ question.id }}_image" class="canvas-image-input" value="" />
+              <div>
+                <label class="block text-xs font-semibold text-slate-700">Título o asociación del dibujo <span class="text-rose-600">*</span></label>
+                <input
+                  type="text"
+                  name="question_{{ question.id }}_title"
+                  maxlength="200"
+                  placeholder="Ej. Título breve de tu dibujo..."
+                  class="canvas-title-input mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-teal-600 focus:ring-2 focus:ring-teal-600/15 focus:outline-none"
+                />
+              </div>
+            </div>
+          {% else %}
+            <div class="space-y-2.5">
+              {% for val, label in likert_options %}
+                <label class="option-card flex cursor-pointer items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-3.5 transition hover:border-teal-500 hover:bg-teal-50/30">
+                  <div class="flex items-center gap-3">
+                    <input
+                      type="radio"
+                      name="question_{{ question.id }}"
+                      value="{{ val }}"
+                      class="h-4 w-4 accent-teal-700"
+                      required
+                    />
+                    <span class="text-sm sm:text-base text-slate-800">{{ label }}</span>
+                  </div>
+                  <span class="font-mono text-xs text-slate-400">{{ val }}/5</span>
+                </label>
+              {% endfor %}
+            </div>
+          {% endif %}
+        </fieldset>
+      {% endfor %}
+
+      <p id="validation-hint" class="mt-4 hidden rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-medium text-rose-700">
+        Por favor, seleccione una respuesta para continuar con el protocolo.
+      </p>
+
+      <div class="mt-8 flex items-center justify-between gap-4 border-t border-slate-200 pt-6">
+        <button
+          type="button"
+          id="prev-btn"
+          class="rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition"
+          disabled
+        >
+          ← Anterior
+        </button>
+
+        <div class="flex items-center gap-3">
+          <button
+            type="button"
+            id="next-btn"
+            class="rounded-xl bg-teal-700 px-5 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-teal-800 transition"
+          >
+            Siguiente →
+          </button>
+
+          <button
+            type="submit"
+            id="submit-btn"
+            class="hidden rounded-xl bg-emerald-700 px-5 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-emerald-800 transition"
+          >
+            Finalizar y Ver Informe ✓
+          </button>
+        </div>
+      </div>
+    </form>
+  </div>
+</section>
+
+<script>
+  (function () {
+    const steps = Array.from(document.querySelectorAll('.question-step'));
+    const total = steps.length;
+    let current = 0;
+    let elapsedSeconds = 0;
+
+    const progressBar = document.getElementById('progress-bar');
+    const stepCounter = document.getElementById('step-counter');
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+    const submitBtn = document.getElementById('submit-btn');
+    const guestBox = document.getElementById('guest-name-box');
+    const validationHint = document.getElementById('validation-hint');
+    const timerDisplay = document.getElementById('timer-display');
+    const durationInput = document.getElementById('duration_seconds');
+    const hasInvitationLimit = {{ forced_time_limit_minutes|yesno:"true,false" }};
+    const isTimedTest = hasInvitationLimit || "{{ assessment.test_type }}" === "wonderlic" || "{{ assessment.test_type }}" === "terman";
+    const timeLimitSeconds = {% if remaining_seconds is not None %}{{ remaining_seconds }}{% else %}{{ assessment.estimated_minutes|default:12 }} * 60{% endif %};
+    let autoSubmitted = false;
+
+    setInterval(() => {
+      elapsedSeconds += 1;
+      durationInput.value = elapsedSeconds;
+      if (isTimedTest) {
+        const remaining = Math.max(0, timeLimitSeconds - elapsedSeconds);
+        const mins = String(Math.floor(remaining / 60)).padStart(2, '0');
+        const secs = String(remaining % 60).padStart(2, '0');
+        timerDisplay.textContent = `${mins}:${secs} rest.`;
+        if (remaining <= 60) {
+          timerDisplay.classList.add('text-rose-600', 'font-bold');
+        }
+        if (hasInvitationLimit && remaining === 0 && !autoSubmitted) {
+          autoSubmitted = true;
+          const autoInput = document.getElementById('auto_submitted');
+          if (autoInput) autoInput.value = '1';
+          document.getElementById('assessment-form').submit();
+        }
+      } else {
+        const mins = String(Math.floor(elapsedSeconds / 60)).padStart(2, '0');
+        const secs = String(elapsedSeconds % 60).padStart(2, '0');
+        timerDisplay.textContent = `${mins}:${secs}`;
+      }
+    }, 1000);
+
+    // Visual Domino Tile Renderer for [a|b] tokens in Domino test
+    if ("{{ assessment.test_type }}" === "domino") {
+      const pipCoords = {
+        '0': [],
+        '1': [[14, 14]],
+        '2': [[7, 7], [21, 21]],
+        '3': [[7, 7], [14, 14], [21, 21]],
+        '4': [[7, 7], [21, 7], [7, 21], [21, 21]],
+        '5': [[7, 7], [21, 7], [14, 14], [7, 21], [21, 21]],
+        '6': [[7, 6], [21, 6], [7, 14], [21, 14], [7, 22], [21, 22]],
+      };
+      const renderHalf = (val) => {
+        if (val === '?') {
+          return `<svg width="28" height="28" viewBox="0 0 28 28"><text x="14" y="19" text-anchor="middle" font-size="14" font-weight="bold" fill="#0369a1">?</text></svg>`;
+        }
+        const pips = (pipCoords[val] || []).map(([cx, cy]) => `<circle cx="${cx}" cy="${cy}" r="2.4" fill="#0f172a"/>`).join('');
+        return `<svg width="28" height="28" viewBox="0 0 28 28">${pips}</svg>`;
+      };
+      const renderDomino = (top, bot) =>
+        `<span class="inline-flex flex-col items-center rounded-lg border-2 border-slate-700 bg-white px-0.5 py-0.5 align-middle shadow-2xs mx-1">${renderHalf(top)}<span class="h-0.5 w-6 bg-slate-700"></span>${renderHalf(bot)}</span>`;
+
+      document.querySelectorAll('.question-step legend, .question-step .option-card span:last-child').forEach((el) => {
+        if (/\[[0-6?]\|[0-6?]\]/.test(el.textContent)) {
+          el.innerHTML = el.textContent.replace(/\[([0-6?])\|([0-6?])\]/g, (_, a, b) => renderDomino(a, b));
+        }
+      });
+    }
+
+    function currentAnswered() {
+      const step = steps[current];
+      const qtype = step.dataset.questionType;
+      if (qtype === 'forced_choice') {
+        const most = step.querySelector('input[data-fc-role="most"]:checked');
+        const least = step.querySelector('input[data-fc-role="least"]:checked');
+        return Boolean(most && least && most.value !== least.value);
+      }
+      if (qtype === 'luscher_round') {
+        const orderVal = step.querySelector('.luscher-order-input')?.value || '';
+        return orderVal.split(',').filter(Boolean).length === 8;
+      }
+      if (qtype === 'projective_canvas') {
+        const titleVal = (step.querySelector('.canvas-title-input')?.value || '').trim();
+        return titleVal.length > 0;
+      }
+      return Boolean(step.querySelector('input[type="radio"]:checked'));
+    }
+
+    function renderStep() {
+      steps.forEach((step, idx) => {
+        step.classList.toggle('hidden', idx !== current);
+      });
+      if (guestBox) guestBox.classList.toggle('hidden', current !== 0);
+      validationHint.classList.add('hidden');
+
+      const pct = Math.round(((current + 1) / total) * 100);
+      progressBar.style.width = `${pct}%`;
+      stepCounter.textContent = `Pregunta ${current + 1} de ${total}`;
+
+      prevBtn.disabled = current === 0;
+      const isLast = current === total - 1;
+      nextBtn.classList.toggle('hidden', isLast);
+      submitBtn.classList.toggle('hidden', !isLast);
+    }
+
+    prevBtn.addEventListener('click', () => {
+      if (current > 0) {
+        current -= 1;
+        renderStep();
+      }
+    });
+
+    nextBtn.addEventListener('click', () => {
+      if (!currentAnswered()) {
+        validationHint.classList.remove('hidden');
+        return;
+      }
+      if (current < total - 1) {
+        current += 1;
+        renderStep();
+      }
+    });
+
+    steps.forEach((step) => {
+      step.querySelectorAll('input[type="radio"]').forEach((radio) => {
+        radio.addEventListener('change', () => {
+          validationHint.classList.add('hidden');
+          const role = radio.dataset.fcRole;
+          if (role) {
+            const otherRole = role === 'most' ? 'least' : 'most';
+            const conflict = step.querySelector(`input[data-fc-role="${otherRole}"][value="${radio.value}"]:checked`);
+            if (conflict) conflict.checked = false;
+            return;
+          }
+          step.querySelectorAll('.option-card').forEach((card) => {
+            card.classList.remove('border-teal-600', 'bg-teal-50/70', 'ring-1', 'ring-teal-600/20');
+          });
+          const card = radio.closest('.option-card');
+          if (card) card.classList.add('border-teal-600', 'bg-teal-50/70', 'ring-1', 'ring-teal-600/20');
+        });
+      });
+    });
+
+    // Lüscher 8-color ranking widget
+    document.querySelectorAll('.luscher-widget').forEach((widget) => {
+      const hiddenInput = widget.querySelector('.luscher-order-input');
+      const cards = Array.from(widget.querySelectorAll('.luscher-card'));
+      const resetBtn = widget.querySelector('.luscher-reset');
+      let selectedOrder = [];
+
+      const syncUI = () => {
+        hiddenInput.value = selectedOrder.join(',');
+        cards.forEach((card) => {
+          const code = card.dataset.colorCode;
+          const idx = selectedOrder.indexOf(code);
+          const badge = card.querySelector('.luscher-rank');
+          if (idx !== -1) {
+            badge.textContent = String(idx + 1);
+            badge.classList.remove('hidden');
+            card.classList.add('opacity-70', 'ring-2', 'ring-teal-600');
+          } else {
+            badge.classList.add('hidden');
+            card.classList.remove('opacity-70', 'ring-2', 'ring-teal-600');
+          }
+        });
+      };
+
+      cards.forEach((card) => {
+        card.addEventListener('click', () => {
+          const code = card.dataset.colorCode;
+          if (!selectedOrder.includes(code)) {
+            selectedOrder.push(code);
+            validationHint.classList.add('hidden');
+            syncUI();
+          }
+        });
+      });
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          selectedOrder = [];
+          syncUI();
+        });
+      }
+    });
+
+    // Projective HTML5 Canvas widget (Wartegg stimuli + free drawing)
+    function drawWarteggStimulus(ctx, w, h, code) {
+      ctx.save();
+      ctx.strokeStyle = '#0f172a';
+      ctx.fillStyle = '#0f172a';
+      ctx.lineWidth = 2.5;
+      if (code === 'W1') {
+        ctx.beginPath(); ctx.arc(w / 2, h / 2, 4, 0, Math.PI * 2); ctx.fill();
+      } else if (code === 'W2') {
+        ctx.beginPath(); ctx.moveTo(110, 90); ctx.bezierCurveTo(140, 65, 165, 115, 195, 85); ctx.stroke();
+      } else if (code === 'W3') {
+        ctx.beginPath();
+        ctx.moveTo(120, 220); ctx.lineTo(120, 175);
+        ctx.moveTo(145, 220); ctx.lineTo(145, 145);
+        ctx.moveTo(170, 220); ctx.lineTo(170, 110);
+        ctx.stroke();
+      } else if (code === 'W4') {
+        ctx.fillRect(w - 130, 65, 26, 26);
+      } else if (code === 'W5') {
+        ctx.beginPath();
+        ctx.moveTo(90, 220); ctx.lineTo(155, 165);
+        ctx.moveTo(135, 150); ctx.lineTo(195, 200);
+        ctx.stroke();
+      } else if (code === 'W6') {
+        ctx.beginPath();
+        ctx.moveTo(120, 110); ctx.lineTo(220, 110);
+        ctx.moveTo(310, 145); ctx.lineTo(310, 225);
+        ctx.stroke();
+      } else if (code === 'W7') {
+        for (let i = 0; i < 6; i++) {
+          const ang = Math.PI * 0.2 + i * 0.35;
+          ctx.beginPath();
+          ctx.arc(320 + Math.cos(ang) * 32, 165 + Math.sin(ang) * 32, 2.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      } else if (code === 'W8') {
+        ctx.beginPath(); ctx.arc(w / 2, 175, 110, Math.PI * 1.15, Math.PI * 1.85); ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    document.querySelectorAll('.projective-widget').forEach((widget) => {
+      const canvas = widget.querySelector('.projective-canvas');
+      const hiddenImg = widget.querySelector('.canvas-image-input');
+      const clearBtn = widget.querySelector('.canvas-clear');
+      const stimulus = widget.dataset.stimulus || '';
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+
+      const resetCanvas = () => {
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        drawWarteggStimulus(ctx, canvas.width, canvas.height, stimulus);
+        hiddenImg.value = canvas.toDataURL('image/png');
+      };
+      resetCanvas();
+
+      let drawing = false;
+      const getPos = (evt) => {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
+        const clientY = evt.touches ? evt.touches[0].clientY : evt.clientY;
+        return {
+          x: ((clientX - rect.left) / rect.width) * canvas.width,
+          y: ((clientY - rect.top) / rect.height) * canvas.height,
+        };
+      };
+      const startDraw = (e) => {
+        drawing = true;
+        const p = getPos(e);
+        ctx.strokeStyle = '#0f766e';
+        ctx.lineWidth = 2.5;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+      };
+      const moveDraw = (e) => {
+        if (!drawing) return;
+        const p = getPos(e);
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+      };
+      const endDraw = () => {
+        if (!drawing) return;
+        drawing = false;
+        hiddenImg.value = canvas.toDataURL('image/png');
+      };
+
+      canvas.addEventListener('mousedown', startDraw);
+      canvas.addEventListener('mousemove', moveDraw);
+      window.addEventListener('mouseup', endDraw);
+      canvas.addEventListener('touchstart', (e) => { e.preventDefault(); startDraw(e); }, { passive: false });
+      canvas.addEventListener('touchmove', (e) => { e.preventDefault(); moveDraw(e); }, { passive: false });
+      canvas.addEventListener('touchend', endDraw);
+      if (clearBtn) clearBtn.addEventListener('click', resetCanvas);
+    });
+
+    document.getElementById('assessment-form').addEventListener('submit', (e) => {
+      if (!currentAnswered()) {
+        e.preventDefault();
+        validationHint.classList.remove('hidden');
+      }
+    });
+
+    renderStep();
+  })();
+</script>
+{% endblock %}

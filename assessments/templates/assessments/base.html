@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}PsicoTest · Sistema Clínico de Evaluación Psicológica{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            mono: ['"IBM Plex Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: #f4f7f8;
+    }
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 8mm 10mm;
+      }
+      html,
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-card {
+        background: #ffffff !important;
+        border-color: #cbd5e1 !important;
+        box-shadow: none !important;
+      }
+      .print-avoid-break {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen text-slate-900 font-sans antialiased selection:bg-teal-100 selection:text-teal-900 flex flex-col">
+  <!-- Clinical Top Status Strip -->
+  <div class="no-print bg-[#0b3b49] text-teal-50/90 text-[11px] border-b border-teal-900/40">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-1.5 sm:px-6">
+      <div class="flex items-center gap-2">
+        <span class="inline-block h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+        <span>Unidad de Evaluación Psicométrica · Protocolo Estandarizado</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Clinical Header -->
+  <header class="no-print sticky top-0 z-30 border-b border-slate-200/90 bg-white/95 backdrop-blur">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
+      <a href="{% if request.user.is_authenticated and request.user.is_superuser %}{% url 'assessments:superuser_dashboard' %}{% else %}{% url 'assessments:home' %}{% endif %}" class="flex items-center gap-3 group shrink-0">
+        <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-teal-700 text-white shadow-xs group-hover:bg-teal-800 transition">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 6v12"/>
+            <path d="M6 12h12"/>
+            <rect x="3" y="3" width="18" height="18" rx="4" stroke-opacity="0.35"/>
+          </svg>
+        </span>
+        <div class="leading-tight">
+          <span class="block text-base font-bold tracking-tight text-slate-900 group-hover:text-teal-800 transition">
+            PsicoTest
+          </span>
+          <span class="block text-[10px] font-semibold uppercase tracking-[0.14em] text-teal-700">
+            {% if request.user.is_authenticated and request.user.is_superuser %}
+              Administración General
+            {% elif request.user.is_authenticated and request.user.enterprise_profile %}
+              Portal Empresarial
+            {% else %}
+              Evaluación Clínica
+            {% endif %}
+          </span>
+        </div>
+      </a>
+
+      {% if request.user.is_authenticated and request.user.is_superuser %}
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
+          <a href="{% url 'assessments:superuser_dashboard' %}" class="hover:text-teal-800 transition">Estadísticas</a>
+          <a href="{% url 'assessments:superuser_results' %}" class="hover:text-teal-800 transition">Análisis de Resultados</a>
+          <a href="{% url 'assessments:superuser_users' %}" class="hover:text-teal-800 transition">Control de Usuarios</a>
+          <a href="{% url 'assessments:account_settings' %}" class="hover:text-teal-800 transition">Configuración</a>
+          <a href="/admin/" class="hover:text-teal-800 transition">Django Admin</a>
+        </nav>
+      {% elif request.user.is_authenticated and request.user.enterprise_profile %}
+        {# El acceso al panel empresarial se maneja desde el botón de perfil en la derecha #}
+      {% else %}
+        {# El acceso a Mi Ficha y Configuración se maneja desde el botón de perfil en la derecha #}
+      {% endif %}
+
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        {% if request.user.is_authenticated %}
+          <a
+            href="{% if request.user.is_superuser %}{% url 'assessments:superuser_dashboard' %}{% elif request.user.enterprise_profile %}{% url 'assessments:enterprise_dashboard' %}{% else %}{% url 'assessments:profile' %}{% endif %}"
+            class="inline-flex items-center gap-1.5 rounded-lg border border-teal-200 bg-teal-50 px-3 py-1.5 text-xs font-semibold text-teal-800 hover:bg-teal-100 transition"
+          >
+            <svg class="h-3.5 w-3.5 text-teal-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+              <circle cx="12" cy="7" r="4"/>
+            </svg>
+            <span class="max-w-[140px] truncate">
+              {% if request.user.is_superuser %}
+                Admin · {{ request.user.username }}
+              {% elif request.user.enterprise_profile %}
+                {{ request.user.enterprise_profile.business_name }}
+              {% else %}
+                {{ request.user.get_full_name|default:request.user.username|upper }}
+              {% endif %}
+            </span>
+          </a>
+          <a
+            href="{% url 'assessments:logout' %}"
+            class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-50 transition"
+          >
+            Salir
+          </a>
+        {% elif not invitation and request.resolver_match.url_name != 'invitation_entry' and request.resolver_match.url_name != 'invitation_take' %}
+          <a
+            href="{% url 'assessments:login' %}"
+            class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition"
+          >
+            Ingresar
+          </a>
+          <a
+            href="{% url 'assessments:register' %}"
+            class="inline-flex items-center gap-1.5 rounded-lg bg-teal-700 px-3.5 py-1.5 text-xs font-semibold text-white shadow-xs hover:bg-teal-800 transition"
+          >
+            <span>Registrarse</span>
+          </a>
+        {% endif %}
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    {% if messages %}
+      <div class="mx-auto max-w-5xl px-4 pt-6 sm:px-6 no-print">
+        {% for message in messages %}
+          <div class="mb-3 flex items-start gap-2.5 rounded-xl border px-4 py-3 text-sm {% if 'error' in message.tags %}border-rose-200 bg-rose-50 text-rose-800{% elif 'success' in message.tags %}border-emerald-200 bg-emerald-50 text-emerald-800{% else %}border-teal-200 bg-teal-50 text-teal-800{% endif %}">
+            <svg class="mt-0.5 h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="12" y1="8" x2="12" y2="12"/>
+              <line x1="12" y1="16" x2="12.01" y2="16"/>
+            </svg>
+            <span>{{ message }}</span>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="no-print border-t border-slate-200 bg-white mt-16">
+    <div class="mx-auto max-w-6xl px-4 py-7 sm:px-6">
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div class="max-w-2xl">
+          <p class="text-xs font-semibold text-slate-700">
+            PsicoTest · Sistema de Evaluación Psicológica y Psicométrica
+          </p>
+          <p class="mt-1 text-xs text-slate-500 leading-relaxed">
+            Aviso clínico: Los instrumentos disponibles ofrecen orientación psicométrica automatizada y no sustituyen una valoración diagnóstica presencial realizada por un profesional de la salud mental.
+            <a href="{% url 'assessments:system_purpose' %}" class="font-semibold text-teal-700 hover:text-teal-800 underline underline-offset-2 ml-1">Propósito del sistema</a>
+            ·
+            <a href="{% url 'assessments:scientific_info' %}" class="font-semibold text-teal-700 hover:text-teal-800 underline underline-offset-2">Ver respaldo científico y bibliografía</a>
+          </p>
+        </div>
+        <div class="text-xs text-slate-500 sm:text-right shrink-0">
+          <p>Desarrollado por <a href="https://jose-lopez-m.vercel.app/" target="_blank" rel="noopener noreferrer" class="font-semibold text-teal-700 hover:text-teal-800 underline underline-offset-2">José López</a></p>
+          <p class="mt-0.5 font-mono text-[11px] text-slate-400">Django · Chart.js · Reporte PDF</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

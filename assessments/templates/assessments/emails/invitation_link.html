@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+  <body style="margin:0;padding:0;background-color:#f8fafc;font-family:Arial,Helvetica,sans-serif;color:#0f172a;">
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color:#f8fafc;padding:28px 16px;">
+      <tr>
+        <td align="center">
+          <table role="presentation" width="600" cellspacing="0" cellpadding="0" style="max-width:600px;width:100%;background-color:#ffffff;border:1px solid #e2e8f0;border-radius:16px;overflow:hidden;">
+            <tr>
+              <td style="background-color:#0f766e;padding:22px 28px;color:#ffffff;">
+                <p style="margin:0;font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:#ccfbf1;">PsicoTest · Evaluación Clínica y Organizacional</p>
+                <h1 style="margin:6px 0 0;font-size:20px;font-weight:700;color:#ffffff;">Invitación a Evaluación Psicométrica</h1>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding:28px;">
+                <p style="margin:0 0 14px;font-size:14px;line-height:1.6;color:#334155;">
+                  Hola, <strong>{{ enterprise.business_name }}</strong> te ha invitado a completar la siguiente evaluación psicométrica:
+                </p>
+
+                <div style="background-color:#f1f5f9;border:1px solid #e2e8f0;border-radius:12px;padding:16px 18px;margin-bottom:18px;">
+                  <p style="margin:0;font-size:16px;font-weight:700;color:#0f172a;">{{ assessment.title }}</p>
+                  <p style="margin:6px 0 0;font-size:13px;color:#475569;">
+                    Tiempo límite una vez iniciada: <strong>{{ time_limit_minutes }} minutos</strong>
+                  </p>
+                </div>
+
+                <p style="margin:0 0 14px;font-size:13px;line-height:1.6;color:#475569;">
+                  Antes de comenzar las preguntas deberás ingresar tus datos personales. Ten en cuenta que, al finalizar, tus resultados se enviarán a tu correo electrónico y también estarán disponibles para <strong>{{ enterprise.business_name }}</strong>.
+                </p>
+
+                <table role="presentation" cellspacing="0" cellpadding="0" style="margin:24px 0;">
+                  <tr>
+                    <td align="center" style="border-radius:10px;background-color:#0f766e;">
+                      <a href="{{ invitation_url }}" style="display:inline-block;padding:13px 24px;font-size:14px;font-weight:700;color:#ffffff;text-decoration:none;">
+                        Ingresar y Comenzar Evaluación →
+                      </a>
+                    </td>
+                  </tr>
+                </table>
+
+                <p style="margin:0;font-size:11px;line-height:1.5;color:#64748b;">
+                  Este enlace es único y personal para <strong>{{ invited_email }}</strong>. Si el botón no funciona, copia y pega esta dirección en tu navegador:<br />
+                  <a href="{{ invitation_url }}" style="color:#0f766e;word-break:break-all;">{{ invitation_url }}</a>
+                </p>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>

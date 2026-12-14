@@ -1,0 +1,667 @@
+{% extends 'assessments/base.html' %}
+
+{% block title %}Registro · PsicoTest{% endblock %}
+
+{% block content %}
+<section class="mx-auto max-w-2xl px-4 py-10 sm:px-6">
+  <div class="rounded-2xl border border-slate-200 bg-white shadow-xs overflow-hidden">
+    <div class="border-b border-slate-100 bg-slate-50/80 px-6 py-5 sm:px-8">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-teal-700" id="reg-header-tag">
+        {% if account_type == 'empresarial' %}
+          Registro Comercial · Empresarial
+        {% else %}
+          Admisión Clínica · Persona Natural
+        {% endif %}
+      </p>
+      <h1 class="mt-1 text-2xl font-bold text-slate-900" id="reg-header-title">
+        {% if account_type == 'empresarial' %}
+          Registro de Cuenta Empresarial
+        {% else %}
+          Registro de Paciente / Evaluado
+        {% endif %}
+      </h1>
+      <p class="mt-1 text-sm text-slate-600" id="reg-header-subtitle">
+        {% if account_type == 'empresarial' %}
+          Complete los datos comerciales de su empresa o firma personal para acceder al panel empresarial.
+        {% else %}
+          Complete sus datos personales y de contacto para vincular sus evaluaciones psicométricas e informes clínicos.
+        {% endif %}
+      </p>
+
+      <!-- Selector de tipo de cuenta: Personal vs Empresarial -->
+      <div class="mt-6 flex justify-center">
+        <div class="grid w-full max-w-md grid-cols-2 gap-1.5 rounded-2xl border border-slate-200 bg-slate-100/90 p-1.5 shadow-inner" role="tablist">
+          <button
+            type="button"
+            id="tab-btn-personal"
+            role="tab"
+            aria-selected="{% if account_type != 'empresarial' %}true{% else %}false{% endif %}"
+            class="inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold transition-all cursor-pointer {% if account_type != 'empresarial' %}bg-teal-700 text-white shadow-sm{% else %}text-slate-600 hover:bg-white/70 hover:text-slate-900{% endif %}"
+          >
+            <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+              <circle cx="12" cy="7" r="4"/>
+            </svg>
+            <span>Personal (Natural)</span>
+          </button>
+          <button
+            type="button"
+            id="tab-btn-empresarial"
+            role="tab"
+            aria-selected="{% if account_type == 'empresarial' %}true{% else %}false{% endif %}"
+            class="inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold transition-all cursor-pointer {% if account_type == 'empresarial' %}bg-teal-700 text-white shadow-sm{% else %}text-slate-600 hover:bg-white/70 hover:text-slate-900{% endif %}"
+          >
+            <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="2" width="16" height="20" rx="2" ry="2"/>
+              <path d="M9 22v-4h6v4"/>
+              <path d="M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/>
+            </svg>
+            <span>Empresarial (Comercial)</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- FORMULARIO PERSONAL (Persona Natural) -->
+    <form
+      method="post"
+      id="registro-form"
+      class="p-6 sm:p-8 space-y-5 {% if account_type == 'empresarial' %}hidden{% endif %}"
+      novalidate
+    >
+      {% csrf_token %}
+      <input type="hidden" name="account_type" value="personal" />
+      {% if next %}
+        <input type="hidden" name="next" value="{{ next }}" />
+      {% endif %}
+
+      {% if form.non_field_errors %}
+        <div class="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800">
+          {% for error in form.non_field_errors %}
+            <p>{{ error }}</p>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      <div>
+        <label for="{{ form.cedula.id_for_label }}" class="block text-xs font-semibold text-slate-700">
+          Cédula <span class="text-rose-600">*</span>
+        </label>
+        <div class="mt-1.5 flex gap-2">
+          {{ form.nacionalidad }}
+          {{ form.cedula }}
+        </div>
+        <p class="mt-1 text-[11px] text-slate-500">
+          V o E seguido de 6 a 10 dígitos.
+        </p>
+        {% if form.nacionalidad.errors %}
+          <p class="mt-1 text-xs text-rose-600">{{ form.nacionalidad.errors.0 }}</p>
+        {% endif %}
+        {% if form.cedula.errors %}
+          <p class="mt-1 text-xs text-rose-600">{{ form.cedula.errors.0 }}</p>
+        {% endif %}
+      </div>
+
+      <div class="grid gap-5 sm:grid-cols-2">
+        <div>
+          <label for="{{ form.nombre.id_for_label }}" class="block text-xs font-semibold text-slate-700">
+            {{ form.nombre.label }} <span class="text-rose-600">*</span>
+          </label>
+          {{ form.nombre }}
+          {% if form.nombre.errors %}
+            <p class="mt-1 text-xs text-rose-600">{{ form.nombre.errors.0 }}</p>
+          {% endif %}
+        </div>
+
+        <div>
+          <label for="{{ form.apellido.id_for_label }}" class="block text-xs font-semibold text-slate-700">
+            {{ form.apellido.label }} <span class="text-rose-600">*</span>
+          </label>
+          {{ form.apellido }}
+          {% if form.apellido.errors %}
+            <p class="mt-1 text-xs text-rose-600">{{ form.apellido.errors.0 }}</p>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="grid gap-5 sm:grid-cols-2">
+        <div>
+          <label for="{{ form.fecha_nacimiento.id_for_label }}" class="block text-xs font-semibold text-slate-700">
+            {{ form.fecha_nacimiento.label }} <span class="text-rose-600">*</span>
+          </label>
+          {{ form.fecha_nacimiento }}
+          <p id="error-constitution-date" class="mt-1 hidden text-xs text-rose-600"></p>
+          {% if form.fecha_nacimiento.errors %}
+            <p class="mt-1 text-xs text-rose-600">{{ form.fecha_nacimiento.errors.0 }}</p>
+          {% endif %}
+        </div>
+
+        <div>
+          <label for="{{ form.genero.id_for_label }}" class="block text-xs font-semibold text-slate-700">
+            {{ form.genero.label }} <span class="text-rose-600">*</span>
+          </label>
+          {{ form.genero }}
+          {% if form.genero.errors %}
+            <p class="mt-1 text-xs text-rose-600">{{ form.genero.errors.0 }}</p>
+          {% endif %}
+        </div>
+      </div>
+
+      <div>
+        <label for="{{ form.correo.id_for_label }}" class="block text-xs font-semibold text-slate-700">
+          {{ form.correo.label }} <span class="text-rose-600">*</span>
+        </label>
+        {{ form.correo }}
+        <p id="email-error" class="mt-1 hidden text-xs text-rose-600"></p>
+        {% if form.correo.errors %}
+          <p class="mt-1 text-xs text-rose-600">{{ form.correo.errors.0 }}</p>
+        {% endif %}
+      </div>
+
+      <div class="grid gap-5 sm:grid-cols-2">
+        <div>
+          <label for="{{ form.password.id_for_label }}" class="block text-xs font-semibold text-slate-700">
+            {{ form.password.label }} <span class="text-rose-600">*</span>
+          </label>
+          {{ form.password }}
+          {% if form.password.errors %}
+            <p class="mt-1 text-xs text-rose-600">{{ form.password.errors.0 }}</p>
+          {% endif %}
+        </div>
+
+        <div>
+          <label for="{{ form.password_confirm.id_for_label }}" class="block text-xs font-semibold text-slate-700">
+            {{ form.password_confirm.label }} <span class="text-rose-600">*</span>
+          </label>
+          {{ form.password_confirm }}
+          {% if form.password_confirm.errors %}
+            <p class="mt-1 text-xs text-rose-600">{{ form.password_confirm.errors.0 }}</p>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs">
+        <span id="validation-status-dot" class="h-2 w-2 rounded-full bg-rose-600 animate-pulse"></span>
+        <span id="validation-status-label" class="font-semibold text-rose-700">
+          Campos obligatorios pendientes
+        </span>
+      </div>
+
+      <div class="pt-2 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-t border-slate-100">
+        <p class="text-xs text-slate-500">
+          ¿Ya está registrado?
+          <a href="{% url 'assessments:login' %}" class="font-semibold text-teal-700 hover:text-teal-800 underline underline-offset-2">
+            Ingresar con correo y contraseña
+          </a>
+        </p>
+        <button
+          type="submit"
+          class="rounded-xl bg-teal-700 px-6 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-teal-800 transition"
+        >
+          Completar Registro
+        </button>
+      </div>
+    </form>
+
+    <!-- FORMULARIO EMPRESARIAL (Comercial: Jurídico / Firma Personal) -->
+    <form
+      method="post"
+      id="enterprise-registro-form"
+      class="p-6 sm:p-8 space-y-5 {% if account_type != 'empresarial' %}hidden{% endif %}"
+      novalidate
+    >
+      {% csrf_token %}
+      <input type="hidden" name="account_type" value="empresarial" />
+      {% if next %}
+        <input type="hidden" name="next" value="{{ next }}" />
+      {% endif %}
+
+      {% if enterprise_form.non_field_errors %}
+        <div class="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800">
+          {% for error in enterprise_form.non_field_errors %}
+            <p>{{ error }}</p>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      <div class="grid gap-5 sm:grid-cols-2">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700">
+            Tipo de Empresa <span class="text-rose-600">*</span>
+          </label>
+          <div class="mt-2.5 flex gap-5">
+            <label class="inline-flex items-center gap-2 text-sm text-slate-700 cursor-pointer">
+              <input
+                type="radio"
+                name="entity_type"
+                value="juridico"
+                class="text-teal-700 focus:ring-teal-600"
+                {% if enterprise_form.entity_type.value != 'firma_personal' %}checked{% endif %}
+              />
+              <span>Jurídico</span>
+            </label>
+            <label class="inline-flex items-center gap-2 text-sm text-slate-700 cursor-pointer">
+              <input
+                type="radio"
+                name="entity_type"
+                value="firma_personal"
+                class="text-teal-700 focus:ring-teal-600"
+                {% if enterprise_form.entity_type.value == 'firma_personal' %}checked{% endif %}
+              />
+              <span>Firma Personal</span>
+            </label>
+          </div>
+        </div>
+
+        <div>
+          <label for="ent-rif-number" class="block text-xs font-semibold text-slate-700">
+            RIF <span class="text-rose-600">*</span>
+          </label>
+          <div class="mt-1.5 flex gap-2">
+            <select
+              id="ent-doc-type"
+              aria-label="Prefijo de RIF"
+              class="w-20 shrink-0 rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-semibold text-slate-900 focus:border-teal-600 focus:ring-2 focus:ring-teal-600/15 focus:outline-none transition"
+            >
+              <option value="J">J</option>
+              <option value="G">G</option>
+              <option value="C">C</option>
+            </select>
+            <input
+              id="ent-rif-number"
+              type="text"
+              inputmode="numeric"
+              pattern="[0-9]*"
+              maxlength="9"
+              required
+              placeholder="Ej. 123456789"
+              class="flex-1 min-w-0 rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-teal-600 focus:ring-2 focus:ring-teal-600/15 focus:outline-none transition"
+            />
+            {{ enterprise_form.rif }}
+          </div>
+          <p id="ent-rif-hint" class="mt-1 text-[11px] text-slate-500">
+            Jurídico: J, G o C seguido de 7 a 9 dígitos. Firma Personal: V o E seguido de 9 dígitos.
+          </p>
+          {% if enterprise_form.rif.errors %}
+            <p class="mt-1 text-xs text-rose-600">{{ enterprise_form.rif.errors.0 }}</p>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="grid gap-5 sm:grid-cols-2">
+        <div>
+          <label id="label-business-name" for="{{ enterprise_form.business_name.id_for_label }}" class="block text-xs font-semibold text-slate-700">
+            Razón Social <span class="text-rose-600">*</span>
+          </label>
+          {{ enterprise_form.business_name }}
+          {% if enterprise_form.business_name.errors %}
+            <p class="mt-1 text-xs text-rose-600">{{ enterprise_form.business_name.errors.0 }}</p>
+          {% endif %}
+        </div>
+
+        <div>
+          <label for="{{ enterprise_form.correo.id_for_label }}" class="block text-xs font-semibold text-slate-700">
+            {{ enterprise_form.correo.label }} <span class="text-rose-600">*</span>
+          </label>
+          {{ enterprise_form.correo }}
+          <p id="ent-email-error" class="mt-1 hidden text-xs text-rose-600"></p>
+          {% if enterprise_form.correo.errors %}
+            <p class="mt-1 text-xs text-rose-600">{{ enterprise_form.correo.errors.0 }}</p>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="grid gap-5 sm:grid-cols-2">
+        {% include 'assessments/includes/phone_input.html' with field=enterprise_form.phone_number required=True label='Teléfono móvil' placeholder='1234567' phone_type='mobile' %}
+        {% include 'assessments/includes/phone_input.html' with field=enterprise_form.landline required=False label='Teléfono fijo' placeholder='1234567' phone_type='landline' %}
+      </div>
+
+      <div>
+        <label for="{{ enterprise_form.address.id_for_label }}" class="block text-xs font-semibold text-slate-700">
+          {{ enterprise_form.address.label }} <span class="font-normal text-slate-400">(Opcional)</span>
+        </label>
+        {{ enterprise_form.address }}
+      </div>
+
+      <div class="grid gap-5 sm:grid-cols-2">
+        <div>
+          <label for="{{ enterprise_form.password.id_for_label }}" class="block text-xs font-semibold text-slate-700">
+            {{ enterprise_form.password.label }} <span class="text-rose-600">*</span>
+          </label>
+          {{ enterprise_form.password }}
+          {% if enterprise_form.password.errors %}
+            <p class="mt-1 text-xs text-rose-600">{{ enterprise_form.password.errors.0 }}</p>
+          {% endif %}
+        </div>
+
+        <div>
+          <label for="{{ enterprise_form.password_confirm.id_for_label }}" class="block text-xs font-semibold text-slate-700">
+            {{ enterprise_form.password_confirm.label }} <span class="text-rose-600">*</span>
+          </label>
+          {{ enterprise_form.password_confirm }}
+          {% if enterprise_form.password_confirm.errors %}
+            <p class="mt-1 text-xs text-rose-600">{{ enterprise_form.password_confirm.errors.0 }}</p>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs">
+        <span id="ent-validation-status-dot" class="h-2 w-2 rounded-full bg-rose-600 animate-pulse"></span>
+        <span id="ent-validation-status-label" class="font-semibold text-rose-700">
+          Campos obligatorios pendientes
+        </span>
+      </div>
+
+      <div class="pt-2 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-t border-slate-100">
+        <p class="text-xs text-slate-500">
+          ¿Ya está registrado?
+          <a href="{% url 'assessments:login' %}" class="font-semibold text-teal-700 hover:text-teal-800 underline underline-offset-2">
+            Ingresar con correo y contraseña
+          </a>
+        </p>
+        <button
+          type="submit"
+          class="rounded-xl bg-teal-700 px-6 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-teal-800 transition"
+        >
+          Registrar Empresa
+        </button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+  const today = new Date();
+  const todayStr = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+
+  // --- Tabs Personal vs Empresarial ---
+  const tabPersonal = document.getElementById('tab-btn-personal');
+  const tabEmpresarial = document.getElementById('tab-btn-empresarial');
+  const personalForm = document.getElementById('registro-form');
+  const enterpriseForm = document.getElementById('enterprise-registro-form');
+  const headerTag = document.getElementById('reg-header-tag');
+  const headerTitle = document.getElementById('reg-header-title');
+  const headerSubtitle = document.getElementById('reg-header-subtitle');
+
+  function switchAccountTab(type) {
+    const isEnterprise = type === 'empresarial';
+    if (personalForm) personalForm.classList.toggle('hidden', isEnterprise);
+    if (enterpriseForm) enterpriseForm.classList.toggle('hidden', !isEnterprise);
+
+    if (tabPersonal && tabEmpresarial) {
+      const baseTabClass = 'inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold transition-all cursor-pointer';
+      const activeTabClass = 'bg-teal-700 text-white shadow-sm';
+      const inactiveTabClass = 'text-slate-600 hover:bg-white/70 hover:text-slate-900';
+
+      tabPersonal.setAttribute('aria-selected', String(!isEnterprise));
+      tabEmpresarial.setAttribute('aria-selected', String(isEnterprise));
+      tabPersonal.className = `${baseTabClass} ${!isEnterprise ? activeTabClass : inactiveTabClass}`;
+      tabEmpresarial.className = `${baseTabClass} ${isEnterprise ? activeTabClass : inactiveTabClass}`;
+    }
+
+    if (headerTag && headerTitle && headerSubtitle) {
+      headerTag.textContent = isEnterprise ? 'Registro Comercial · Empresarial' : 'Admisión Clínica · Persona Natural';
+      headerTitle.textContent = isEnterprise ? 'Registro de Cuenta Empresarial' : 'Registro de Paciente / Evaluado';
+      headerSubtitle.textContent = isEnterprise
+        ? 'Complete los datos comerciales de su empresa o firma personal para acceder al panel empresarial.'
+        : 'Complete sus datos personales y de contacto para vincular sus evaluaciones psicométricas e informes clínicos.';
+    }
+  }
+
+  if (tabPersonal) tabPersonal.addEventListener('click', () => switchAccountTab('personal'));
+  if (tabEmpresarial) tabEmpresarial.addEventListener('click', () => switchAccountTab('empresarial'));
+
+  // --- Componente reutilizable de teléfonos ---
+  function initPhoneGroups(scopeEl, onUpdate) {
+    if (!scopeEl) return;
+    scopeEl.querySelectorAll('.phone-group').forEach((group) => {
+      const hiddenInput = group.querySelector('.phone-hidden');
+      const selectPrefix = group.querySelector('.phone-prefix');
+      const inputDigits = group.querySelector('.phone-digits');
+      if (!hiddenInput || !selectPrefix || !inputDigits) return;
+
+      if (hiddenInput.value) {
+        const digitsOnly = hiddenInput.value.replace(/\D/g, '');
+        if (digitsOnly.length >= 7) {
+          const rest = digitsOnly.slice(-7);
+          let pref = digitsOnly.slice(0, -7);
+          if (pref.startsWith('58') && pref.length === 6) pref = '0' + pref.slice(2);
+          else if (pref.length === 3) pref = '0' + pref;
+          if (Array.from(selectPrefix.options).some((opt) => opt.value === pref)) {
+            selectPrefix.value = pref;
+          }
+          inputDigits.value = rest;
+        } else {
+          inputDigits.value = digitsOnly;
+        }
+      }
+
+      const updateHidden = () => {
+        hiddenInput.value = (selectPrefix.value && inputDigits.value) ? (selectPrefix.value + inputDigits.value) : '';
+        onUpdate();
+      };
+
+      selectPrefix.addEventListener('change', () => {
+        inputDigits.setCustomValidity('');
+        updateHidden();
+      });
+
+      inputDigits.addEventListener('input', function () {
+        inputDigits.setCustomValidity('');
+        this.value = this.value.replace(/\D/g, '').slice(0, 7);
+        updateHidden();
+      });
+
+      scopeEl.addEventListener('submit', (e) => {
+        const isRequired = hiddenInput.hasAttribute('required');
+        const hasPartialData = selectPrefix.value || inputDigits.value;
+        if ((isRequired || hasPartialData) && (!selectPrefix.value || inputDigits.value.length !== 7)) {
+          e.preventDefault();
+          inputDigits.setCustomValidity('Seleccione el código y escriba exactamente 7 dígitos.');
+          inputDigits.reportValidity();
+        }
+      });
+    });
+  }
+
+  function attachDateValidation(inputEl, errorEl, onUpdate) {
+    if (!inputEl) return;
+    inputEl.setAttribute('min', '1920-01-01');
+    inputEl.setAttribute('max', todayStr);
+    inputEl.addEventListener('change', () => {
+      const val = inputEl.value;
+      if (!val) {
+        if (errorEl) errorEl.classList.add('hidden');
+        inputEl.setCustomValidity('');
+      } else if (val < '1920-01-01') {
+        const msg = 'La fecha no puede ser anterior al 01/01/1920.';
+        if (errorEl) { errorEl.textContent = msg; errorEl.classList.remove('hidden'); }
+        inputEl.setCustomValidity(msg);
+      } else if (val > todayStr) {
+        const msg = 'La fecha no puede ser posterior a la fecha actual.';
+        if (errorEl) { errorEl.textContent = msg; errorEl.classList.remove('hidden'); }
+        inputEl.setCustomValidity(msg);
+      } else {
+        if (errorEl) errorEl.classList.add('hidden');
+        inputEl.setCustomValidity('');
+      }
+      onUpdate();
+    });
+  }
+
+  function attachEmailValidation(inputEl, errorEl, onUpdate) {
+    if (!inputEl || !errorEl) return;
+    const validate = () => {
+      const val = inputEl.value.trim();
+      if (val && !emailRegex.test(val)) {
+        errorEl.textContent = 'Por favor, ingrese un correo electrónico válido.';
+        errorEl.classList.remove('hidden');
+        inputEl.classList.add('border-rose-500');
+      } else {
+        errorEl.classList.add('hidden');
+        inputEl.classList.remove('border-rose-500');
+      }
+      onUpdate();
+    };
+    inputEl.addEventListener('input', validate);
+    inputEl.addEventListener('blur', validate);
+  }
+
+  // --- Inicialización Formulario PERSONAL ---
+  if (personalForm) {
+    const birthDateInput = document.getElementById('input-constitution-date');
+    const birthDateError = document.getElementById('error-constitution-date');
+    const emailInput = document.getElementById('input-email');
+    const emailError = document.getElementById('email-error');
+    const dot = document.getElementById('validation-status-dot');
+    const label = document.getElementById('validation-status-label');
+
+    const updatePersonalStatus = () => {
+      if (!dot || !label) return;
+      let missing = 0;
+      if (!personalForm.querySelector('[name="nacionalidad"]')?.value) missing++;
+      const cedVal = (personalForm.querySelector('[name="cedula"]')?.value || '').replace(/\D/g, '');
+      if (cedVal.length < 6 || cedVal.length > 10) missing++;
+      if (!personalForm.querySelector('[name="nombre"]')?.value.trim()) missing++;
+      if (!personalForm.querySelector('[name="apellido"]')?.value.trim()) missing++;
+      const birthVal = birthDateInput?.value || '';
+      if (!birthVal || birthVal < '1920-01-01' || birthVal > todayStr) missing++;
+      if (!personalForm.querySelector('[name="genero"]')?.value) missing++;
+      const emailVal = emailInput?.value.trim() || '';
+      if (!emailVal || !emailRegex.test(emailVal)) missing++;
+      const p1 = personalForm.querySelector('[name="password"]')?.value || '';
+      const p2 = personalForm.querySelector('[name="password_confirm"]')?.value || '';
+      if (p1.length < 8) missing++;
+      if (!p2 || p1 !== p2) missing++;
+
+      if (missing > 0) {
+        dot.className = 'h-2 w-2 rounded-full bg-rose-600 animate-pulse';
+        label.className = 'font-semibold text-rose-700';
+        label.textContent = `Campos obligatorios pendientes (${missing})`;
+      } else {
+        dot.className = 'h-2 w-2 rounded-full bg-emerald-600';
+        label.className = 'font-semibold text-emerald-700';
+        label.textContent = 'Información completa y lista para registro';
+      }
+    };
+
+    attachDateValidation(birthDateInput, birthDateError, updatePersonalStatus);
+    attachEmailValidation(emailInput, emailError, updatePersonalStatus);
+
+    personalForm.querySelectorAll('input, select').forEach((el) => {
+      el.addEventListener('input', updatePersonalStatus);
+      el.addEventListener('change', updatePersonalStatus);
+    });
+    updatePersonalStatus();
+  }
+
+  // --- Inicialización Formulario EMPRESARIAL ---
+  if (enterpriseForm) {
+    const entityRadios = enterpriseForm.querySelectorAll('input[name="entity_type"]');
+    const entDocType = document.getElementById('ent-doc-type');
+    const entRifNumber = document.getElementById('ent-rif-number');
+    const entHiddenRif = document.getElementById('id-enterprise-rif');
+    const labelBusinessName = document.getElementById('label-business-name');
+    const entEmail = document.getElementById('input-enterprise-email');
+    const entEmailErr = document.getElementById('ent-email-error');
+    const entDot = document.getElementById('ent-validation-status-dot');
+    const entLabel = document.getElementById('ent-validation-status-label');
+
+    const getEntityType = () => enterpriseForm.querySelector('input[name="entity_type"]:checked')?.value || 'juridico';
+
+    const updateEnterpriseLabelsAndPrefixes = () => {
+      const type = getEntityType();
+      if (labelBusinessName) {
+        labelBusinessName.innerHTML = (type === 'firma_personal' ? 'Nombre de la Firma' : 'Razón Social') + ' <span class="text-rose-600">*</span>';
+      }
+      if (entDocType) {
+        const valid = type === 'firma_personal' ? ['V', 'E'] : ['J', 'G', 'C'];
+        const prev = entDocType.value;
+        entDocType.innerHTML = '';
+        valid.forEach((v) => {
+          const opt = document.createElement('option');
+          opt.value = v;
+          opt.textContent = v;
+          entDocType.appendChild(opt);
+        });
+        entDocType.value = valid.includes(prev) ? prev : valid[0];
+      }
+    };
+
+    const updateEnterpriseStatus = () => {
+      if (!entDot || !entLabel) return;
+      const type = getEntityType();
+      let missing = 0;
+
+      const rifVal = entHiddenRif?.value.trim() || '';
+      const rifRegex = type === 'firma_personal' ? /^[VE][0-9]{9}$/ : /^[JGC][0-9]{7,9}$/;
+      if (!rifVal || !rifRegex.test(rifVal)) missing++;
+
+      if (!enterpriseForm.querySelector('[name="business_name"]')?.value.trim()) missing++;
+
+      const emailVal = entEmail?.value.trim() || '';
+      if (!emailVal || !emailRegex.test(emailVal)) missing++;
+
+      const mobGroup = enterpriseForm.querySelector('input[name="phone_number"]')?.closest('.phone-group');
+      const mobPref = mobGroup?.querySelector('.phone-prefix')?.value || '';
+      const mobDig = mobGroup?.querySelector('.phone-digits')?.value.trim() || '';
+      if (!mobPref || mobDig.length !== 7) missing++;
+      const p1 = enterpriseForm.querySelector('[name="password"]')?.value || '';
+      const p2 = enterpriseForm.querySelector('[name="password_confirm"]')?.value || '';
+      if (p1.length < 8) missing++;
+      if (!p2 || p1 !== p2) missing++;
+
+      if (missing > 0) {
+        entDot.className = 'h-2 w-2 rounded-full bg-rose-600 animate-pulse';
+        entLabel.className = 'font-semibold text-rose-700';
+        entLabel.textContent = `Campos obligatorios pendientes (${missing})`;
+      } else {
+        entDot.className = 'h-2 w-2 rounded-full bg-emerald-600';
+        entLabel.className = 'font-semibold text-emerald-700';
+        entLabel.textContent = 'Información completa y lista para registro';
+      }
+    };
+
+    const syncEnterpriseRif = () => {
+      if (entDocType && entRifNumber && entHiddenRif) {
+        const digits = entRifNumber.value.replace(/\D/g, '').slice(0, 9);
+        entRifNumber.value = digits;
+        entHiddenRif.value = digits ? (entDocType.value + digits) : '';
+      }
+      updateEnterpriseStatus();
+    };
+
+    updateEnterpriseLabelsAndPrefixes();
+
+    if (entHiddenRif && entHiddenRif.value) {
+      const raw = entHiddenRif.value.trim().toUpperCase();
+      const first = raw.charAt(0);
+      if (Array.from(entDocType.options).some((o) => o.value === first)) {
+        entDocType.value = first;
+      }
+      entRifNumber.value = raw.replace(/\D/g, '').slice(0, 9);
+    }
+
+    entityRadios.forEach((r) => r.addEventListener('change', () => {
+      updateEnterpriseLabelsAndPrefixes();
+      syncEnterpriseRif();
+    }));
+
+    if (entRifNumber) entRifNumber.addEventListener('input', syncEnterpriseRif);
+    if (entDocType) entDocType.addEventListener('change', syncEnterpriseRif);
+
+    attachEmailValidation(entEmail, entEmailErr, updateEnterpriseStatus);
+    initPhoneGroups(enterpriseForm, updateEnterpriseStatus);
+
+    enterpriseForm.querySelectorAll('input, select').forEach((el) => {
+      el.addEventListener('input', updateEnterpriseStatus);
+      el.addEventListener('change', updateEnterpriseStatus);
+    });
+    enterpriseForm.addEventListener('submit', syncEnterpriseRif);
+    updateEnterpriseStatus();
+  }
+});
+</script>
+{% endblock %}

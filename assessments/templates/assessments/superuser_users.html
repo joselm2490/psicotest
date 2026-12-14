@@ -1,0 +1,167 @@
+{% extends 'assessments/base.html' %}
+
+{% block title %}Módulo Usuarios · Superusuario · PsicoTest{% endblock %}
+
+{% block content %}
+<section class="mx-auto max-w-6xl px-4 py-10 sm:px-6 space-y-6">
+  <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <div>
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-teal-700">
+        Administración · Módulo de Usuarios
+      </p>
+      <h1 class="mt-1 text-2xl font-bold text-slate-900">Usuarios Registrados ({{ total_filtered }})</h1>
+      <p class="mt-1 text-sm text-slate-600">
+        Consulte, filtre y administre cuentas Personales, Empresariales y de Superusuario.
+      </p>
+    </div>
+    <a
+      href="{% url 'assessments:superuser_dashboard' %}"
+      class="rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition self-start sm:self-auto"
+    >
+      ← Volver a Estadísticas
+    </a>
+  </div>
+
+  <!-- Filtros y búsqueda -->
+  <form method="get" class="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs sm:flex-row sm:items-center">
+    <input
+      type="text"
+      name="q"
+      value="{{ query }}"
+      placeholder="Buscar por nombre, razón social, correo, RIF o usuario..."
+      class="flex-1 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 placeholder-slate-400 focus:border-teal-600 focus:ring-2 focus:ring-teal-600/15 focus:outline-none"
+    />
+    <select
+      name="tipo"
+      class="rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 focus:border-teal-600 focus:ring-2 focus:ring-teal-600/15 focus:outline-none"
+    >
+      <option value="todos" {% if tipo == 'todos' %}selected{% endif %}>Todos los tipos</option>
+      <option value="personal" {% if tipo == 'personal' %}selected{% endif %}>Personal (Natural)</option>
+      <option value="empresarial" {% if tipo == 'empresarial' %}selected{% endif %}>Empresarial (Comercial)</option>
+      <option value="superuser" {% if tipo == 'superuser' %}selected{% endif %}>Superusuario</option>
+    </select>
+    <button
+      type="submit"
+      class="rounded-xl bg-teal-700 px-5 py-2 text-xs font-semibold text-white hover:bg-teal-800 transition"
+    >
+      Filtrar
+    </button>
+    {% if query or tipo != 'todos' %}
+      <a
+        href="{% url 'assessments:superuser_users' %}"
+        class="rounded-xl border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50 text-center"
+      >
+        Limpiar
+      </a>
+    {% endif %}
+  </form>
+
+  <!-- Tabla de usuarios -->
+  <div class="rounded-2xl border border-slate-200 bg-white shadow-xs overflow-hidden">
+    <div class="overflow-x-auto">
+      <table class="w-full text-left text-xs">
+        <thead class="bg-slate-50 text-[11px] font-semibold uppercase text-slate-500">
+          <tr>
+            <th class="px-5 py-3.5">Nombre / Razón Social</th>
+            <th class="px-5 py-3.5">Tipo</th>
+            <th class="px-5 py-3.5">Correo</th>
+            <th class="px-5 py-3.5">Documento / RIF</th>
+            <th class="px-5 py-3.5 text-center">Tests</th>
+            <th class="px-5 py-3.5">Registro</th>
+            <th class="px-5 py-3.5">Estado</th>
+            <th class="px-5 py-3.5 text-right">Acciones</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          {% for u in users_list %}
+            <tr class="hover:bg-slate-50/70">
+              <td class="px-5 py-3.5 font-semibold text-slate-900">
+                {% if u.enterprise_profile %}
+                  {{ u.enterprise_profile.business_name }}
+                {% else %}
+                  {{ u.get_full_name|default:u.username|upper }}
+                {% endif %}
+                <span class="block font-mono text-[11px] font-normal text-slate-400">@{{ u.username }}</span>
+              </td>
+              <td class="px-5 py-3.5">
+                {% if u.is_superuser %}
+                  <span class="rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-semibold text-amber-800">Superusuario</span>
+                {% elif u.enterprise_profile %}
+                  <span class="rounded-full bg-indigo-100 px-2.5 py-0.5 text-[11px] font-semibold text-indigo-800">{{ u.enterprise_profile.get_entity_type_display }}</span>
+                {% elif u.patient_profile %}
+                  <span class="rounded-full bg-teal-100 px-2.5 py-0.5 text-[11px] font-semibold text-teal-800">Personal</span>
+                {% else %}
+                  <span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-semibold text-slate-700">Usuario</span>
+                {% endif %}
+              </td>
+              <td class="px-5 py-3.5 text-slate-700">{{ u.email|default:"—" }}</td>
+              <td class="px-5 py-3.5 font-mono text-slate-700">
+                {% if u.enterprise_profile %}
+                  {{ u.enterprise_profile.rif }}
+                {% elif u.patient_profile and u.patient_profile.cedula %}
+                  {{ u.patient_profile.cedula }}
+                {% else %}
+                  —
+                {% endif %}
+              </td>
+              <td class="px-5 py-3.5 text-center font-mono font-semibold text-slate-800">{{ u.completed_attempts }}</td>
+              <td class="px-5 py-3.5 font-mono text-slate-500">{{ u.date_joined|date:"d/m/Y" }}</td>
+              <td class="px-5 py-3.5">
+                {% if u.is_active %}
+                  <span class="rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-800">Activo</span>
+                {% else %}
+                  <span class="rounded-full bg-rose-100 px-2.5 py-0.5 text-[11px] font-semibold text-rose-800">Inactivo</span>
+                {% endif %}
+              </td>
+              <td class="px-5 py-3.5 text-right whitespace-nowrap">
+                <div class="inline-flex items-center gap-1.5">
+                  {% if u.completed_attempts > 0 %}
+                    <a
+                      href="{% url 'assessments:superuser_results' %}?q={{ u.email|default:u.username|urlencode }}"
+                      class="rounded-lg border border-indigo-200 bg-indigo-50 px-2.5 py-1 text-[11px] font-semibold text-indigo-800 hover:bg-indigo-100 transition"
+                    >
+                      Resultados
+                    </a>
+                  {% endif %}
+                  {% if u.pk != request.user.pk %}
+                    <form method="post" action="{% url 'assessments:superuser_toggle_user_active' u.pk %}">
+                      {% csrf_token %}
+                      <button
+                        type="submit"
+                        class="rounded-lg border border-slate-200 px-2.5 py-1 text-[11px] font-semibold text-slate-700 hover:bg-slate-100 transition"
+                      >
+                        {% if u.is_active %}Desactivar{% else %}Activar{% endif %}
+                      </button>
+                    </form>
+                    <form method="post" action="{% url 'assessments:superuser_delete_user' u.pk %}" onsubmit="return confirm('¿Eliminar permanentemente este usuario?');">
+                      {% csrf_token %}
+                      <button
+                        type="submit"
+                        class="rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1 text-[11px] font-semibold text-rose-700 hover:bg-rose-100 transition"
+                      >
+                        Eliminar
+                      </button>
+                    </form>
+                  {% endif %}
+                  <a
+                    href="/admin/auth/user/{{ u.pk }}/change/"
+                    class="rounded-lg border border-teal-200 bg-teal-50 px-2.5 py-1 text-[11px] font-semibold text-teal-800 hover:bg-teal-100 transition"
+                  >
+                    Editar
+                  </a>
+                </div>
+              </td>
+            </tr>
+          {% empty %}
+            <tr>
+              <td colspan="8" class="px-5 py-8 text-center text-slate-500">
+                No se encontraron usuarios con ese criterio.
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+{% endblock %}
