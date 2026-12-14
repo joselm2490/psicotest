@@ -762,7 +762,7 @@ class ExtendedPsychometricTestsSuite(TestCase):
         self.assertContains(resp, '¿Para qué sirve PsicoTest?')
         self.assertContains(resp, 'Empresas y Recursos Humanos')
         self.assertContains(resp, 'Personas / Evaluados')
-        self.assertContains(resp, 'Psicólogos y Consultores')
+        self.assertContains(resp, 'Público General y Aspirantes')
 
     def test_16pf5_computes_decatipos_response_styles_globals_and_pdf(self):
         pf16 = Assessment.objects.get(slug='16pf')

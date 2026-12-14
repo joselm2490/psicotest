@@ -158,11 +158,11 @@ def _draw_text(
     cmds.append(f'BT {font_ref} {size:.1f} Tf {_rgb_fill(color)} {x:.1f} {y:.1f} Td ({escaped}) Tj ET')
 
 
-def _draw_medical_cross(cmds: list[str], x: float, y: float, accent: tuple[float, float, float]) -> None:
-    """Draw a clean clinical cross badge at (x, y) of size 22x22."""
-    _draw_rect(cmds, x, y, 22, 22, fill=C_WHITE)
-    _draw_rect(cmds, x + 9, y + 4, 4, 14, fill=accent)
-    _draw_rect(cmds, x + 4, y + 9, 14, 4, fill=accent)
+def _draw_brand_badge(cmds: list[str], x: float, y: float, ink: tuple[float, float, float]) -> None:
+    """Draw a Swiss-editorial PsicoTest monogram badge at (x, y) of size 22x22."""
+    _draw_rect(cmds, x, y, 22, 22, fill=C_SLATE_50)
+    _draw_text(cmds, x + 6.5, y + 6.5, 'P', size=13.5, bold=True, color=ink)
+    _draw_rect(cmds, x + 16.5, y + 16.5, 3.2, 3.2, fill=_SYS_CORAL)
 
 
 def _draw_radar_chart(
@@ -433,8 +433,8 @@ def build_attempt_pdf(attempt) -> bytes:
         # Top Swiss-editorial clinical banner (Ink + Cobalt rule + Coral dot)
         _draw_rect(cmds, 0, 742, 612, 50, fill=theme['header'])
         _draw_rect(cmds, 0, 740, 612, 2, fill=theme['accent'])
-        _draw_medical_cross(cmds, margin_x, 756, theme['header'])
-        _draw_text(cmds, margin_x + 32, 770, 'PSICOTEST  ·  UNIDAD DE EVALUACIÓN PSICOMÉTRICA', size=10, bold=True, color=C_WHITE)
+        _draw_brand_badge(cmds, margin_x, 756, theme['header'])
+        _draw_text(cmds, margin_x + 32, 770, 'PSICOTEST  ·  TALENTO Y PERSONALIDAD', size=10, bold=True, color=C_WHITE)
         _draw_rect(cmds, margin_x + 32, 758, 4.5, 4.5, fill=_SYS_CORAL)
         _draw_text(cmds, margin_x + 41, 757, theme['subtitle'], size=7.8, color=(0.80, 0.85, 0.92))
         _draw_text(cmds, 448, 764, f'Reg. #{str(attempt.id)[:8]}', size=8.5, bold=True, color=C_WHITE)
