@@ -4,12 +4,13 @@
 
 {% block content %}
 <section class="mx-auto max-w-md px-4 py-12 sm:px-6">
-  <div class="rounded-2xl border border-slate-200 bg-white shadow-xs overflow-hidden">
-    <div class="border-b border-slate-100 bg-slate-50/80 px-6 py-5">
-      <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-teal-700">
-        Acceso al Sistema
-      </p>
-      <h1 class="mt-1 text-xl font-bold text-slate-900">Ingresar al Sistema</h1>
+  <div class="rounded-2xl border border-slate-900/20 bg-paper shadow-2xs overflow-hidden">
+    <div class="border-b border-slate-900/15 bg-alabaster px-6 py-5">
+      <div class="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-cobalt">
+        <span class="h-1.5 w-1.5 rounded-full bg-cobalt"></span>
+        <span>Acceso al Sistema</span>
+      </div>
+      <h1 class="mt-1.5 font-serif text-3xl leading-tight tracking-tight text-ink">Ingresar al Sistema</h1>
       <p class="mt-1 text-xs text-slate-600">
         Acceda con su correo electrónico y contraseña registrados.
       </p>
@@ -22,7 +23,7 @@
       {% endif %}
 
       {% if form.non_field_errors %}
-        <div class="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs text-rose-800">
+        <div class="rounded-xl border border-rose-300 bg-rose-50 px-4 py-3 text-xs text-rose-900">
           {% for error in form.non_field_errors %}
             <p>{{ error }}</p>
           {% endfor %}
@@ -30,7 +31,7 @@
       {% endif %}
 
       <div>
-        <label for="{{ form.correo.id_for_label }}" class="block text-xs font-semibold text-slate-700">
+        <label for="{{ form.correo.id_for_label }}" class="block text-xs font-semibold text-ink">
           {{ form.correo.label }} <span class="text-rose-600">*</span>
         </label>
         {{ form.correo }}
@@ -40,7 +41,7 @@
       </div>
 
       <div>
-        <label for="{{ form.password.id_for_label }}" class="block text-xs font-semibold text-slate-700">
+        <label for="{{ form.password.id_for_label }}" class="block text-xs font-semibold text-ink">
           {{ form.password.label }} <span class="text-rose-600">*</span>
         </label>
         {{ form.password }}
@@ -51,20 +52,20 @@
 
       <button
         type="submit"
-        class="w-full rounded-xl bg-teal-700 px-5 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-teal-800 transition"
+        class="w-full rounded-xl bg-ink px-5 py-2.5 text-sm font-semibold text-white shadow-2xs hover:bg-cobalt transition-colors cursor-pointer"
       >
         Ingresar
       </button>
 
       <div class="text-center">
-        <a href="{% url 'assessments:password_reset_request' %}" class="text-xs font-semibold text-teal-700 hover:text-teal-800 underline underline-offset-2">
+        <a href="{% url 'assessments:password_reset_request' %}" class="text-xs font-semibold text-cobalt hover:text-ink underline underline-offset-2 transition-colors">
           ¿Olvidaste tu contraseña? Recuperar cuenta
         </a>
       </div>
 
-      <div class="border-t border-slate-100 pt-4 text-center text-xs text-slate-500">
+      <div class="border-t border-slate-900/15 pt-4 text-center text-xs text-slate-600">
         ¿Primera vez en el sistema?
-        <a href="{% url 'assessments:register' %}" class="font-semibold text-teal-700 hover:text-teal-800 underline underline-offset-2">
+        <a href="{% url 'assessments:register' %}" class="font-semibold text-cobalt hover:text-ink underline underline-offset-2 transition-colors">
           Crear una cuenta
         </a>
       </div>

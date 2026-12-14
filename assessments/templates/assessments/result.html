@@ -5,14 +5,14 @@
 {% block content %}
 <section class="mx-auto max-w-5xl px-4 py-10 sm:px-6 print:max-w-none print:px-0 print:py-0">
   <div class="no-print mb-6 flex flex-wrap items-center justify-between gap-3">
-    <a href="{% url 'assessments:home' %}" class="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-teal-800 transition">
+    <a href="{% url 'assessments:home' %}" class="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-cobalt transition-colors">
       <span aria-hidden="true">←</span>
       <span>Volver al inicio</span>
     </a>
     <div class="flex items-center gap-3">
       <a
         href="{% url 'assessments:attempt_pdf' attempt.id %}"
-        class="inline-flex items-center gap-2 rounded-xl {% if assessment.category == 'cognitive' %}bg-sky-700 hover:bg-sky-800{% elif assessment.category == 'projective' %}bg-amber-600 hover:bg-amber-700{% else %}bg-teal-700 hover:bg-teal-800{% endif %} px-4 py-2 text-xs sm:text-sm font-semibold text-white shadow-xs transition"
+        class="inline-flex items-center gap-2 rounded-xl bg-ink hover:bg-cobalt px-4 py-2 text-xs sm:text-sm font-semibold text-white shadow-xs transition-colors"
       >
         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
@@ -25,31 +25,31 @@
   </div>
 
   <!-- Clinical Report Header & Summary KPIs -->
-  <div class="print-card print-avoid-break rounded-2xl border border-slate-200 bg-white shadow-xs overflow-hidden print:rounded-xl">
-    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-slate-50/90 px-6 py-3 text-[11px] font-mono text-slate-500 sm:px-8 print:px-4 print:py-1.5 print:text-[9px]">
-      <span class="font-semibold uppercase tracking-wider text-teal-800">PsicoTest · Informe Psicométrico</span>
+  <div class="print-card print-avoid-break rounded-2xl border border-slate-900/20 bg-paper shadow-xs overflow-hidden print:rounded-xl">
+    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-900/15 bg-alabaster/90 px-6 py-3 text-[11px] font-mono text-slate-600 sm:px-8 print:px-4 print:py-1.5 print:text-[9px]">
+      <span class="font-semibold uppercase tracking-wider text-cobalt">PsicoTest · Informe Psicométrico</span>
       <span>REGISTRO #{{ attempt.id }} · {{ attempt.completed_at|date:"d/m/Y H:i" }}</span>
     </div>
 
     <div class="p-6 sm:p-8 print:p-3.5">
       <div class="flex flex-col gap-6 md:flex-row md:items-center md:justify-between print:flex-row print:items-center print:justify-between print:gap-4">
         <div>
-          <span class="inline-flex items-center gap-1.5 rounded-md border border-teal-200 bg-teal-50 px-2.5 py-1 text-xs font-semibold text-teal-800 print:px-2 print:py-0.5 print:text-[9px]">
-            <span class="h-1.5 w-1.5 rounded-full bg-teal-600"></span>
+          <span class="inline-flex items-center gap-1.5 rounded-md border border-slate-900/15 bg-alabaster px-2.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-ink print:px-2 print:py-0.5 print:text-[9px]">
+            <span class="h-1.5 w-1.5 rounded-full bg-coral"></span>
             Resultados de Evaluación
           </span>
-          <h1 class="mt-3 text-2xl font-bold text-slate-900 sm:text-3xl print:mt-1.5 print:text-lg print:leading-tight">{{ assessment.title }}</h1>
+          <h1 class="mt-3 font-serif text-3xl text-ink sm:text-4xl tracking-tight print:mt-1.5 print:text-lg print:leading-tight">{{ assessment.title }}</h1>
 
-          <dl class="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-xs text-slate-500 print:mt-1 print:gap-x-3 print:text-[9.5px]">
+          <dl class="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-xs text-slate-600 print:mt-1 print:gap-x-3 print:text-[9.5px]">
             {% if attempt.user and attempt.user.patient_profile %}
               <div>
                 <dt class="inline">Paciente: </dt>
-                <dd class="inline font-semibold text-slate-900">{{ attempt.user.get_full_name|upper }}</dd>
+                <dd class="inline font-semibold text-ink">{{ attempt.user.get_full_name|upper }}</dd>
               </div>
               {% if attempt.user.patient_profile.cedula %}
               <div>
                 <dt class="inline">Cédula: </dt>
-                <dd class="inline font-mono font-semibold text-slate-800">{{ attempt.user.patient_profile.cedula }}</dd>
+                <dd class="inline font-mono font-semibold text-ink">{{ attempt.user.patient_profile.cedula }}</dd>
               </div>
               {% endif %}
               <div>
@@ -69,7 +69,7 @@
             {% elif attempt.guest_name %}
               <div>
                 <dt class="inline">Evaluado: </dt>
-                <dd class="inline font-semibold text-slate-900">{{ attempt.guest_name }}</dd>
+                <dd class="inline font-semibold text-ink">{{ attempt.guest_name }}</dd>
               </div>
             {% endif %}
             <div>
@@ -85,27 +85,27 @@
           </dl>
         </div>
 
-        <div class="rounded-2xl border border-teal-200 bg-teal-50/60 px-6 py-4 text-center shrink-0 min-w-[200px] print:rounded-xl print:px-4 print:py-2 print:min-w-[160px]">
+        <div class="rounded-2xl border border-slate-900/20 bg-alabaster px-6 py-4 text-center shrink-0 min-w-[200px] print:rounded-xl print:px-4 print:py-2 print:min-w-[160px]">
           {% if assessment.test_type == 'iq' %}
-            <span class="block font-mono text-[11px] font-semibold uppercase tracking-wider text-sky-800 print:text-[9px]">CI Estimado</span>
-            <span class="mt-1 block font-mono text-4xl font-bold text-slate-900 print:mt-0.5 print:text-2xl">{{ payload.estimated_iq }}</span>
-            <span class="mt-1 block text-xs font-semibold text-sky-800 print:mt-0.5 print:text-[10px]">
+            <span class="block font-mono text-[11px] font-semibold uppercase tracking-wider text-cobalt print:text-[9px]">CI Estimado</span>
+            <span class="mt-1 block font-mono text-4xl font-bold text-ink print:mt-0.5 print:text-2xl">{{ payload.estimated_iq }}</span>
+            <span class="mt-1 block text-xs font-semibold text-cobalt print:mt-0.5 print:text-[10px]">
               {{ payload.band_label }} ({{ payload.correct_count }}/{{ payload.total_questions }} aciertos)
             </span>
           {% elif assessment.test_type == 'riasec' %}
-            <span class="block font-mono text-[11px] font-semibold uppercase tracking-wider text-emerald-800 print:text-[9px]">Código Holland</span>
-            <span class="mt-1 block font-mono text-3xl font-bold tracking-widest text-slate-900 print:mt-0.5 print:text-2xl">{{ payload.holland_code }}</span>
+            <span class="block font-mono text-[11px] font-semibold uppercase tracking-wider text-cobalt print:text-[9px]">Código Holland</span>
+            <span class="mt-1 block font-mono text-3xl font-bold tracking-widest text-ink print:mt-0.5 print:text-2xl">{{ payload.holland_code }}</span>
             <span class="mt-1 block text-xs text-slate-600 print:mt-0.5 print:text-[10px]">3 áreas vocacionales líderes</span>
           {% else %}
-            <span class="block font-mono text-[11px] font-semibold uppercase tracking-wider text-teal-800 print:text-[9px]">Rasgo Predominante</span>
-            <span class="mt-1 block text-xl font-bold text-slate-900 print:mt-0.5 print:text-base">{{ attempt.summary_code }}</span>
+            <span class="block font-mono text-[11px] font-semibold uppercase tracking-wider text-cobalt print:text-[9px]">Rasgo Predominante</span>
+            <span class="mt-1 block font-mono text-xl font-bold text-ink print:mt-0.5 print:text-base">{{ attempt.summary_code }}</span>
           {% endif %}
         </div>
       </div>
 
       {% if assessment.test_type == 'iq' and payload.band_summary %}
-        <div class="mt-6 rounded-xl border border-slate-200 bg-slate-50/80 p-4 text-sm text-slate-700 leading-relaxed print:mt-2.5 print:p-2 print:text-[10px] print:leading-snug">
-          <span class="font-semibold text-slate-900">Síntesis interpretativa: </span>{{ payload.band_summary }}
+        <div class="mt-6 rounded-xl border border-slate-900/15 bg-alabaster p-4 text-sm text-slate-700 leading-relaxed print:mt-2.5 print:p-2 print:text-[10px] print:leading-snug">
+          <span class="font-semibold text-ink">Síntesis interpretativa: </span>{{ payload.band_summary }}
         </div>
       {% endif %}
     </div>
@@ -113,10 +113,10 @@
 
   <!-- Chart + Dimensions Grid -->
   <div class="mt-8 grid gap-6 lg:grid-cols-12 print:mt-2.5 print:grid-cols-12 print:gap-2.5">
-    <div class="print-card print-avoid-break lg:col-span-5 print:col-span-5 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs flex flex-col justify-center print:rounded-xl print:p-3">
+    <div class="print-card print-avoid-break lg:col-span-5 print:col-span-5 rounded-2xl border border-slate-900/15 bg-paper p-6 shadow-xs flex flex-col justify-center print:rounded-xl print:p-3">
       <div class="mb-4 flex items-center justify-between print:mb-1.5">
-        <h2 class="text-base font-bold text-slate-900 print:text-xs">Perfil Gráfico</h2>
-        <span class="font-mono text-[11px] text-slate-400 print:text-[9px]">Escala 0–100%</span>
+        <h2 class="font-serif text-xl text-ink print:text-xs">Perfil Gráfico</h2>
+        <span class="font-mono text-[11px] text-slate-500 print:text-[9px]">Escala 0–100%</span>
       </div>
       <div class="relative h-72 w-full print:h-44">
         <canvas id="resultChart"></canvas>
@@ -125,22 +125,22 @@
 
     <div class="lg:col-span-7 print:col-span-7 space-y-4 print:space-y-1.5">
       {% for dim in dimensions %}
-        <div class="print-card print-avoid-break rounded-2xl border border-slate-200 bg-white p-5 shadow-xs print:rounded-xl print:p-2.5">
+        <div class="print-card print-avoid-break rounded-2xl border border-slate-900/15 bg-paper p-5 shadow-xs print:rounded-xl print:p-2.5">
           <div class="flex items-center justify-between gap-3 print:gap-2">
             <div class="flex items-baseline gap-2">
-              <h3 class="text-base font-bold text-slate-900 print:text-xs">{{ dim.name }}</h3>
+              <h3 class="text-base font-bold text-ink print:text-xs">{{ dim.name }}</h3>
               {% if dim.total %}
                 <span class="font-mono text-xs text-slate-500 print:text-[9px]">({{ dim.correct }}/{{ dim.total }})</span>
               {% endif %}
             </div>
             <div class="flex items-center gap-2 print:gap-1.5">
-              <span class="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-xs font-semibold text-slate-700 print:px-1.5 print:py-0 print:text-[9px]">
+              <span class="rounded-md border border-slate-900/15 bg-alabaster px-2.5 py-0.5 font-mono text-[11px] font-semibold text-ink print:px-1.5 print:py-0 print:text-[9px]">
                 {{ dim.level }}
               </span>
               {% if dim.decatipo %}
-                <span class="font-mono text-base font-bold text-teal-700 print:text-xs">DE {{ dim.decatipo }}/10</span>
+                <span class="font-mono text-base font-bold text-cobalt print:text-xs">DE {{ dim.decatipo }}/10</span>
               {% else %}
-                <span class="font-mono text-base font-bold {% if assessment.category == 'cognitive' %}text-sky-700{% elif assessment.category == 'projective' %}text-amber-700{% else %}text-teal-700{% endif %} print:text-xs">{{ dim.score }}%</span>
+                <span class="font-mono text-base font-bold {% if assessment.category == 'cognitive' %}text-cobalt{% elif assessment.category == 'projective' %}text-coral{% else %}text-ink{% endif %} print:text-xs">{{ dim.score }}%</span>
               {% endif %}
             </div>
           </div>
@@ -151,9 +151,9 @@
             </div>
           {% endif %}
 
-          <div class="mt-3 h-2 w-full overflow-hidden rounded-full bg-slate-100 print:mt-1 print:h-1.5">
+          <div class="mt-3 h-2 w-full overflow-hidden rounded-full bg-alabaster border border-slate-900/10 print:mt-1 print:h-1.5">
             <div
-              class="h-full rounded-full {% if assessment.category == 'cognitive' %}bg-sky-700{% elif assessment.category == 'projective' %}bg-amber-600{% else %}bg-teal-700{% endif %}"
+              class="h-full rounded-full {% if assessment.category == 'cognitive' %}bg-cobalt{% elif assessment.category == 'projective' %}bg-coral{% else %}bg-ink{% endif %}"
               style="width: {{ dim.score }}%;"
             ></div>
           </div>
@@ -167,40 +167,40 @@
   </div>
 
   {% if payload.cleaver_profile %}
-    <div class="print-card print-avoid-break mt-8 rounded-2xl border border-indigo-200 bg-indigo-50/40 p-6 space-y-4">
+    <div class="print-card print-avoid-break mt-8 rounded-2xl border border-slate-900/20 bg-paper p-6 space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <h2 class="text-lg font-bold text-slate-900">Diagnóstico Técnico Cleaver (T · M · L)</h2>
-        <span class="rounded-full px-3 py-0.5 text-xs font-semibold {% if payload.cleaver_profile.is_valid %}bg-emerald-100 text-emerald-800{% else %}bg-amber-100 text-amber-800{% endif %}">
+        <h2 class="font-serif text-2xl text-ink">Diagnóstico Técnico Cleaver (T · M · L)</h2>
+        <span class="rounded-full px-3 py-0.5 font-mono text-xs font-semibold {% if payload.cleaver_profile.is_valid %}bg-emerald-100 text-emerald-800{% else %}bg-amber-100 text-amber-800{% endif %}">
           {% if payload.cleaver_profile.is_valid %}Protocolo Válido (ΣT = {{ payload.cleaver_profile.sum_t }}){% else %}Revisar Validez (ΣT = {{ payload.cleaver_profile.sum_t }}){% endif %}
         </span>
       </div>
 
       <div class="grid gap-3 sm:grid-cols-4">
         {% for dim in dimensions %}
-          <div class="rounded-xl border border-indigo-200 bg-white p-3.5 text-xs space-y-1">
-            <p class="font-bold text-slate-900">{{ dim.code }} · {{ dim.name }}</p>
-            <p class="text-slate-600">Diario (T): <strong class="font-mono text-indigo-700">{{ dim.score }}%</strong> ({{ dim.net }})</p>
+          <div class="rounded-xl border border-slate-900/15 bg-alabaster p-3.5 text-xs space-y-1">
+            <p class="font-bold text-ink">{{ dim.code }} · {{ dim.name }}</p>
+            <p class="text-slate-600">Diario (T): <strong class="font-mono text-cobalt">{{ dim.score }}%</strong> ({{ dim.net }})</p>
             <p class="text-slate-600">Motivación (M): <strong class="font-mono text-emerald-700">{{ dim.m_pct }}%</strong> ({{ dim.most }}+)</p>
-            <p class="text-slate-600">Bajo Presión (L): <strong class="font-mono text-amber-700">{{ dim.l_pct }}%</strong> ({{ dim.least }}-)</p>
+            <p class="text-slate-600">Bajo Presión (L): <strong class="font-mono text-coral">{{ dim.l_pct }}%</strong> ({{ dim.least }}-)</p>
           </div>
         {% endfor %}
       </div>
 
       {% if payload.cleaver_profile.combination %}
-        <div class="rounded-xl border border-indigo-200 bg-white p-4 text-xs">
-          <p class="font-bold text-indigo-900">Combinación Básica: {{ payload.cleaver_profile.combination.name }} ({{ payload.cleaver_profile.combination.pair }})</p>
-          <p class="mt-1 text-slate-600 leading-relaxed">{{ payload.cleaver_profile.combination.description }}</p>
+        <div class="rounded-xl border border-slate-900/15 bg-alabaster p-4 text-xs">
+          <p class="font-bold text-cobalt">Combinación Básica: {{ payload.cleaver_profile.combination.name }} ({{ payload.cleaver_profile.combination.pair }})</p>
+          <p class="mt-1 text-slate-700 leading-relaxed">{{ payload.cleaver_profile.combination.description }}</p>
         </div>
       {% endif %}
 
       {% if payload.cleaver_profile.red_flag %}
-        <div class="rounded-xl border border-rose-200 bg-rose-50 p-3.5 text-xs text-rose-900">
+        <div class="rounded-xl border border-rose-300 bg-rose-50 p-3.5 text-xs text-rose-900">
           {{ payload.cleaver_profile.red_flag }}
         </div>
       {% endif %}
 
       {% if payload.cleaver_profile.masks %}
-        <div class="rounded-xl border border-amber-200 bg-amber-50 p-3.5 text-xs text-amber-900">
+        <div class="rounded-xl border border-amber-300 bg-amber-50 p-3.5 text-xs text-amber-900">
           <strong>Máscaras proyectadas (M vs L ≥ 20%):</strong> {{ payload.cleaver_profile.masks|join:" · " }}
         </div>
       {% endif %}
@@ -208,40 +208,40 @@
   {% endif %}
 
   {% if payload.raven_profile %}
-    <div class="print-card print-avoid-break mt-8 rounded-2xl border border-sky-200 bg-sky-50/40 p-6 space-y-5">
+    <div class="print-card print-avoid-break mt-8 rounded-2xl border border-slate-900/20 bg-paper p-6 space-y-5">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 class="text-lg font-bold text-slate-900">Protocolo Oficial de Raven (Análisis Cuantitativo y Discrepancia)</h2>
+          <h2 class="font-serif text-2xl text-ink">Protocolo Oficial de Raven (Análisis Cuantitativo y Discrepancia)</h2>
           <p class="text-xs text-slate-500">{{ payload.raven_profile.baremo_note }}</p>
         </div>
-        <span class="rounded-full px-3 py-0.5 text-xs font-semibold {% if payload.raven_profile.is_consistent %}bg-emerald-100 text-emerald-800{% else %}bg-amber-100 text-amber-800{% endif %}">
+        <span class="rounded-full px-3 py-0.5 font-mono text-xs font-semibold {% if payload.raven_profile.is_consistent %}bg-emerald-100 text-emerald-800{% else %}bg-amber-100 text-amber-800{% endif %}">
           {% if payload.raven_profile.is_consistent %}Consistente (Discrepancia ±2){% else %}Revisar Discrepancia (±2){% endif %}
         </span>
       </div>
 
       <div class="grid gap-3 sm:grid-cols-4">
-        <div class="rounded-xl border border-sky-200 bg-white p-3.5 text-center">
-          <p class="text-xs font-semibold text-slate-500">Puntaje (Escala 60)</p>
-          <p class="mt-1 font-mono text-2xl font-bold text-sky-700">{{ payload.raven_profile.score_60 }}/60</p>
+        <div class="rounded-xl border border-slate-900/15 bg-alabaster p-3.5 text-center">
+          <p class="font-mono text-[11px] font-semibold uppercase text-slate-500">Puntaje (Escala 60)</p>
+          <p class="mt-1 font-mono text-2xl font-bold text-cobalt">{{ payload.raven_profile.score_60 }}/60</p>
           <p class="text-[11px] text-slate-500">{{ payload.raven_profile.raw_score }}/{{ payload.raven_profile.total_questions }} aciertos</p>
         </div>
-        <div class="rounded-xl border border-sky-200 bg-white p-3.5 text-center">
-          <p class="text-xs font-semibold text-slate-500">Percentil (Baremo)</p>
-          <p class="mt-1 font-mono text-2xl font-bold text-sky-700">P{{ payload.raven_profile.percentile }}</p>
+        <div class="rounded-xl border border-slate-900/15 bg-alabaster p-3.5 text-center">
+          <p class="font-mono text-[11px] font-semibold uppercase text-slate-500">Percentil (Baremo)</p>
+          <p class="mt-1 font-mono text-2xl font-bold text-cobalt">P{{ payload.raven_profile.percentile }}</p>
         </div>
-        <div class="rounded-xl border border-sky-200 bg-white p-3.5 text-center">
-          <p class="text-xs font-semibold text-slate-500">Rango Oficial</p>
-          <p class="mt-1 font-mono text-2xl font-bold text-slate-900">{{ payload.raven_profile.rank }}</p>
+        <div class="rounded-xl border border-slate-900/15 bg-alabaster p-3.5 text-center">
+          <p class="font-mono text-[11px] font-semibold uppercase text-slate-500">Rango Oficial</p>
+          <p class="mt-1 font-mono text-2xl font-bold text-ink">{{ payload.raven_profile.rank }}</p>
         </div>
-        <div class="rounded-xl border border-sky-200 bg-white p-3.5 text-center">
-          <p class="text-xs font-semibold text-slate-500">Diagnóstico</p>
-          <p class="mt-1 text-sm font-bold text-sky-800">{{ payload.raven_profile.diagnosis }}</p>
+        <div class="rounded-xl border border-slate-900/15 bg-alabaster p-3.5 text-center">
+          <p class="font-mono text-[11px] font-semibold uppercase text-slate-500">Diagnóstico</p>
+          <p class="mt-1 text-sm font-bold text-ink">{{ payload.raven_profile.diagnosis }}</p>
         </div>
       </div>
 
-      <div class="overflow-x-auto rounded-xl border border-sky-200 bg-white">
-        <table class="min-w-full divide-y divide-slate-200 text-xs">
-          <thead class="bg-slate-50 text-slate-600">
+      <div class="overflow-x-auto rounded-xl border border-slate-900/15 bg-alabaster">
+        <table class="min-w-full divide-y divide-slate-900/15 text-xs">
+          <thead class="bg-alabaster font-mono text-[11px] uppercase tracking-wider text-slate-600">
             <tr>
               <th class="px-4 py-2.5 text-left font-semibold">Serie</th>
               <th class="px-4 py-2.5 text-center font-semibold">Aciertos</th>
@@ -251,10 +251,10 @@
               <th class="px-4 py-2.5 text-center font-semibold">Estado</th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-slate-100">
+          <tbody class="divide-y divide-slate-900/10 bg-paper">
             {% for dr in payload.raven_profile.discrepancy_rows %}
               <tr>
-                <td class="px-4 py-2 font-medium text-slate-900">{{ dr.name }}</td>
+                <td class="px-4 py-2 font-medium text-ink">{{ dr.name }}</td>
                 <td class="px-4 py-2 text-center font-mono">{{ dr.correct }}/{{ dr.total }}</td>
                 <td class="px-4 py-2 text-center font-mono font-bold">{{ dr.ps }}</td>
                 <td class="px-4 py-2 text-center font-mono text-slate-600">{{ dr.pe }}</td>
@@ -262,7 +262,7 @@
                   {% if dr.discrepancy > 0 %}+{{ dr.discrepancy }}{% else %}{{ dr.discrepancy }}{% endif %}
                 </td>
                 <td class="px-4 py-2 text-center">
-                  <span class="rounded-full px-2 py-0.5 text-[11px] font-semibold {% if dr.is_valid %}bg-emerald-50 text-emerald-700{% else %}bg-amber-50 text-amber-700{% endif %}">
+                  <span class="rounded-full px-2 py-0.5 font-mono text-[11px] font-semibold {% if dr.is_valid %}bg-emerald-50 text-emerald-700{% else %}bg-amber-50 text-amber-700{% endif %}">
                     {% if dr.is_valid %}Aceptable{% else %}Revisar{% endif %}
                   </span>
                 </td>
@@ -275,28 +275,28 @@
   {% endif %}
 
   {% if payload.domino_profile %}
-    <div class="print-card print-avoid-break mt-8 rounded-2xl border border-sky-200 bg-sky-50/40 p-6 space-y-4">
+    <div class="print-card print-avoid-break mt-8 rounded-2xl border border-slate-900/20 bg-paper p-6 space-y-4">
       <div>
-        <h2 class="text-lg font-bold text-slate-900">Protocolo Oficial Dominó (D-48 / D-70 · Factor G)</h2>
+        <h2 class="font-serif text-2xl text-ink">Protocolo Oficial Dominó (D-48 / D-70 · Factor G)</h2>
         <p class="text-xs text-slate-500">{{ payload.domino_profile.baremo_note }}</p>
       </div>
       <div class="grid gap-3 sm:grid-cols-4">
-        <div class="rounded-xl border border-sky-200 bg-white p-3.5 text-center">
-          <p class="text-xs font-semibold text-slate-500">Puntaje (Escala 44)</p>
-          <p class="mt-1 font-mono text-2xl font-bold text-sky-700">{{ payload.domino_profile.score_44 }}/44</p>
+        <div class="rounded-xl border border-slate-900/15 bg-alabaster p-3.5 text-center">
+          <p class="font-mono text-[11px] font-semibold uppercase text-slate-500">Puntaje (Escala 44)</p>
+          <p class="mt-1 font-mono text-2xl font-bold text-cobalt">{{ payload.domino_profile.score_44 }}/44</p>
           <p class="text-[11px] text-slate-500">{{ payload.domino_profile.raw_score }}/{{ payload.domino_profile.total_questions }} aciertos</p>
         </div>
-        <div class="rounded-xl border border-sky-200 bg-white p-3.5 text-center">
-          <p class="text-xs font-semibold text-slate-500">Percentil (Pc)</p>
-          <p class="mt-1 font-mono text-2xl font-bold text-sky-700">Pc {{ payload.domino_profile.percentile }}</p>
+        <div class="rounded-xl border border-slate-900/15 bg-alabaster p-3.5 text-center">
+          <p class="font-mono text-[11px] font-semibold uppercase text-slate-500">Percentil (Pc)</p>
+          <p class="mt-1 font-mono text-2xl font-bold text-cobalt">Pc {{ payload.domino_profile.percentile }}</p>
         </div>
-        <div class="rounded-xl border border-sky-200 bg-white p-3.5 text-center">
-          <p class="text-xs font-semibold text-slate-500">Rango Oficial</p>
-          <p class="mt-1 font-mono text-2xl font-bold text-slate-900">{{ payload.domino_profile.rank }}</p>
+        <div class="rounded-xl border border-slate-900/15 bg-alabaster p-3.5 text-center">
+          <p class="font-mono text-[11px] font-semibold uppercase text-slate-500">Rango Oficial</p>
+          <p class="mt-1 font-mono text-2xl font-bold text-ink">{{ payload.domino_profile.rank }}</p>
         </div>
-        <div class="rounded-xl border border-sky-200 bg-white p-3.5 text-center">
-          <p class="text-xs font-semibold text-slate-500">Diagnóstico</p>
-          <p class="mt-1 text-sm font-bold text-sky-800">{{ payload.domino_profile.diagnosis }}</p>
+        <div class="rounded-xl border border-slate-900/15 bg-alabaster p-3.5 text-center">
+          <p class="font-mono text-[11px] font-semibold uppercase text-slate-500">Diagnóstico</p>
+          <p class="mt-1 text-sm font-bold text-ink">{{ payload.domino_profile.diagnosis }}</p>
         </div>
       </div>
       {% if payload.domino_profile.principles_note %}
@@ -306,29 +306,29 @@
   {% endif %}
 
   {% if payload.wonderlic_profile %}
-    <div class="print-card print-avoid-break mt-8 rounded-2xl border border-sky-200 bg-sky-50/40 p-6 space-y-4">
+    <div class="print-card print-avoid-break mt-8 rounded-2xl border border-slate-900/20 bg-paper p-6 space-y-4">
       <div>
-        <h2 class="text-lg font-bold text-slate-900">Protocolo Oficial Wonderlic (Forma A · 12 minutos)</h2>
+        <h2 class="font-serif text-2xl text-ink">Protocolo Oficial Wonderlic (Forma A · 12 minutos)</h2>
         <p class="text-xs text-slate-500">{{ payload.wonderlic_profile.baremo_note }}</p>
       </div>
       <div class="grid gap-3 sm:grid-cols-4">
-        <div class="rounded-xl border border-sky-200 bg-white p-3.5 text-center">
-          <p class="text-xs font-semibold text-slate-500">Aciertos / Errores</p>
-          <p class="mt-1 font-mono text-2xl font-bold text-sky-700">{{ payload.wonderlic_profile.raw_score }} / {{ payload.wonderlic_profile.errors_count }}</p>
+        <div class="rounded-xl border border-slate-900/15 bg-alabaster p-3.5 text-center">
+          <p class="font-mono text-[11px] font-semibold uppercase text-slate-500">Aciertos / Errores</p>
+          <p class="mt-1 font-mono text-2xl font-bold text-cobalt">{{ payload.wonderlic_profile.raw_score }} / {{ payload.wonderlic_profile.errors_count }}</p>
           <p class="text-[11px] text-slate-500">de {{ payload.wonderlic_profile.total_questions }} reactivos</p>
         </div>
-        <div class="rounded-xl border border-sky-200 bg-white p-3.5 text-center">
-          <p class="text-xs font-semibold text-slate-500">Ajuste por Edad</p>
-          <p class="mt-1 font-mono text-lg font-bold text-slate-900">+{{ payload.wonderlic_profile.age_adjustment }} pts</p>
+        <div class="rounded-xl border border-slate-900/15 bg-alabaster p-3.5 text-center">
+          <p class="font-mono text-[11px] font-semibold uppercase text-slate-500">Ajuste por Edad</p>
+          <p class="mt-1 font-mono text-lg font-bold text-ink">+{{ payload.wonderlic_profile.age_adjustment }} pts</p>
           <p class="text-[11px] text-slate-500">{{ payload.wonderlic_profile.age_band }}</p>
         </div>
-        <div class="rounded-xl border border-sky-200 bg-white p-3.5 text-center">
-          <p class="text-xs font-semibold text-slate-500">Calif. Corregida (/50)</p>
-          <p class="mt-1 font-mono text-2xl font-bold text-sky-700">{{ payload.wonderlic_profile.corrected_score }}/50</p>
+        <div class="rounded-xl border border-slate-900/15 bg-alabaster p-3.5 text-center">
+          <p class="font-mono text-[11px] font-semibold uppercase text-slate-500">Calif. Corregida (/50)</p>
+          <p class="mt-1 font-mono text-2xl font-bold text-cobalt">{{ payload.wonderlic_profile.corrected_score }}/50</p>
         </div>
-        <div class="rounded-xl border border-sky-200 bg-white p-3.5 text-center">
-          <p class="text-xs font-semibold text-slate-500">Diagnóstico (Tabla 3)</p>
-          <p class="mt-1 text-sm font-bold text-sky-800">{{ payload.wonderlic_profile.diagnosis }}</p>
+        <div class="rounded-xl border border-slate-900/15 bg-alabaster p-3.5 text-center">
+          <p class="font-mono text-[11px] font-semibold uppercase text-slate-500">Diagnóstico (Tabla 3)</p>
+          <p class="mt-1 text-sm font-bold text-ink">{{ payload.wonderlic_profile.diagnosis }}</p>
         </div>
       </div>
       <p class="text-xs text-slate-700">{{ payload.wonderlic_profile.interpretation }}</p>
@@ -336,48 +336,48 @@
   {% endif %}
 
   {% if payload.terman_profile %}
-    <div class="print-card print-avoid-break mt-8 rounded-2xl border border-sky-200 bg-sky-50/40 p-6 space-y-5">
+    <div class="print-card print-avoid-break mt-8 rounded-2xl border border-slate-900/20 bg-paper p-6 space-y-5">
       <div>
-        <h2 class="text-lg font-bold text-slate-900">Protocolo Oficial Terman-Merrill (10 Series)</h2>
+        <h2 class="font-serif text-2xl text-ink">Protocolo Oficial Terman-Merrill (10 Series)</h2>
         <p class="text-xs text-slate-500">{{ payload.terman_profile.baremo_note }}</p>
       </div>
       <div class="grid gap-3 sm:grid-cols-4">
-        <div class="rounded-xl border border-sky-200 bg-white p-3.5 text-center">
-          <p class="text-xs font-semibold text-slate-500">Puntaje (Escala 207)</p>
-          <p class="mt-1 font-mono text-2xl font-bold text-sky-700">{{ payload.terman_profile.score_207 }}/207</p>
+        <div class="rounded-xl border border-slate-900/15 bg-alabaster p-3.5 text-center">
+          <p class="font-mono text-[11px] font-semibold uppercase text-slate-500">Puntaje (Escala 207)</p>
+          <p class="mt-1 font-mono text-2xl font-bold text-cobalt">{{ payload.terman_profile.score_207 }}/207</p>
           <p class="text-[11px] text-slate-500">{{ payload.terman_profile.raw_score }}/{{ payload.terman_profile.total_questions }} aciertos</p>
         </div>
-        <div class="rounded-xl border border-sky-200 bg-white p-3.5 text-center">
-          <p class="text-xs font-semibold text-slate-500">CI Terman / Rango</p>
-          <p class="mt-1 font-mono text-2xl font-bold text-slate-900">{{ payload.terman_profile.terman_ci }} · {{ payload.terman_profile.rank }}</p>
+        <div class="rounded-xl border border-slate-900/15 bg-alabaster p-3.5 text-center">
+          <p class="font-mono text-[11px] font-semibold uppercase text-slate-500">CI Terman / Rango</p>
+          <p class="mt-1 font-mono text-2xl font-bold text-ink">{{ payload.terman_profile.terman_ci }} · {{ payload.terman_profile.rank }}</p>
         </div>
-        <div class="rounded-xl border border-sky-200 bg-white p-3.5 text-center">
-          <p class="text-xs font-semibold text-slate-500">Diagnóstico Oficial</p>
-          <p class="mt-1 text-sm font-bold text-sky-800">{{ payload.terman_profile.diagnosis }}</p>
+        <div class="rounded-xl border border-slate-900/15 bg-alabaster p-3.5 text-center">
+          <p class="font-mono text-[11px] font-semibold uppercase text-slate-500">Diagnóstico Oficial</p>
+          <p class="mt-1 text-sm font-bold text-ink">{{ payload.terman_profile.diagnosis }}</p>
         </div>
-        <div class="rounded-xl border border-sky-200 bg-white p-3.5 text-center">
-          <p class="text-xs font-semibold text-slate-500">Capacidad de Aprendizaje</p>
+        <div class="rounded-xl border border-slate-900/15 bg-alabaster p-3.5 text-center">
+          <p class="font-mono text-[11px] font-semibold uppercase text-slate-500">Capacidad de Aprendizaje</p>
           <p class="mt-1 text-sm font-bold text-emerald-700">{{ payload.terman_profile.learning_capacity }}</p>
         </div>
       </div>
 
-      <div class="overflow-x-auto rounded-xl border border-sky-200 bg-white">
-        <table class="min-w-full divide-y divide-slate-200 text-xs">
-          <thead class="bg-slate-50 text-slate-600">
+      <div class="overflow-x-auto rounded-xl border border-slate-900/15 bg-alabaster">
+        <table class="min-w-full divide-y divide-slate-900/15 text-xs">
+          <thead class="bg-alabaster font-mono text-[11px] uppercase tracking-wider text-slate-600">
             <tr>
-              <th class="px-4 py-2 text-left font-semibold">Serie</th>
-              <th class="px-4 py-2 text-center font-semibold">Aciertos</th>
-              <th class="px-4 py-2 text-center font-semibold">Rendimiento</th>
-              <th class="px-4 py-2 text-center font-semibold">Nivel Oficial</th>
+              <th class="px-4 py-2.5 text-left font-semibold">Serie</th>
+              <th class="px-4 py-2.5 text-center font-semibold">Aciertos</th>
+              <th class="px-4 py-2.5 text-center font-semibold">Rendimiento</th>
+              <th class="px-4 py-2.5 text-center font-semibold">Nivel Oficial</th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-slate-100">
+          <tbody class="divide-y divide-slate-900/10 bg-paper">
             {% for sr in payload.terman_profile.series_rows %}
               <tr>
-                <td class="px-4 py-1.5 font-medium text-slate-900">{{ sr.name }}</td>
+                <td class="px-4 py-1.5 font-medium text-ink">{{ sr.name }}</td>
                 <td class="px-4 py-1.5 text-center font-mono">{{ sr.correct }}/{{ sr.total }}</td>
                 <td class="px-4 py-1.5 text-center font-mono">{{ sr.score }}%</td>
-                <td class="px-4 py-1.5 text-center font-semibold text-sky-700">{{ sr.level_code }} ({{ sr.level_name }})</td>
+                <td class="px-4 py-1.5 text-center font-semibold text-cobalt">{{ sr.level_code }} ({{ sr.level_name }})</td>
               </tr>
             {% endfor %}
           </tbody>
@@ -387,25 +387,25 @@
   {% endif %}
 
   {% if payload.pf16_profile %}
-    <div class="print-card print-avoid-break mt-8 rounded-2xl border border-teal-200 bg-teal-50/40 p-6 space-y-5">
+    <div class="print-card print-avoid-break mt-8 rounded-2xl border border-slate-900/20 bg-paper p-6 space-y-5">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 class="text-lg font-bold text-slate-900">Interpretación Oficial 16PF-5 (COP / TEA Ediciones)</h2>
+          <h2 class="font-serif text-2xl text-ink">Interpretación Oficial 16PF-5 (COP / TEA Ediciones)</h2>
           <p class="text-xs text-slate-500">{{ payload.pf16_profile.scale_note }}</p>
         </div>
-        <span class="rounded-full px-3 py-0.5 text-xs font-semibold {% if payload.pf16_profile.is_valid %}bg-emerald-100 text-emerald-800{% else %}bg-amber-100 text-amber-800{% endif %}">
+        <span class="rounded-full px-3 py-0.5 font-mono text-xs font-semibold {% if payload.pf16_profile.is_valid %}bg-emerald-100 text-emerald-800{% else %}bg-amber-100 text-amber-800{% endif %}">
           {% if payload.pf16_profile.is_valid %}Estilos de Respuesta: Válido{% else %}Estilos de Respuesta: Revisar Validez{% endif %}
         </span>
       </div>
 
       <div>
-        <h3 class="text-xs font-bold uppercase tracking-wider text-teal-800 mb-2">1. Estilos de Respuesta (MI · IN · AQ)</h3>
+        <h3 class="font-mono text-xs font-bold uppercase tracking-wider text-cobalt mb-2">1. Estilos de Respuesta (MI · IN · AQ)</h3>
         <div class="grid gap-3 sm:grid-cols-3">
           {% for st in payload.pf16_profile.response_styles %}
-            <div class="rounded-xl border border-teal-200 bg-white p-4 text-xs space-y-1">
+            <div class="rounded-xl border border-slate-900/15 bg-alabaster p-4 text-xs space-y-1">
               <div class="flex items-center justify-between">
-                <span class="font-bold text-slate-900">{{ st.code }} · {{ st.name }}</span>
-                <span class="font-mono font-bold {% if st.status == 'warning' %}text-amber-700{% else %}text-teal-700{% endif %}">DE {{ st.decatipo }}/10</span>
+                <span class="font-bold text-ink">{{ st.code }} · {{ st.name }}</span>
+                <span class="font-mono font-bold {% if st.status == 'warning' %}text-amber-700{% else %}text-cobalt{% endif %}">DE {{ st.decatipo }}/10</span>
               </div>
               <p class="font-semibold {% if st.status == 'warning' %}text-amber-700{% else %}text-emerald-700{% endif %}">{{ st.level }}</p>
               <p class="text-slate-600 leading-relaxed">{{ st.interpretation }}</p>
@@ -415,19 +415,19 @@
       </div>
 
       <div>
-        <h3 class="text-xs font-bold uppercase tracking-wider text-teal-800 mb-2">2. Dimensiones Globales (Factores de Segundo Orden)</h3>
+        <h3 class="font-mono text-xs font-bold uppercase tracking-wider text-cobalt mb-2">2. Dimensiones Globales (Factores de Segundo Orden)</h3>
         <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
           {% for gd in payload.pf16_profile.global_dimensions %}
-            <div class="rounded-xl border border-teal-200 bg-white p-3.5 text-xs space-y-1.5">
+            <div class="rounded-xl border border-slate-900/15 bg-alabaster p-3.5 text-xs space-y-1.5">
               <div class="flex items-center justify-between">
-                <span class="font-bold text-slate-900">{{ gd.code }} · {{ gd.name }}</span>
-                <span class="font-mono font-bold text-teal-700">DE {{ gd.decatipo }}</span>
+                <span class="font-bold text-ink">{{ gd.code }} · {{ gd.name }}</span>
+                <span class="font-mono font-bold text-cobalt">DE {{ gd.decatipo }}</span>
               </div>
               <p class="text-[11px] font-medium text-slate-500">{{ gd.low_pole }} ↔ {{ gd.high_pole }}</p>
-              <div class="h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
-                <div class="h-full rounded-full bg-teal-700" style="width: {{ gd.score }}%;"></div>
+              <div class="h-1.5 w-full overflow-hidden rounded-full bg-slate-200">
+                <div class="h-full rounded-full bg-cobalt" style="width: {{ gd.score }}%;"></div>
               </div>
-              <p class="font-semibold text-slate-700">{{ gd.level }}</p>
+              <p class="font-semibold text-ink">{{ gd.level }}</p>
               <p class="text-slate-600 leading-relaxed">{{ gd.interpretation }}</p>
             </div>
           {% endfor %}
@@ -437,37 +437,37 @@
   {% endif %}
 
   {% if payload.ipv_indices %}
-    <div class="print-card print-avoid-break mt-8 rounded-2xl border border-emerald-200 bg-emerald-50/50 p-6 space-y-4">
+    <div class="print-card print-avoid-break mt-8 rounded-2xl border border-slate-900/20 bg-paper p-6 space-y-4">
       <div>
-        <h2 class="text-lg font-bold text-slate-900">Índices Globales Comerciales (IPV · Decatipos 1–10)</h2>
+        <h2 class="font-serif text-2xl text-ink">Índices Globales Comerciales (IPV · Decatipos 1–10)</h2>
         {% if payload.ipv_indices.scale_note %}
           <p class="text-xs text-slate-500">{{ payload.ipv_indices.scale_note }}</p>
         {% endif %}
       </div>
       <div class="grid gap-4 sm:grid-cols-3">
-        <div class="rounded-xl border border-emerald-200 bg-white p-4 text-center">
-          <p class="text-xs font-semibold text-slate-500">Disposición General (DGV)</p>
+        <div class="rounded-xl border border-slate-900/15 bg-alabaster p-4 text-center">
+          <p class="font-mono text-[11px] font-semibold uppercase text-slate-500">Disposición General (DGV)</p>
           <p class="mt-1 font-mono text-2xl font-bold text-emerald-700">DE {{ payload.ipv_indices.dgv_decatipo }}/10</p>
           <p class="text-xs font-mono text-slate-500">PN {{ payload.ipv_indices.dgv }}%</p>
         </div>
-        <div class="rounded-xl border border-emerald-200 bg-white p-4 text-center">
-          <p class="text-xs font-semibold text-slate-500">Factor R (Receptividad · I–IV)</p>
-          <p class="mt-1 font-mono text-2xl font-bold text-teal-700">DE {{ payload.ipv_indices.r_decatipo }}/10</p>
+        <div class="rounded-xl border border-slate-900/15 bg-alabaster p-4 text-center">
+          <p class="font-mono text-[11px] font-semibold uppercase text-slate-500">Factor R (Receptividad · I–IV)</p>
+          <p class="mt-1 font-mono text-2xl font-bold text-cobalt">DE {{ payload.ipv_indices.r_decatipo }}/10</p>
           <p class="text-xs font-mono text-slate-500">PN {{ payload.ipv_indices.receptividad }}%</p>
         </div>
-        <div class="rounded-xl border border-emerald-200 bg-white p-4 text-center">
-          <p class="text-xs font-semibold text-slate-500">Factor A (Agresividad · V–VIII)</p>
-          <p class="mt-1 font-mono text-2xl font-bold text-indigo-700">DE {{ payload.ipv_indices.a_decatipo }}/10</p>
+        <div class="rounded-xl border border-slate-900/15 bg-alabaster p-4 text-center">
+          <p class="font-mono text-[11px] font-semibold uppercase text-slate-500">Factor A (Agresividad · V–VIII)</p>
+          <p class="mt-1 font-mono text-2xl font-bold text-coral">DE {{ payload.ipv_indices.a_decatipo }}/10</p>
           <p class="text-xs font-mono text-slate-500">PN {{ payload.ipv_indices.agresividad }}%</p>
         </div>
       </div>
       {% if payload.ipv_indices.general_dimensions %}
         <div class="grid gap-3 sm:grid-cols-3">
           {% for gd in payload.ipv_indices.general_dimensions %}
-            <div class="rounded-xl border border-emerald-200 bg-white p-3.5 text-xs space-y-1">
+            <div class="rounded-xl border border-slate-900/15 bg-alabaster p-3.5 text-xs space-y-1">
               <div class="flex items-center justify-between">
-                <span class="font-bold text-slate-900">{{ gd.code }} · {{ gd.name }}</span>
-                <span class="font-semibold text-emerald-700">{{ gd.level }}</span>
+                <span class="font-bold text-ink">{{ gd.code }} · {{ gd.name }}</span>
+                <span class="font-mono font-semibold text-cobalt">{{ gd.level }}</span>
               </div>
               <p class="text-slate-600 leading-relaxed">{{ gd.interpretation }}</p>
             </div>
@@ -478,20 +478,20 @@
   {% endif %}
 
   {% if payload.luscher_rounds %}
-    <div class="print-card print-avoid-break mt-8 rounded-2xl border border-slate-200 bg-white p-6 space-y-4">
-      <h2 class="text-lg font-bold text-slate-900">Secuencias de Lüscher (Ronda 1 vs Ronda 2)</h2>
+    <div class="print-card print-avoid-break mt-8 rounded-2xl border border-slate-900/20 bg-paper p-6 space-y-4">
+      <h2 class="font-serif text-2xl text-ink">Secuencias de Lüscher (Ronda 1 vs Ronda 2)</h2>
       <div class="grid gap-4 sm:grid-cols-2 text-xs">
-        <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
-          <p class="font-semibold text-slate-700">Ronda 1 (Situación actual)</p>
+        <div class="rounded-xl border border-slate-900/15 bg-alabaster p-4">
+          <p class="font-semibold text-ink">Ronda 1 (Situación actual)</p>
           <p class="mt-1 font-mono text-slate-600">{{ payload.luscher_rounds.r1|join:" → " }}</p>
         </div>
-        <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
-          <p class="font-semibold text-slate-700">Ronda 2 (Tendencia estructural)</p>
+        <div class="rounded-xl border border-slate-900/15 bg-alabaster p-4">
+          <p class="font-semibold text-ink">Ronda 2 (Tendencia estructural)</p>
           <p class="mt-1 font-mono text-slate-600">{{ payload.luscher_rounds.r2|join:" → " }}</p>
         </div>
       </div>
       {% if payload.luscher_rounds.alerts %}
-        <div class="rounded-xl border border-amber-200 bg-amber-50 p-4 text-xs text-amber-900 space-y-1">
+        <div class="rounded-xl border border-amber-300 bg-amber-50 p-4 text-xs text-amber-900 space-y-1">
           <p class="font-bold">Indicadores clínicos detectados:</p>
           {% for alert in payload.luscher_rounds.alerts %}
             <p>• {{ alert }}</p>
@@ -502,14 +502,14 @@
   {% endif %}
 
   {% if payload.projective_items %}
-    <div class="print-card mt-8 rounded-2xl border border-slate-200 bg-white p-6 space-y-4">
-      <h2 class="text-lg font-bold text-slate-900">Protocolo Gráfico Proyectivo</h2>
+    <div class="print-card mt-8 rounded-2xl border border-slate-900/20 bg-paper p-6 space-y-4">
+      <h2 class="font-serif text-2xl text-ink">Protocolo Gráfico Proyectivo</h2>
       <div class="grid gap-4 sm:grid-cols-2">
         {% for item in payload.projective_items %}
-          <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-2">
-            <p class="text-xs font-bold text-teal-800">{{ item.title }}</p>
+          <div class="rounded-xl border border-slate-900/15 bg-alabaster p-4 space-y-2">
+            <p class="font-mono text-xs font-bold text-cobalt">{{ item.title }}</p>
             {% if item.image_data %}
-              <img src="{{ item.image_data }}" alt="{{ item.title }}" class="w-full rounded-lg border border-slate-200 bg-white" />
+              <img src="{{ item.image_data }}" alt="{{ item.title }}" class="w-full rounded-lg border border-slate-900/15 bg-white" />
             {% endif %}
             <p class="text-xs text-slate-700"><strong>Título / Asociación:</strong> {{ item.user_title }}</p>
             <p class="text-[11px] text-slate-500">{{ item.clinical_notes }}</p>
@@ -520,16 +520,16 @@
   {% endif %}
 
   {% if assessment.test_type == 'riasec' and payload.recommended_careers %}
-    <div class="print-card print-avoid-break mt-8 rounded-2xl border border-emerald-200 bg-emerald-50/50 p-6 print:mt-2.5 print:rounded-xl print:p-3">
+    <div class="print-card print-avoid-break mt-8 rounded-2xl border border-slate-900/20 bg-paper p-6 print:mt-2.5 print:rounded-xl print:p-3">
       <div class="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 class="text-lg font-bold text-slate-900 print:text-xs">Áreas profesionales recomendadas ({{ payload.holland_code }})</h2>
+        <h2 class="font-serif text-2xl text-ink print:text-xs">Áreas profesionales recomendadas ({{ payload.holland_code }})</h2>
         <p class="text-sm text-slate-600 print:text-[10px]">
           Alineadas con tus tres dimensiones líderes
         </p>
       </div>
       <div class="mt-4 flex flex-wrap gap-2.5 print:mt-2 print:gap-1.5">
         {% for career in payload.recommended_careers %}
-          <span class="rounded-xl border border-emerald-200 bg-white px-3.5 py-2 text-sm font-semibold text-emerald-900 shadow-2xs print:rounded-md print:px-2 print:py-0.5 print:text-[10px]">
+          <span class="rounded-xl border border-slate-900/15 bg-alabaster px-3.5 py-2 text-sm font-semibold text-ink shadow-2xs print:rounded-md print:px-2 print:py-0.5 print:text-[10px]">
             {{ career }}
           </span>
         {% endfor %}
@@ -538,8 +538,8 @@
   {% endif %}
 
   <!-- Printable Clinical Disclaimer -->
-  <div class="print-card print-avoid-break mt-8 rounded-xl border border-slate-200 bg-slate-50 px-5 py-4 text-xs text-slate-500 leading-relaxed print:mt-2.5 print:rounded-lg print:px-3 print:py-1.5 print:text-[9px] print:leading-snug">
-    <span class="font-semibold text-slate-700">Nota clínica:</span> Este informe es generado automáticamente con fines de orientación psicométrica y educativa. Sus resultados no constituyen un diagnóstico clínico ni reemplazan la evaluación integral de un profesional de la salud mental.
+  <div class="print-card print-avoid-break mt-8 rounded-xl border border-slate-900/15 bg-alabaster px-5 py-4 text-xs text-slate-600 leading-relaxed print:mt-2.5 print:rounded-lg print:px-3 print:py-1.5 print:text-[9px] print:leading-snug">
+    <span class="font-mono font-semibold uppercase text-ink">Nota clínica:</span> Este informe es generado automáticamente con fines de orientación psicométrica y educativa. Sus resultados no constituyen un diagnóstico clínico ni reemplazan la evaluación integral de un profesional de la salud mental.
   </div>
 </section>
 
@@ -560,10 +560,10 @@
           {
             label: 'Puntaje (%)',
             data: data.scores,
-            backgroundColor: isBar ? 'rgba(3, 105, 161, 0.28)' : 'rgba(15, 118, 110, 0.18)',
-            borderColor: isBar ? 'rgb(3, 105, 161)' : 'rgb(15, 118, 110)',
+            backgroundColor: isBar ? 'rgba(37, 99, 235, 0.22)' : 'rgba(15, 23, 42, 0.12)',
+            borderColor: isBar ? 'rgb(37, 99, 235)' : 'rgb(15, 23, 42)',
             borderWidth: 2,
-            pointBackgroundColor: isBar ? 'rgb(3, 105, 161)' : 'rgb(15, 118, 110)',
+            pointBackgroundColor: isBar ? 'rgb(37, 99, 235)' : 'rgb(224, 122, 95)',
             borderRadius: isBar ? 6 : 0,
           },
         ],

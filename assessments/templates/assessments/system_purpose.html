@@ -5,72 +5,73 @@
 {% block content %}
 <section class="mx-auto max-w-6xl px-4 py-8 sm:px-6 space-y-8">
   <!-- Hero / Enfoque del sistema -->
-  <div class="rounded-3xl border border-teal-200 bg-gradient-to-br from-[#0b3b49] via-[#0f4c5c] to-[#0f766e] p-8 sm:p-10 text-white shadow-sm">
-    <div class="flex items-center justify-between gap-4">
+  <div class="editorial-grid-lines rounded-3xl border border-slate-900/20 bg-paper p-8 sm:p-10 text-ink shadow-xs">
+    <div class="flex flex-wrap items-center justify-between gap-4">
       <a
         href="{% url 'assessments:home' %}"
         aria-label="Volver al inicio"
-        class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 shadow-xs hover:bg-slate-50 hover:text-teal-800 transition"
+        class="inline-flex items-center gap-1.5 rounded-xl border border-slate-900/20 bg-alabaster px-3 py-1.5 text-xs font-semibold text-ink hover:border-ink hover:bg-white transition-colors"
       >
         <span aria-hidden="true">&lt;</span>
         <span>Volver</span>
       </a>
-      <span class="inline-flex items-center gap-2 rounded-full border border-teal-300/30 bg-white/10 px-3.5 py-1 text-xs font-semibold tracking-wide text-teal-100">
-        Propósito y Alcance
+      <span class="inline-flex items-center gap-2 rounded-full border border-slate-900/20 bg-alabaster px-3.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-ink">
+        <span class="h-2 w-2 rounded-full bg-cobalt"></span>
+        <span>Propósito y Alcance</span>
       </span>
     </div>
 
-    <h1 class="mt-4 text-2xl sm:text-4xl font-extrabold tracking-tight">
+    <h1 class="mt-5 font-serif text-3xl sm:text-5xl tracking-tight text-ink leading-[1.08]">
       ¿Para qué sirve PsicoTest?
     </h1>
-    <p class="mt-3 max-w-3xl text-sm sm:text-base text-teal-50/90 leading-relaxed">
-      A nivel de usuario final, <strong>PsicoTest</strong> sirve para <strong>evaluar la personalidad, las capacidades cognitivas y la orientación vocacional</strong> de una persona de forma rápida, guiada y automatizada, adaptándose a las necesidades de cada perfil de uso.
+    <p class="mt-3 max-w-3xl text-sm sm:text-base text-slate-700 leading-relaxed">
+      A nivel de usuario final, <strong class="font-semibold text-ink">PsicoTest</strong> sirve para <strong class="font-semibold text-ink">evaluar la personalidad, las capacidades cognitivas y la orientación vocacional</strong> de una persona de forma rápida, guiada y automatizada, adaptándose a las necesidades de cada perfil de uso.
     </p>
   </div>
 
   <!-- 3 Perfiles de Uso -->
   <div class="grid gap-6 lg:grid-cols-3">
     <!-- 1. Empresas y RRHH -->
-    <article class="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+    <article class="flex flex-col justify-between rounded-2xl border border-slate-900/15 bg-paper p-6 shadow-xs">
       <div class="space-y-4">
         <div class="flex items-center gap-3">
-          <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-teal-700 border border-teal-200 font-mono text-sm font-bold">
+          <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-ink text-white font-mono text-sm font-bold">
             01
           </span>
           <div>
-            <h2 class="text-base font-bold text-slate-900">Empresas y Recursos Humanos</h2>
-            <p class="text-xs font-medium text-teal-700">Selección de Personal y Talento</p>
+            <h2 class="font-serif text-xl text-ink leading-tight">Empresas y Recursos Humanos</h2>
+            <p class="font-mono text-[11px] font-semibold text-cobalt">Selección de Personal y Talento</p>
           </div>
         </div>
 
-        <div class="space-y-3 text-sm text-slate-600 leading-relaxed">
+        <div class="space-y-3 text-sm text-slate-700 leading-relaxed">
           <div>
-            <p class="font-semibold text-slate-900">Evaluar candidatos a distancia</p>
+            <p class="font-semibold text-ink">Evaluar candidatos a distancia</p>
             <p class="mt-0.5 text-xs leading-relaxed">
               La empresa envía una invitación por correo electrónico con un enlace único de un solo uso y tiempo límite para que el postulante rinda la prueba desde cualquier lugar.
             </p>
           </div>
 
           <div>
-            <p class="font-semibold text-slate-900">Tomar decisiones de contratación o ascenso</p>
+            <p class="font-semibold text-ink">Tomar decisiones de contratación o ascenso</p>
             <p class="mt-0.5 text-xs leading-relaxed">
               Al finalizar el candidato, la empresa recibe el informe técnico en pantalla y en <strong>PDF</strong> para conocer:
             </p>
-            <ul class="mt-2 space-y-1.5 text-xs text-slate-600">
+            <ul class="mt-2 space-y-1.5 text-xs text-slate-700">
               <li class="flex items-start gap-2">
-                <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-teal-600"></span>
+                <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-cobalt"></span>
                 <span>Cómo trabaja bajo presión y su estilo conductual (<strong>Cleaver</strong>, <strong>DISC</strong>).</span>
               </li>
               <li class="flex items-start gap-2">
-                <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-teal-600"></span>
+                <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-cobalt"></span>
                 <span>Si posee perfil comercial y tolerancia al rechazo en ventas (<strong>IPV</strong>).</span>
               </li>
               <li class="flex items-start gap-2">
-                <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-teal-600"></span>
+                <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-cobalt"></span>
                 <span>Su perfil profundo de personalidad (<strong>16PF-5</strong>, <strong>Big Five</strong>).</span>
               </li>
               <li class="flex items-start gap-2">
-                <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-teal-600"></span>
+                <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-cobalt"></span>
                 <span>Su agilidad mental, lógica y resolución de problemas (<strong>Raven</strong>, <strong>Dominó</strong>, <strong>Wonderlic</strong>, <strong>Terman-Merrill</strong>).</span>
               </li>
             </ul>
@@ -78,10 +79,10 @@
         </div>
       </div>
 
-      <div class="mt-6 pt-4 border-t border-slate-100">
+      <div class="mt-6 pt-4 border-t border-slate-900/15">
         <a
           href="{% url 'assessments:register' %}?tipo=empresarial"
-          class="inline-flex items-center gap-1.5 text-xs font-semibold text-teal-700 hover:text-teal-800 transition"
+          class="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-ink hover:text-cobalt transition-colors"
         >
           <span>Registrar cuenta empresarial</span>
           <span aria-hidden="true">→</span>
@@ -90,28 +91,28 @@
     </article>
 
     <!-- 2. Personas / Evaluados Individuales -->
-    <article class="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+    <article class="flex flex-col justify-between rounded-2xl border border-slate-900/15 bg-paper p-6 shadow-xs">
       <div class="space-y-4">
         <div class="flex items-center gap-3">
-          <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sky-50 text-sky-700 border border-sky-200 font-mono text-sm font-bold">
+          <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-cobalt/10 text-cobalt border border-cobalt/25 font-mono text-sm font-bold">
             02
           </span>
           <div>
-            <h2 class="text-base font-bold text-slate-900">Personas / Evaluados</h2>
-            <p class="text-xs font-medium text-sky-700">Uso Individual y Vocacional</p>
+            <h2 class="font-serif text-xl text-ink leading-tight">Personas / Evaluados</h2>
+            <p class="font-mono text-[11px] font-semibold text-cobalt">Uso Individual y Vocacional</p>
           </div>
         </div>
 
-        <div class="space-y-3 text-sm text-slate-600 leading-relaxed">
+        <div class="space-y-3 text-sm text-slate-700 leading-relaxed">
           <div>
-            <p class="font-semibold text-slate-900">Autoconocimiento y orientación profesional</p>
+            <p class="font-semibold text-ink">Autoconocimiento y orientación profesional</p>
             <p class="mt-0.5 text-xs leading-relaxed">
               Cualquier persona puede registrarse y realizar pruebas para descubrir sus fortalezas cognitivas, rasgos de personalidad o qué áreas profesionales y carreras se adaptan mejor a su perfil (<strong>RIASEC / Holland</strong>).
             </p>
           </div>
 
           <div>
-            <p class="font-semibold text-slate-900">Historial y respaldo</p>
+            <p class="font-semibold text-ink">Historial y respaldo</p>
             <p class="mt-0.5 text-xs leading-relaxed">
               Guarda sus evaluaciones en su ficha personal (<strong>Mi Ficha</strong>) y puede descargar sus informes completos en <strong>PDF</strong> en cualquier momento.
             </p>
@@ -119,10 +120,10 @@
         </div>
       </div>
 
-      <div class="mt-6 pt-4 border-t border-slate-100">
+      <div class="mt-6 pt-4 border-t border-slate-900/15">
         <a
           href="{% url 'assessments:home' %}#tests"
-          class="inline-flex items-center gap-1.5 text-xs font-semibold text-teal-700 hover:text-teal-800 transition"
+          class="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-ink hover:text-cobalt transition-colors"
         >
           <span>Explorar batería de pruebas</span>
           <span aria-hidden="true">→</span>
@@ -131,28 +132,28 @@
     </article>
 
     <!-- 3. Psicólogos, Orientadores y Consultores -->
-    <article class="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+    <article class="flex flex-col justify-between rounded-2xl border border-slate-900/15 bg-paper p-6 shadow-xs">
       <div class="space-y-4">
         <div class="flex items-center gap-3">
-          <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 font-mono text-sm font-bold">
+          <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-coral/15 text-coral border border-coral/30 font-mono text-sm font-bold">
             03
           </span>
           <div>
-            <h2 class="text-base font-bold text-slate-900">Psicólogos y Consultores</h2>
-            <p class="text-xs font-medium text-emerald-700">Apoyo Clínico y Orientación</p>
+            <h2 class="font-serif text-xl text-ink leading-tight">Psicólogos y Consultores</h2>
+            <p class="font-mono text-[11px] font-semibold text-coral">Apoyo Clínico y Orientación</p>
           </div>
         </div>
 
-        <div class="space-y-3 text-sm text-slate-600 leading-relaxed">
+        <div class="space-y-3 text-sm text-slate-700 leading-relaxed">
           <div>
-            <p class="font-semibold text-slate-900">Automatizar la corrección y baremación</p>
+            <p class="font-semibold text-ink">Automatizar la corrección y baremación</p>
             <p class="mt-0.5 text-xs leading-relaxed">
               Evita tener que corregir manualmente hojas de respuesta o buscar en tablas impresas (<strong>decatipos</strong>, <strong>percentiles</strong>, <strong>rangos I–V</strong> y <strong>discrepancias</strong>), generando gráficos e interpretaciones estandarizadas listas para complementar una entrevista clínica o laboral.
             </p>
           </div>
 
           <div>
-            <p class="font-semibold text-slate-900">Trazabilidad y evidencia</p>
+            <p class="font-semibold text-ink">Trazabilidad y evidencia</p>
             <p class="mt-0.5 text-xs leading-relaxed">
               Cada instrumento cuenta con indicadores de validez (estilos de respuesta MI/IN/AQ, consistencia por serie o suma T) y referencias bibliográficas verificables.
             </p>
@@ -160,10 +161,10 @@
         </div>
       </div>
 
-      <div class="mt-6 pt-4 border-t border-slate-100">
+      <div class="mt-6 pt-4 border-t border-slate-900/15">
         <a
           href="{% url 'assessments:scientific_info' %}"
-          class="inline-flex items-center gap-1.5 text-xs font-semibold text-teal-700 hover:text-teal-800 transition"
+          class="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-ink hover:text-cobalt transition-colors"
         >
           <span>Ver respaldo científico y bibliografía</span>
           <span aria-hidden="true">→</span>
@@ -173,35 +174,35 @@
   </div>
 
   <!-- Guía de Aplicación en RRHH (Multisectorial) -->
-  <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs space-y-4">
+  <div class="rounded-2xl border border-slate-900/15 bg-paper p-6 shadow-xs space-y-4">
     <div>
-      <h2 class="text-lg font-bold text-slate-900">Guía de Aplicación en Recursos Humanos (Multisectorial)</h2>
-      <p class="mt-1 text-xs text-slate-500">
+      <h2 class="font-serif text-2xl text-ink">Guía de Aplicación en Recursos Humanos (Multisectorial)</h2>
+      <p class="mt-1 text-xs text-slate-600">
         Aplicable de forma transversal en empresas de cualquier sector o industria y para todos los niveles jerárquicos.
       </p>
     </div>
-    <div class="overflow-x-auto rounded-xl border border-slate-200">
-      <table class="min-w-full divide-y divide-slate-200 text-xs">
-        <thead class="bg-slate-50 text-slate-600">
+    <div class="overflow-x-auto rounded-xl border border-slate-900/15 bg-alabaster">
+      <table class="min-w-full divide-y divide-slate-900/15 text-xs">
+        <thead class="bg-alabaster font-mono text-[11px] uppercase tracking-wider text-slate-600">
           <tr>
-            <th class="px-4 py-2.5 text-left font-semibold">Instrumento</th>
-            <th class="px-4 py-2.5 text-left font-semibold">Código</th>
-            <th class="px-4 py-2.5 text-left font-semibold">Propósito en Selección de Personal</th>
-            <th class="px-4 py-2.5 text-left font-semibold">Puestos y Niveles Recomendados</th>
+            <th class="px-4 py-3 text-left font-semibold">Instrumento</th>
+            <th class="px-4 py-3 text-left font-semibold">Código</th>
+            <th class="px-4 py-3 text-left font-semibold">Propósito en Selección de Personal</th>
+            <th class="px-4 py-3 text-left font-semibold">Puestos y Niveles Recomendados</th>
           </tr>
         </thead>
-        <tbody class="divide-y divide-slate-100 text-slate-700">
-          <tr><td class="px-4 py-2 font-semibold text-slate-900">Otis Sencillo (Forma A)</td><td class="px-4 py-2 font-mono">otis</td><td class="px-4 py-2">Filtro rápido (screening) de inteligencia general y lógica cotidiana.</td><td class="px-4 py-2">Operativos, Técnicos, Administrativos y Supervisores.</td></tr>
-          <tr><td class="px-4 py-2 font-semibold text-slate-900">Marcadores Big Five (IPIP-50)</td><td class="px-4 py-2 font-mono">personalidad</td><td class="px-4 py-2">Evaluación de los 5 rasgos estables de personalidad.</td><td class="px-4 py-2">Todos los niveles y sectores económicos.</td></tr>
-          <tr><td class="px-4 py-2 font-semibold text-slate-900">O*NET Interest Profiler (RIASEC)</td><td class="px-4 py-2 font-mono">orientacion-profesional</td><td class="px-4 py-2">Ajuste motivacional persona–puesto (Person-Job Fit).</td><td class="px-4 py-2">Aprendices, Pasantes, Primer Empleo y Movilidad Interna.</td></tr>
-          <tr><td class="px-4 py-2 font-semibold text-slate-900">Evaluación Conductual DISC</td><td class="px-4 py-2 font-mono">disc</td><td class="px-4 py-2">Estilo de comunicación, liderazgo, equipo y adaptación.</td><td class="px-4 py-2">Todos los niveles (ideal para equipos y atención al público).</td></tr>
-          <tr><td class="px-4 py-2 font-semibold text-slate-900">Técnica Cleaver</td><td class="px-4 py-2 font-mono">cleaver</td><td class="px-4 py-2">Compatibilidad puesto–persona (T, M y Reacción bajo Presión L).</td><td class="px-4 py-2">Mandos Medios, Jefaturas, Gerencias y Puestos Clave.</td></tr>
-          <tr><td class="px-4 py-2 font-semibold text-slate-900">16PF-5 (Forma Abreviada)</td><td class="px-4 py-2 font-mono">16pf</td><td class="px-4 py-2">Perfil profundo de personalidad (16 rasgos, 5 globales y Factor B objetivo).</td><td class="px-4 py-2">Profesionales, Especialistas, Coordinadores y Directivos.</td></tr>
-          <tr><td class="px-4 py-2 font-semibold text-slate-900">IPV (Personalidad para Vendedores)</td><td class="px-4 py-2 font-mono">ipv</td><td class="px-4 py-2">Disposición General para la Venta (DGV), Receptividad (R) y Agresividad (A).</td><td class="px-4 py-2">Ventas, Atención al Cliente, Cobranzas y Negociación.</td></tr>
-          <tr><td class="px-4 py-2 font-semibold text-slate-900">Matrices de Raven (SPM)</td><td class="px-4 py-2 font-mono">raven</td><td class="px-4 py-2">Capacidad intelectual no verbal (Factor G) libre de sesgo cultural.</td><td class="px-4 py-2">Operarios, Producción, Logística, Seguridad y Mantenimiento.</td></tr>
-          <tr><td class="px-4 py-2 font-semibold text-slate-900">Test de Dominó (D-48 / D-70)</td><td class="px-4 py-2 font-mono">domino</td><td class="px-4 py-2">Razonamiento lógico-sistemático y abstracción numérica no verbal.</td><td class="px-4 py-2">Técnicos, Analistas, Control de Calidad, Finanzas e Ingeniería.</td></tr>
-          <tr><td class="px-4 py-2 font-semibold text-slate-900">Wonderlic (Forma A)</td><td class="px-4 py-2 font-mono">wonderlic</td><td class="px-4 py-2">Agilidad mental y precisión bajo presión de tiempo (12 min exactos).</td><td class="px-4 py-2">Administrativos, Caja, Supervisores y Gerentes.</td></tr>
-          <tr><td class="px-4 py-2 font-semibold text-slate-900">Terman-Merrill (10 Series)</td><td class="px-4 py-2 font-mono">terman-merrill</td><td class="px-4 py-2">Evaluación integral de CI y 10 aptitudes cognitivas específicas.</td><td class="px-4 py-2">Gerencias, Direcciones y Alta Especialización.</td></tr>
+        <tbody class="divide-y divide-slate-900/10 bg-paper text-slate-700">
+          <tr><td class="px-4 py-2.5 font-semibold text-ink">Otis Sencillo (Forma A)</td><td class="px-4 py-2.5 font-mono text-cobalt">otis</td><td class="px-4 py-2.5">Filtro rápido (screening) de inteligencia general y lógica cotidiana.</td><td class="px-4 py-2.5">Operativos, Técnicos, Administrativos y Supervisores.</td></tr>
+          <tr><td class="px-4 py-2.5 font-semibold text-ink">Marcadores Big Five (IPIP-50)</td><td class="px-4 py-2.5 font-mono text-cobalt">personalidad</td><td class="px-4 py-2.5">Evaluación de los 5 rasgos estables de personalidad.</td><td class="px-4 py-2.5">Todos los niveles y sectores económicos.</td></tr>
+          <tr><td class="px-4 py-2.5 font-semibold text-ink">O*NET Interest Profiler (RIASEC)</td><td class="px-4 py-2.5 font-mono text-cobalt">orientacion-profesional</td><td class="px-4 py-2.5">Ajuste motivacional persona–puesto (Person-Job Fit).</td><td class="px-4 py-2.5">Aprendices, Pasantes, Primer Empleo y Movilidad Interna.</td></tr>
+          <tr><td class="px-4 py-2.5 font-semibold text-ink">Evaluación Conductual DISC</td><td class="px-4 py-2.5 font-mono text-cobalt">disc</td><td class="px-4 py-2.5">Estilo de comunicación, liderazgo, equipo y adaptación.</td><td class="px-4 py-2.5">Todos los niveles (ideal para equipos y atención al público).</td></tr>
+          <tr><td class="px-4 py-2.5 font-semibold text-ink">Técnica Cleaver</td><td class="px-4 py-2.5 font-mono text-cobalt">cleaver</td><td class="px-4 py-2.5">Compatibilidad puesto–persona (T, M y Reacción bajo Presión L).</td><td class="px-4 py-2.5">Mandos Medios, Jefaturas, Gerencias y Puestos Clave.</td></tr>
+          <tr><td class="px-4 py-2.5 font-semibold text-ink">16PF-5 (Forma Abreviada)</td><td class="px-4 py-2.5 font-mono text-cobalt">16pf</td><td class="px-4 py-2.5">Perfil profundo de personalidad (16 rasgos, 5 globales y Factor B objetivo).</td><td class="px-4 py-2.5">Profesionales, Especialistas, Coordinadores y Directivos.</td></tr>
+          <tr><td class="px-4 py-2.5 font-semibold text-ink">IPV (Personalidad para Vendedores)</td><td class="px-4 py-2.5 font-mono text-cobalt">ipv</td><td class="px-4 py-2.5">Disposición General para la Venta (DGV), Receptividad (R) y Agresividad (A).</td><td class="px-4 py-2.5">Ventas, Atención al Cliente, Cobranzas y Negociación.</td></tr>
+          <tr><td class="px-4 py-2.5 font-semibold text-ink">Matrices de Raven (SPM)</td><td class="px-4 py-2.5 font-mono text-cobalt">raven</td><td class="px-4 py-2.5">Capacidad intelectual no verbal (Factor G) libre de sesgo cultural.</td><td class="px-4 py-2.5">Operarios, Producción, Logística, Seguridad y Mantenimiento.</td></tr>
+          <tr><td class="px-4 py-2.5 font-semibold text-ink">Test de Dominó (D-48 / D-70)</td><td class="px-4 py-2.5 font-mono text-cobalt">domino</td><td class="px-4 py-2.5">Razonamiento lógico-sistemático y abstracción numérica no verbal.</td><td class="px-4 py-2.5">Técnicos, Analistas, Control de Calidad, Finanzas e Ingeniería.</td></tr>
+          <tr><td class="px-4 py-2.5 font-semibold text-ink">Wonderlic (Forma A)</td><td class="px-4 py-2.5 font-mono text-cobalt">wonderlic</td><td class="px-4 py-2.5">Agilidad mental y precisión bajo presión de tiempo (12 min exactos).</td><td class="px-4 py-2.5">Administrativos, Caja, Supervisores y Gerentes.</td></tr>
+          <tr><td class="px-4 py-2.5 font-semibold text-ink">Terman-Merrill (10 Series)</td><td class="px-4 py-2.5 font-mono text-cobalt">terman-merrill</td><td class="px-4 py-2.5">Evaluación integral de CI y 10 aptitudes cognitivas específicas.</td><td class="px-4 py-2.5">Gerencias, Direcciones y Alta Especialización.</td></tr>
         </tbody>
       </table>
     </div>

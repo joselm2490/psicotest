@@ -5,24 +5,27 @@
 {% block content %}
 <section class="mx-auto max-w-5xl px-4 py-10 sm:px-6 space-y-8">
   <!-- Patient Clinical Card -->
-  <div class="rounded-2xl border border-slate-200 bg-white shadow-xs overflow-hidden">
-    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-slate-50/90 px-6 py-3 text-[11px] font-mono text-slate-500">
-      <span class="font-semibold uppercase tracking-wider text-teal-800">Ficha Clínica del Evaluado</span>
-      <span>{% if profile and profile.cedula %}CÉDULA: {{ profile.cedula }}{% else %}CUENTA DE USUARIO{% endif %}</span>
+  <div class="rounded-2xl border border-slate-900/20 bg-paper shadow-2xs overflow-hidden">
+    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 bg-ink px-6 py-3 text-[11px] font-mono text-slate-300">
+      <div class="flex items-center gap-2">
+        <span class="h-2 w-2 rounded-full bg-cobalt"></span>
+        <span class="font-semibold uppercase tracking-wider text-slate-100">Ficha Clínica del Evaluado</span>
+      </div>
+      <span class="text-slate-300">{% if profile and profile.cedula %}CÉDULA: {{ profile.cedula }}{% else %}CUENTA DE USUARIO{% endif %}</span>
     </div>
 
     <div class="p-6 sm:p-8">
       <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 class="text-2xl font-bold text-slate-900">{{ request.user.get_full_name|default:request.user.username|upper }}</h1>
-          <p class="mt-0.5 text-sm text-slate-500">{{ request.user.email }}</p>
+          <h1 class="font-serif text-3xl sm:text-4xl tracking-tight text-ink">{{ request.user.get_full_name|default:request.user.username|upper }}</h1>
+          <p class="mt-1 font-mono text-xs text-slate-600">{{ request.user.email }}</p>
         </div>
         <div class="flex flex-wrap items-center gap-2.5">
           <a
             href="{% url 'assessments:account_settings' %}"
-            class="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 shadow-xs hover:border-teal-300 hover:bg-teal-50 hover:text-teal-800 transition"
+            class="inline-flex items-center gap-1.5 rounded-xl border border-slate-900/20 bg-alabaster px-3.5 py-2 text-xs font-semibold text-ink hover:border-ink hover:bg-white transition-colors"
           >
-            <svg class="h-3.5 w-3.5 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg class="h-3.5 w-3.5 text-cobalt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="3"/>
               <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
             </svg>
@@ -30,7 +33,7 @@
           </a>
           <a
             href="{% url 'assessments:home' %}#tests"
-            class="rounded-xl bg-teal-700 px-4 py-2 text-xs font-semibold text-white hover:bg-teal-800 transition"
+            class="rounded-xl bg-ink px-4 py-2 text-xs font-semibold text-white shadow-2xs hover:bg-cobalt transition-colors"
           >
             Nueva Evaluación
           </a>
@@ -38,45 +41,45 @@
       </div>
 
       {% if profile %}
-        <dl class="mt-6 grid grid-cols-2 gap-4 rounded-xl border border-slate-200 bg-slate-50/70 p-4 sm:grid-cols-3 lg:grid-cols-6 text-xs">
+        <dl class="mt-6 grid grid-cols-2 gap-4 rounded-xl border border-slate-900/15 bg-alabaster p-4 sm:grid-cols-3 lg:grid-cols-6 text-xs">
           <div>
-            <dt class="text-slate-400">Nombre</dt>
-            <dd class="mt-0.5 font-semibold text-slate-900">{{ request.user.first_name|upper }}</dd>
+            <dt class="font-mono text-[10px] uppercase tracking-wider text-slate-500">Nombre</dt>
+            <dd class="mt-0.5 font-semibold text-ink">{{ request.user.first_name|upper }}</dd>
           </div>
           <div>
-            <dt class="text-slate-400">Apellido</dt>
-            <dd class="mt-0.5 font-semibold text-slate-900">{{ request.user.last_name|upper }}</dd>
+            <dt class="font-mono text-[10px] uppercase tracking-wider text-slate-500">Apellido</dt>
+            <dd class="mt-0.5 font-semibold text-ink">{{ request.user.last_name|upper }}</dd>
           </div>
           <div>
-            <dt class="text-slate-400">Edad</dt>
-            <dd class="mt-0.5 font-mono font-semibold text-slate-900">{{ profile.age }} años</dd>
+            <dt class="font-mono text-[10px] uppercase tracking-wider text-slate-500">Edad</dt>
+            <dd class="mt-0.5 font-mono font-semibold text-ink">{{ profile.age }} años</dd>
           </div>
           <div>
-            <dt class="text-slate-400">Género</dt>
-            <dd class="mt-0.5 font-semibold text-slate-900">{{ profile.get_gender_display }}</dd>
+            <dt class="font-mono text-[10px] uppercase tracking-wider text-slate-500">Género</dt>
+            <dd class="mt-0.5 font-semibold text-ink">{{ profile.get_gender_display }}</dd>
           </div>
           {% if profile.nationality %}
           <div>
-            <dt class="text-slate-400">Nacionalidad</dt>
-            <dd class="mt-0.5 font-semibold text-slate-900">{{ profile.nationality }}</dd>
+            <dt class="font-mono text-[10px] uppercase tracking-wider text-slate-500">Nacionalidad</dt>
+            <dd class="mt-0.5 font-semibold text-ink">{{ profile.nationality }}</dd>
           </div>
           {% endif %}
           {% if profile.cedula %}
           <div>
-            <dt class="text-slate-400">Cédula</dt>
-            <dd class="mt-0.5 font-mono font-semibold text-slate-900">{{ profile.cedula }}</dd>
+            <dt class="font-mono text-[10px] uppercase tracking-wider text-slate-500">Cédula</dt>
+            <dd class="mt-0.5 font-mono font-semibold text-ink">{{ profile.cedula }}</dd>
           </div>
           {% endif %}
           {% if profile.phone_number %}
           <div>
-            <dt class="text-slate-400">Teléfono móvil</dt>
-            <dd class="mt-0.5 font-mono font-semibold text-slate-900">{{ profile.phone_number }}</dd>
+            <dt class="font-mono text-[10px] uppercase tracking-wider text-slate-500">Teléfono móvil</dt>
+            <dd class="mt-0.5 font-mono font-semibold text-ink">{{ profile.phone_number }}</dd>
           </div>
           {% endif %}
           {% if profile.landline %}
           <div>
-            <dt class="text-slate-400">Teléfono fijo</dt>
-            <dd class="mt-0.5 font-mono font-semibold text-slate-900">{{ profile.landline }}</dd>
+            <dt class="font-mono text-[10px] uppercase tracking-wider text-slate-500">Teléfono fijo</dt>
+            <dd class="mt-0.5 font-mono font-semibold text-ink">{{ profile.landline }}</dd>
           </div>
           {% endif %}
         </dl>
@@ -85,23 +88,23 @@
   </div>
 
   <!-- Assessment History -->
-  <div class="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs">
-    <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+  <div class="rounded-2xl border border-slate-900/20 bg-paper p-6 sm:p-8 shadow-2xs">
+    <div class="flex items-center justify-between border-b border-slate-900/15 pb-4">
       <div>
-        <h2 class="text-lg font-bold text-slate-900">Historial de Evaluaciones</h2>
-        <p class="text-xs text-slate-500">Informes psicométricos completados bajo su registro clínico.</p>
+        <h2 class="font-serif text-2xl tracking-tight text-ink">Historial de Evaluaciones</h2>
+        <p class="mt-0.5 text-xs text-slate-600">Informes psicométricos completados bajo su registro clínico.</p>
       </div>
-      <span class="font-mono text-xs text-slate-500">{{ attempts|length }} informe(s)</span>
+      <span class="rounded-md border border-slate-900/15 bg-alabaster px-2.5 py-1 font-mono text-xs font-semibold text-ink">{{ attempts|length }} informe(s)</span>
     </div>
 
     {% if attempts %}
-      <div class="mt-4 divide-y divide-slate-100">
+      <div class="mt-4 divide-y divide-slate-900/10">
         {% for attempt in attempts %}
           <div class="flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <p class="text-sm font-bold text-slate-900">{{ attempt.assessment.title }}</p>
-              <p class="mt-0.5 font-mono text-xs text-slate-500">
-                Resultado: <span class="font-semibold text-teal-700">{{ attempt.summary_code }}</span>
+              <p class="text-sm font-bold text-ink">{{ attempt.assessment.title }}</p>
+              <p class="mt-0.5 font-mono text-xs text-slate-600">
+                Resultado: <span class="font-semibold text-cobalt">{{ attempt.summary_code }}</span>
                 {% if attempt.summary_score is not None %} · {{ attempt.summary_score }}%{% endif %}
                 · {{ attempt.completed_at|date:"d/m/Y H:i" }}
               </p>
@@ -109,13 +112,13 @@
             <div class="flex items-center gap-2 shrink-0">
               <a
                 href="{% url 'assessments:attempt_result' attempt.id %}"
-                class="inline-flex items-center justify-center rounded-xl border border-teal-200 bg-teal-50 px-3.5 py-2 text-xs font-semibold text-teal-800 hover:bg-teal-100 transition"
+                class="inline-flex items-center justify-center rounded-xl border border-slate-900/20 bg-alabaster px-3.5 py-2 font-mono text-xs font-semibold text-ink hover:border-cobalt hover:text-cobalt transition-colors"
               >
                 Ver Informe →
               </a>
               <a
                 href="{% url 'assessments:attempt_pdf' attempt.id %}"
-                class="inline-flex items-center justify-center rounded-xl bg-teal-700 px-3.5 py-2 text-xs font-semibold text-white hover:bg-teal-800 transition"
+                class="inline-flex items-center justify-center rounded-xl bg-ink px-3.5 py-2 font-mono text-xs font-semibold text-white hover:bg-cobalt transition-colors"
               >
                 Descargar PDF
               </a>
@@ -124,11 +127,11 @@
         {% endfor %}
       </div>
     {% else %}
-      <div class="mt-6 rounded-xl border border-dashed border-slate-200 bg-slate-50 p-8 text-center">
-        <p class="text-sm font-medium text-slate-700">Aún no ha completado ninguna evaluación.</p>
+      <div class="mt-6 rounded-xl border border-dashed border-slate-900/20 bg-alabaster p-8 text-center">
+        <p class="text-sm font-medium text-ink">Aún no ha completado ninguna evaluación.</p>
         <a
           href="{% url 'assessments:home' %}#tests"
-          class="mt-3 inline-flex items-center rounded-xl bg-teal-700 px-4 py-2 text-xs font-semibold text-white hover:bg-teal-800 transition"
+          class="mt-3 inline-flex items-center rounded-xl bg-ink px-4 py-2 text-xs font-semibold text-white hover:bg-cobalt transition-colors"
         >
           Explorar Instrumentos
         </a>

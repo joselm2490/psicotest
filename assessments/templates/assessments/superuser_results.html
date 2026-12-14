@@ -4,19 +4,19 @@
 
 {% block content %}
 <section class="mx-auto max-w-6xl px-4 py-10 sm:px-6 space-y-6">
-  <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+  <div class="flex flex-col gap-4 border-b border-slate-900/15 pb-6 sm:flex-row sm:items-end sm:justify-between">
     <div>
-      <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-teal-700">
+      <p class="font-mono text-[11px] font-bold uppercase tracking-widest text-cobalt">
         Administración · Análisis de Resultados
       </p>
-      <h1 class="mt-1 text-2xl font-bold text-slate-900">Resultados de Evaluaciones ({{ total_results }})</h1>
+      <h1 class="mt-1 font-serif text-3xl sm:text-4xl tracking-tight text-ink">Resultados de Evaluaciones ({{ total_results }})</h1>
       <p class="mt-1 text-sm text-slate-600">
         Filtre e inspeccione los informes psicométricos completados por evaluados personales, empresariales o invitados.
       </p>
     </div>
     <a
       href="{% url 'assessments:superuser_dashboard' %}"
-      class="rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition self-start sm:self-auto"
+      class="rounded-xl border border-slate-900/20 bg-paper px-4 py-2 text-xs font-semibold text-ink hover:border-ink transition-colors self-start sm:self-auto"
     >
       ← Volver a Estadísticas
     </a>
@@ -24,36 +24,36 @@
 
   <!-- Métricas del filtro actual -->
   <div class="grid gap-4 sm:grid-cols-3">
-    <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-      <p class="text-xs font-semibold text-slate-500">Evaluaciones Encontradas</p>
-      <p class="mt-2 font-mono text-2xl font-bold text-slate-900">{{ total_results }}</p>
+    <div class="rounded-2xl border border-slate-900/20 bg-paper p-5 shadow-2xs">
+      <p class="font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-500">Evaluaciones Encontradas</p>
+      <p class="mt-2 font-mono text-3xl font-bold text-ink">{{ total_results }}</p>
     </div>
-    <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-      <p class="text-xs font-semibold text-slate-500">Puntaje Promedio</p>
-      <p class="mt-2 font-mono text-2xl font-bold text-teal-700">
+    <div class="rounded-2xl border border-slate-900/20 bg-paper p-5 shadow-2xs">
+      <p class="font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-500">Puntaje Promedio</p>
+      <p class="mt-2 font-mono text-3xl font-bold text-cobalt">
         {% if avg_score is not None %}{{ avg_score|floatformat:1 }}%{% else %}—{% endif %}
       </p>
     </div>
-    <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-      <p class="text-xs font-semibold text-slate-500">Duración Promedio</p>
-      <p class="mt-2 font-mono text-2xl font-bold text-indigo-700">
+    <div class="rounded-2xl border border-slate-900/20 bg-paper p-5 shadow-2xs">
+      <p class="font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-500">Duración Promedio</p>
+      <p class="mt-2 font-mono text-3xl font-bold text-coral">
         {% if avg_duration is not None %}{{ avg_duration|floatformat:0 }} s{% else %}—{% endif %}
       </p>
     </div>
   </div>
 
   <!-- Filtros -->
-  <form method="get" class="grid gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs sm:grid-cols-4">
+  <form method="get" class="grid gap-3 rounded-2xl border border-slate-900/20 bg-paper p-4 shadow-2xs sm:grid-cols-4">
     <input
       type="text"
       name="q"
       value="{{ query }}"
       placeholder="Buscar evaluado, correo, RIF o resultado..."
-      class="rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 placeholder-slate-400 focus:border-teal-600 focus:ring-2 focus:ring-teal-600/15 focus:outline-none"
+      class="rounded-xl border border-slate-900/20 bg-alabaster px-3.5 py-2 text-sm text-ink placeholder-slate-400 focus:border-cobalt focus:bg-white focus:outline-none transition-colors"
     />
     <select
       name="assessment"
-      class="rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 focus:border-teal-600 focus:ring-2 focus:ring-teal-600/15 focus:outline-none"
+      class="rounded-xl border border-slate-900/20 bg-alabaster px-3.5 py-2 text-sm text-ink focus:border-cobalt focus:bg-white focus:outline-none transition-colors"
     >
       <option value="">Todos los instrumentos</option>
       {% for item in assessments_list %}
@@ -64,7 +64,7 @@
     </select>
     <select
       name="tipo"
-      class="rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 focus:border-teal-600 focus:ring-2 focus:ring-teal-600/15 focus:outline-none"
+      class="rounded-xl border border-slate-900/20 bg-alabaster px-3.5 py-2 text-sm text-ink focus:border-cobalt focus:bg-white focus:outline-none transition-colors"
     >
       <option value="todos" {% if tipo == 'todos' %}selected{% endif %}>Todos los evaluados</option>
       <option value="personal" {% if tipo == 'personal' %}selected{% endif %}>Personal (Natural)</option>
@@ -74,14 +74,14 @@
     <div class="flex gap-2">
       <button
         type="submit"
-        class="flex-1 rounded-xl bg-teal-700 px-4 py-2 text-xs font-semibold text-white hover:bg-teal-800 transition"
+        class="flex-1 rounded-xl bg-ink px-4 py-2 text-xs font-semibold text-white hover:bg-cobalt transition-colors cursor-pointer"
       >
         Analizar
       </button>
       {% if query or selected_assessment or tipo != 'todos' %}
         <a
           href="{% url 'assessments:superuser_results' %}"
-          class="rounded-xl border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50"
+          class="rounded-xl border border-slate-900/20 bg-alabaster px-3 py-2 text-xs font-semibold text-slate-700 hover:border-ink hover:text-ink transition-colors"
         >
           Limpiar
         </a>
@@ -90,57 +90,57 @@
   </form>
 
   <!-- Tabla de resultados -->
-  <div class="rounded-2xl border border-slate-200 bg-white shadow-xs overflow-hidden">
+  <div class="rounded-2xl border border-slate-900/20 bg-paper shadow-2xs overflow-hidden">
     <div class="overflow-x-auto">
       <table class="w-full text-left text-xs">
-        <thead class="bg-slate-50 text-[11px] font-semibold uppercase text-slate-500">
+        <thead class="border-b border-slate-800 bg-ink font-mono text-[11px] uppercase tracking-wider text-slate-200">
           <tr>
-            <th class="px-5 py-3.5">Evaluado</th>
-            <th class="px-5 py-3.5">Tipo</th>
-            <th class="px-5 py-3.5">Instrumento</th>
-            <th class="px-5 py-3.5">Resultado</th>
-            <th class="px-5 py-3.5 text-right">Puntaje</th>
-            <th class="px-5 py-3.5 text-right">Duración</th>
-            <th class="px-5 py-3.5">Fecha</th>
-            <th class="px-5 py-3.5 text-right">Informe</th>
+            <th class="px-5 py-3.5 font-semibold">Evaluado</th>
+            <th class="px-5 py-3.5 font-semibold">Tipo</th>
+            <th class="px-5 py-3.5 font-semibold">Instrumento</th>
+            <th class="px-5 py-3.5 font-semibold">Resultado</th>
+            <th class="px-5 py-3.5 text-right font-semibold">Puntaje</th>
+            <th class="px-5 py-3.5 text-right font-semibold">Duración</th>
+            <th class="px-5 py-3.5 font-semibold">Fecha</th>
+            <th class="px-5 py-3.5 text-right font-semibold">Informe</th>
           </tr>
         </thead>
-        <tbody class="divide-y divide-slate-100">
+        <tbody class="divide-y divide-slate-900/10">
           {% for attempt in attempts %}
-            <tr class="hover:bg-slate-50/70">
-              <td class="px-5 py-3.5 font-semibold text-slate-900">
+            <tr class="hover:bg-alabaster/80 transition-colors">
+              <td class="px-5 py-3.5 font-semibold text-ink">
                 {% if attempt.user %}
                   {% if attempt.user.enterprise_profile %}
                     {{ attempt.user.enterprise_profile.business_name }}
                   {% else %}
                     {{ attempt.user.get_full_name|default:attempt.user.username|upper }}
                   {% endif %}
-                  <span class="block font-normal text-[11px] text-slate-400">{{ attempt.user.email }}</span>
+                  <span class="block font-mono font-normal text-[11px] text-slate-500">{{ attempt.user.email }}</span>
                 {% else %}
                   {{ attempt.guest_name|default:"Invitado" }}
-                  <span class="block font-normal text-[11px] text-slate-400">Sesión sin registro</span>
+                  <span class="block font-mono font-normal text-[11px] text-slate-500">Sesión sin registro</span>
                 {% endif %}
               </td>
               <td class="px-5 py-3.5">
                 {% if attempt.user and attempt.user.enterprise_profile %}
-                  <span class="rounded-full bg-indigo-100 px-2.5 py-0.5 text-[11px] font-semibold text-indigo-800">Empresarial</span>
+                  <span class="rounded-full border border-coral/40 bg-coral/15 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-ink">Empresarial</span>
                 {% elif attempt.user and attempt.user.patient_profile %}
-                  <span class="rounded-full bg-teal-100 px-2.5 py-0.5 text-[11px] font-semibold text-teal-800">Personal</span>
+                  <span class="rounded-full border border-cobalt/30 bg-cobalt/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-cobalt">Personal</span>
                 {% else %}
-                  <span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-semibold text-slate-700">Invitado</span>
+                  <span class="rounded-full border border-slate-900/15 bg-alabaster px-2.5 py-0.5 font-mono text-[11px] font-semibold text-slate-700">Invitado</span>
                 {% endif %}
               </td>
-              <td class="px-5 py-3.5 text-slate-700">{{ attempt.assessment.title }}</td>
-              <td class="px-5 py-3.5 font-semibold text-teal-800">{{ attempt.summary_code }}</td>
-              <td class="px-5 py-3.5 text-right font-mono font-semibold text-slate-800">
+              <td class="px-5 py-3.5 text-ink">{{ attempt.assessment.title }}</td>
+              <td class="px-5 py-3.5 font-mono font-semibold text-cobalt">{{ attempt.summary_code }}</td>
+              <td class="px-5 py-3.5 text-right font-mono font-semibold text-ink">
                 {% if attempt.summary_score is not None %}{{ attempt.summary_score }}%{% else %}—{% endif %}
               </td>
-              <td class="px-5 py-3.5 text-right font-mono text-slate-500">{{ attempt.duration_seconds }} s</td>
-              <td class="px-5 py-3.5 font-mono text-slate-500">{{ attempt.completed_at|date:"d/m/Y H:i" }}</td>
+              <td class="px-5 py-3.5 text-right font-mono text-slate-600">{{ attempt.duration_seconds }} s</td>
+              <td class="px-5 py-3.5 font-mono text-slate-600">{{ attempt.completed_at|date:"d/m/Y H:i" }}</td>
               <td class="px-5 py-3.5 text-right">
                 <a
                   href="{% url 'assessments:attempt_result' attempt.id %}"
-                  class="inline-flex items-center rounded-lg border border-teal-200 bg-teal-50 px-2.5 py-1 text-[11px] font-semibold text-teal-800 hover:bg-teal-100 transition"
+                  class="inline-flex items-center rounded-lg border border-slate-900/20 bg-alabaster px-2.5 py-1 font-mono text-[11px] font-semibold text-ink hover:border-cobalt hover:text-cobalt transition-colors"
                 >
                   Ver Informe →
                 </a>
