@@ -561,7 +561,7 @@ def build_attempt_pdf(attempt) -> bytes:
             cmds,
             kpi_x + 12,
             kpi_y + 11,
-            f"{payload.get('correct_count', 0)}/{payload.get('total_questions', 0)} aciertos ({attempt.summary_score}%)",
+            f"{payload.get('correct_count', 0)}/{payload.get('total_questions', 0)} aciertos ({payload.get('accuracy', 0.0)}%)",
             size=8,
             color=C_SLATE_700,
         )

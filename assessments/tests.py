@@ -19,9 +19,10 @@ class AssessmentsFlowTests(TestCase):
     def test_home_displays_three_assessments(self):
         response = self.client.get(reverse('assessments:home'))
         self.assertEqual(response.status_code, 200)
-        self.assertContains(response, 'Test de Inteligencia General · Otis Sencillo (Forma A)')
+        self.assertNotContains(response, 'Test de Inteligencia General · Otis Sencillo (Forma A)')
         self.assertContains(response, 'Marcadores Big Five de Goldberg (IPIP-50)')
         self.assertContains(response, 'Explorador de Intereses Vocacionales (O*NET Interest Profiler · RIASEC)')
+        self.assertContains(response, 'Test Conductual DISC')
 
     def test_iq_test_submission_and_scoring(self):
         iq = Assessment.objects.get(slug='otis')

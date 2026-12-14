@@ -61,7 +61,7 @@ def home(request):
         return redirect('assessments:enterprise_dashboard')
 
     assessments = (
-        Assessment.objects.filter(is_active=True)
+        Assessment.objects.filter(is_active=True, category=Assessment.Category.PERSONALITY)
         .annotate(question_count=Count('questions'))
         .order_by('order', 'id')
     )
@@ -1654,7 +1654,7 @@ def superuser_results(request):
         avg_score=Avg('summary_score'),
         avg_duration=Avg('duration_seconds'),
     )
-    assessments_list = Assessment.objects.filter(is_active=True).order_by('order', 'id')
+    assessments_list = Assessment.objects.filter(is_active=True, category=Assessment.Category.PERSONALITY).order_by('order', 'id')
 
     return render(
         request,
