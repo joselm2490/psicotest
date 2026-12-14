@@ -1,143 +1,219 @@
 {% extends 'assessments/base.html' %}
 
-{% block title %}PsicoTest · Sistema Clínico de Evaluación Psicológica{% endblock %}
+{% block title %}PsicoTest · Unidad de Evaluación Psicométrica | Protocolo Estandarizado{% endblock %}
 
 {% block content %}
-<!-- Clinical Hero Section -->
-<section class="border-b border-slate-200/80 bg-white">
-  <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
-    <div class="grid items-center gap-8 lg:grid-cols-12">
-      <!-- Left: Clinical Value Proposition -->
-      <div class="lg:col-span-7">
-        <div class="inline-flex items-center gap-2 rounded-full border border-teal-200 bg-teal-50/80 px-3 py-1 text-xs font-semibold text-teal-800">
-          <span class="h-1.5 w-1.5 rounded-full bg-teal-600"></span>
-          <span>Batería Psicométrica Estandarizada · Acceso Directo</span>
+<!-- 1. HERO ASIMÉTRICO: DISEÑO EDITORIAL SUIZO + TELEMETRÍA EN VIVO -->
+<section id="proposito" class="editorial-grid-lines border-b border-slate-900/15 py-12 lg:py-20 relative overflow-hidden">
+  <div class="hidden xl:block dot-matrix-bg w-36 h-24 absolute top-10 left-8 opacity-45 pointer-events-none"></div>
+  <div class="hidden xl:block dot-matrix-bg w-44 h-24 absolute bottom-10 right-12 opacity-45 pointer-events-none"></div>
+
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+
+      <!-- Columna Izquierda: Tipografía Editorial + Propósito y Alcance -->
+      <div class="lg:col-span-5 space-y-6">
+        <div class="inline-flex items-center gap-2 rounded-full border border-slate-900/20 bg-paper px-3 py-1 font-mono text-xs font-semibold text-ink">
+          <span class="h-2 w-2 rounded-full bg-cobalt"></span>
+          <span>PROPÓSITO Y ALCANCE</span>
         </div>
 
-        <h1 class="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl lg:text-[2.65rem] lg:leading-[1.15]">
-          Evaluación Psicológica y Cognitiva de Precisión
+        <h1 class="font-serif text-5xl leading-[1.03] tracking-tight text-ink sm:text-6xl">
+          ¿Para qué sirve <span class="italic text-cobalt">PsicoTest</span>?
         </h1>
 
-        <p class="mt-4 max-w-2xl text-base text-slate-600 leading-relaxed">
-          Plataforma orientada al ámbito clínico y de salud mental para la aplicación guiada de instrumentos psicométricos validados, con cálculo automatizado de dimensiones e informe imprimible en PDF.
+        <p class="rounded-2xl border border-slate-900/15 bg-paper p-5 text-base leading-relaxed text-slate-700 shadow-2xs">
+          A nivel de usuario final, PsicoTest sirve para evaluar la <strong class="font-semibold text-ink">personalidad</strong>, las <strong class="font-semibold text-ink">capacidades cognitivas</strong> y la <strong class="font-semibold text-ink">orientación vocacional</strong> de una persona de forma rápida, guiada y automatizada, adaptándose a las necesidades de cada perfil de uso.
         </p>
 
-        <div class="mt-7 flex flex-wrap items-center gap-3">
-          <a
-            href="#tests"
-            class="inline-flex items-center gap-2 rounded-xl bg-teal-700 px-5 py-3 text-sm font-semibold text-white shadow-xs hover:bg-teal-800 transition"
-          >
-            <span>Seleccionar Instrumento</span>
-            <span aria-hidden="true">→</span>
-          </a>
-          <a
-            href="{% url 'assessments:scientific_info' %}"
-            class="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-700 hover:border-teal-300 hover:text-teal-800 transition"
-          >
-            <span>Respaldo Científico</span>
-          </a>
-          <a
-            href="{% url 'assessments:system_purpose' %}"
-            class="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-700 hover:border-teal-300 hover:text-teal-800 transition"
-          >
-            <span>¿Para qué sirve?</span>
-          </a>
+        <!-- Indicadores Técnicos en Tarjetas 1px -->
+        <div class="grid grid-cols-3 gap-2.5">
+          <div class="rounded-xl border border-slate-900/15 bg-paper p-3">
+            <span class="block font-mono text-[10px] uppercase text-slate-500">Instrumentos</span>
+            <span class="font-mono text-xl font-bold text-ink">{{ assessments|length }}</span>
+            <span class="block text-[11px] text-slate-600">Estandarizados</span>
+          </div>
+          <div class="rounded-xl border border-slate-900/15 bg-paper p-3">
+            <span class="block font-mono text-[10px] uppercase text-slate-500">Validez</span>
+            <span class="font-mono text-xl font-bold text-cobalt">MI·IN·AQ</span>
+            <span class="block text-[11px] text-slate-600">Control sesgo</span>
+          </div>
+          <div class="rounded-xl border border-slate-900/15 bg-paper p-3">
+            <span class="block font-mono text-[10px] uppercase text-slate-500">Baremación</span>
+            <span class="font-mono text-xl font-bold text-coral">I – V</span>
+            <span class="block text-[11px] text-slate-600">Decatipos / PDF</span>
+          </div>
         </div>
 
-        <div class="mt-8 grid grid-cols-3 gap-4 border-t border-slate-100 pt-6 text-xs">
-          <div>
-            <p class="font-semibold text-slate-900">Batería Psicométrica Validada</p>
-            <p class="mt-0.5 text-slate-500">Personalidad, Factor G y Vocacional</p>
-          </div>
-          <div>
-            <p class="font-semibold text-slate-900">Baremos Oficiales</p>
-            <p class="mt-0.5 text-slate-500">Decatipos, percentiles, rangos y validez</p>
-          </div>
-          <div>
-            <p class="font-semibold text-slate-900">Informe Clínico</p>
-            <p class="mt-0.5 text-slate-500">Protocolos y gráficas en formato PDF</p>
-          </div>
+        <!-- Botones de Acción Directa -->
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <a href="#tests" class="inline-flex items-center gap-2 rounded-xl bg-ink px-5 py-3 text-xs font-semibold text-white shadow-2xs transition-colors hover:bg-cobalt sm:text-sm">
+            <span>Explorar Catálogo de Pruebas</span>
+            <span class="font-mono" aria-hidden="true">↘</span>
+          </a>
+          <a href="{% url 'assessments:scientific_info' %}" class="inline-flex items-center gap-2 rounded-xl border border-slate-900/25 bg-paper px-5 py-3 text-xs font-semibold text-ink transition-colors hover:border-ink hover:bg-white sm:text-sm">
+            <span class="h-2 w-2 rounded-full bg-coral"></span>
+            <span>Respaldo Científico</span>
+          </a>
         </div>
       </div>
 
-      <!-- Right: Clinical Intake / Protocol Summary Card -->
-      <div class="lg:col-span-5">
-        <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 shadow-xs">
-          <div class="flex items-center justify-between border-b border-slate-200 pb-3">
-            <div>
-              <p class="text-[11px] font-semibold uppercase tracking-wider text-teal-700">Protocolo Activo</p>
-              <h2 class="text-sm font-bold text-slate-900">Resumen de Instrumentos</h2>
-            </div>
-            <span class="inline-flex items-center gap-1.5 rounded-md bg-emerald-50 border border-emerald-200 px-2.5 py-1 text-[11px] font-semibold text-emerald-800">
-              <span class="h-1.5 w-1.5 rounded-full bg-emerald-600"></span>
-              Disponible
-            </span>
-          </div>
+      <!-- Columna Derecha: Visualizador Interactivo + Arte Vectorial -->
+      <div class="lg:col-span-7">
+        <div class="overflow-hidden rounded-2xl border border-slate-900/20 bg-paper shadow-lg">
 
-          <div class="mt-3 space-y-2" id="hero-accordion">
-            <!-- Personalidad y Conducta -->
-            <div class="acc-group rounded-xl border border-slate-200 bg-white overflow-hidden" data-acc="personality">
-              <button
-                type="button"
-                class="acc-toggle flex w-full items-center justify-between px-3.5 py-2.5 text-left text-xs font-bold text-slate-800 hover:bg-slate-50 transition cursor-pointer"
-                aria-expanded="true"
-              >
-                <span class="flex items-center gap-2">
-                  <span class="h-2 w-2 rounded-full bg-teal-700"></span>
-                  <span>Personalidad y Conducta</span>
-                </span>
-                <svg class="acc-chevron h-4 w-4 text-slate-400 transition-transform rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <polyline points="6 9 12 15 18 9"/>
-                </svg>
-              </button>
-              <div class="acc-panel divide-y divide-slate-100 border-t border-slate-100 px-3.5">
-                {% for item in assessments %}
-                  {% if item.category == 'personality' %}
-                    <a href="{% url 'assessments:take_assessment' item.slug %}" class="flex items-center justify-between gap-2 py-2.5 group">
-                      <div class="min-w-0">
-                        <p class="truncate text-xs font-semibold text-slate-800 group-hover:text-teal-700 transition">{{ item.title }}</p>
-                        <p class="font-mono text-[10px] text-slate-500">{{ item.question_count }} ítems · ~{{ item.estimated_minutes }} min</p>
-                      </div>
-                      <span class="shrink-0 rounded-lg border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-semibold text-teal-700 group-hover:border-teal-300 group-hover:bg-teal-50 transition">Iniciar →</span>
-                    </a>
-                  {% endif %}
-                {% endfor %}
-              </div>
+          <!-- Barra Superior del Monitor Conductual -->
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 bg-ink px-4 py-3 text-slate-200 sm:px-5">
+            <div class="flex items-center gap-2">
+              <span class="h-2.5 w-2.5 rounded-full bg-coral"></span>
+              <span class="h-2.5 w-2.5 rounded-full bg-cobalt"></span>
+              <span class="h-2.5 w-2.5 rounded-full bg-slate-500"></span>
+              <span class="ml-1.5 font-mono text-xs font-semibold text-white">TELEMETRÍA PSICOMÉTRICA · EN VIVO</span>
             </div>
 
-            <!-- Cognitivas y de Inteligencia -->
-            <div class="acc-group rounded-xl border border-slate-200 bg-white overflow-hidden" data-acc="cognitive">
-              <button
-                type="button"
-                class="acc-toggle flex w-full items-center justify-between px-3.5 py-2.5 text-left text-xs font-bold text-slate-800 hover:bg-slate-50 transition cursor-pointer"
-                aria-expanded="false"
-              >
-                <span class="flex items-center gap-2">
-                  <span class="h-2 w-2 rounded-full bg-sky-700"></span>
-                  <span>Cognitivas y de Inteligencia</span>
-                </span>
-                <svg class="acc-chevron h-4 w-4 text-slate-400 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <polyline points="6 9 12 15 18 9"/>
-                </svg>
+            <div class="flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-900 p-1 font-mono text-[11px]">
+              <button type="button" onclick="setTelemetryPreset('gerencia')" id="preset-gerencia" class="preset-btn rounded bg-cobalt px-2.5 py-1 font-semibold text-white transition-colors">
+                Gerencia (Cleaver)
               </button>
-              <div class="acc-panel hidden divide-y divide-slate-100 border-t border-slate-100 px-3.5">
-                {% for item in assessments %}
-                  {% if item.category == 'cognitive' %}
-                    <a href="{% url 'assessments:take_assessment' item.slug %}" class="flex items-center justify-between gap-2 py-2.5 group">
-                      <div class="min-w-0">
-                        <p class="truncate text-xs font-semibold text-slate-800 group-hover:text-sky-700 transition">{{ item.title }}</p>
-                        <p class="font-mono text-[10px] text-slate-500">{{ item.question_count }} ítems · ~{{ item.estimated_minutes }} min</p>
-                      </div>
-                      <span class="shrink-0 rounded-lg border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-semibold text-sky-700 group-hover:border-sky-300 group-hover:bg-sky-50 transition">Iniciar →</span>
-                    </a>
-                  {% endif %}
-                {% endfor %}
-              </div>
+              <button type="button" onclick="setTelemetryPreset('comercial')" id="preset-comercial" class="preset-btn rounded px-2.5 py-1 text-slate-300 transition-colors hover:text-white">
+                Ventas (IPV/DISC)
+              </button>
+              <button type="button" onclick="setTelemetryPreset('analitico')" id="preset-analitico" class="preset-btn rounded px-2.5 py-1 text-slate-300 transition-colors hover:text-white">
+                Analítico (Raven)
+              </button>
             </div>
           </div>
 
-          <div class="mt-4 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-[11px] text-slate-500 leading-relaxed">
-            <span class="font-semibold text-slate-700">Confidencialidad y Privacidad:</span> Tus respuestas se procesan de forma segura y, en las cuentas de tipo <strong class="text-slate-700">Invitado</strong> y <strong class="text-slate-700">Personal</strong>, los datos y resultados son estrictamente privados: nunca serán distribuidos, compartidos ni utilizados para terceros.
+          <div class="relative space-y-5 bg-alabaster/60 p-5 sm:p-6">
+            <div class="grid grid-cols-1 items-stretch gap-4 md:grid-cols-12">
+
+              <!-- Curvas Conductuales Cleaver -->
+              <div class="flex flex-col justify-between rounded-xl border border-slate-900/15 bg-paper p-4 md:col-span-7">
+                <div class="mb-2 flex items-center justify-between">
+                  <div>
+                    <span class="block font-mono text-[10px] uppercase tracking-wider text-slate-500">Curvas Conductuales</span>
+                    <h2 id="telemetry-curve-title" class="font-sans text-sm font-bold text-ink">Cleaver: Natural (T) vs Presión (L)</h2>
+                  </div>
+                  <span id="telemetry-code-badge" class="rounded bg-cobalt/10 px-2 py-0.5 font-mono text-[11px] font-bold text-cobalt">
+                    D+ / C+
+                  </span>
+                </div>
+                <div class="h-36 w-full">
+                  <canvas id="telemetryCurvesChart"></canvas>
+                </div>
+              </div>
+
+              <!-- Barras DISC -->
+              <div class="flex flex-col justify-between rounded-xl border border-slate-900/15 bg-paper p-4 md:col-span-5">
+                <div class="mb-2 flex items-center justify-between">
+                  <span class="font-mono text-[10px] uppercase tracking-wider text-slate-500">Perfil D · I · S · C</span>
+                  <span class="font-serif text-lg leading-none text-ink">Ψ</span>
+                </div>
+
+                <div class="grid h-24 grid-cols-4 items-end gap-2.5 border-b border-slate-200 px-2 pt-2">
+                  <div class="flex h-full flex-col items-center justify-end gap-1">
+                    <div id="disc-bar-d" class="w-full rounded-t bg-ink transition-all duration-500" style="height: 82%;"></div>
+                  </div>
+                  <div class="flex h-full flex-col items-center justify-end gap-1">
+                    <div id="disc-bar-i" class="w-full rounded-t bg-coral transition-all duration-500" style="height: 58%;"></div>
+                  </div>
+                  <div class="flex h-full flex-col items-center justify-end gap-1">
+                    <div id="disc-bar-s" class="w-full rounded-t bg-cobalt transition-all duration-500" style="height: 46%;"></div>
+                  </div>
+                  <div class="flex h-full flex-col items-center justify-end gap-1">
+                    <div id="disc-bar-c" class="w-full rounded-t bg-slate-500 transition-all duration-500" style="height: 88%;"></div>
+                  </div>
+                </div>
+                <div class="grid grid-cols-4 gap-2.5 pt-1.5 text-center font-mono text-xs font-bold text-ink">
+                  <span>D</span>
+                  <span>I</span>
+                  <span>S</span>
+                  <span>C</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Escena SVG + Indicadores de Validez -->
+            <div class="grid grid-cols-1 items-center gap-4 rounded-xl border border-slate-900/15 bg-paper p-4 md:grid-cols-12">
+              <div class="flex items-center justify-center md:col-span-7">
+                <svg viewBox="0 0 420 175" class="h-auto max-h-40 w-full" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustración técnica de evaluación psicométrica y conductual">
+                  <g fill="#94A3B8" opacity="0.45">
+                    <circle cx="14" cy="18" r="1.5"/><circle cx="24" cy="18" r="1.5"/><circle cx="34" cy="18" r="1.5"/><circle cx="44" cy="18" r="1.5"/>
+                    <circle cx="14" cy="28" r="1.5"/><circle cx="24" cy="28" r="1.5"/><circle cx="34" cy="28" r="1.5"/><circle cx="44" cy="28" r="1.5"/>
+                    <circle cx="14" cy="38" r="1.5"/><circle cx="24" cy="38" r="1.5"/><circle cx="34" cy="38" r="1.5"/><circle cx="44" cy="38" r="1.5"/>
+                  </g>
+
+                  <!-- Matriz Lógica tipo Raven -->
+                  <g transform="translate(18, 96)">
+                    <rect x="0" y="0" width="44" height="44" rx="4" fill="#F7F6F2" stroke="#0F172A" stroke-width="1.3"/>
+                    <line x1="14.6" y1="0" x2="14.6" y2="44" stroke="#0F172A" stroke-width="1.1"/>
+                    <line x1="29.3" y1="0" x2="29.3" y2="44" stroke="#0F172A" stroke-width="1.1"/>
+                    <line x1="0" y1="14.6" x2="44" y2="14.6" stroke="#0F172A" stroke-width="1.1"/>
+                    <line x1="0" y1="29.3" x2="44" y2="29.3" stroke="#0F172A" stroke-width="1.1"/>
+                    <rect x="2" y="2" width="11" height="11" fill="#0F172A"/>
+                    <rect x="16.5" y="16.5" width="11" height="11" fill="#2563EB"/>
+                    <rect x="31" y="2" width="11" height="11" fill="#E07A5F"/>
+                    <rect x="2" y="31" width="11" height="11" fill="#2563EB"/>
+                  </g>
+
+                  <!-- Silueta Cognitiva Neuronal -->
+                  <g transform="translate(88, 18)">
+                    <path d="M26 6C13 6 4 15 4 28C4 35 7 41 11 45L9 56H33L35 48C41 44 45 36 45 27C45 14 37 6 26 6Z" fill="#F7F6F2" stroke="#0F172A" stroke-width="1.4"/>
+                    <circle cx="19" cy="22" r="3.2" fill="#2563EB"/>
+                    <circle cx="31" cy="19" r="2.5" fill="#E07A5F"/>
+                    <circle cx="27" cy="33" r="2.8" fill="#0F172A"/>
+                    <line x1="19" y1="22" x2="31" y2="19" stroke="#2563EB" stroke-width="1.2"/>
+                    <line x1="19" y1="22" x2="27" y2="33" stroke="#0F172A" stroke-width="1.2"/>
+                    <line x1="31" y1="19" x2="27" y2="33" stroke="#E07A5F" stroke-width="1.2"/>
+                  </g>
+
+                  <path d="M133 45 H172 V102 H205" stroke="#94A3B8" stroke-width="1.3" stroke-dasharray="3 3"/>
+                  <path d="M62 118 H155 V114 H205" stroke="#2563EB" stroke-width="1.3"/>
+                  <circle cx="172" cy="74" r="3.5" fill="#2563EB"/>
+                  <circle cx="155" cy="116" r="3.5" fill="#E07A5F"/>
+
+                  <!-- Especialista analizando perfil -->
+                  <g transform="translate(195, 22)">
+                    <line x1="0" y1="138" x2="132" y2="138" stroke="#0F172A" stroke-width="1.8" stroke-linecap="round"/>
+                    <line x1="16" y1="138" x2="10" y2="152" stroke="#0F172A" stroke-width="1.5"/>
+                    <line x1="112" y1="138" x2="118" y2="152" stroke="#0F172A" stroke-width="1.5"/>
+                    <circle cx="68" cy="34" r="12" fill="#E07A5F" stroke="#0F172A" stroke-width="1.4"/>
+                    <path d="M58 29C58 21 76 19 79 30C74 27 64 28 58 29Z" fill="#0F172A"/>
+                    <path d="M46 88C46 64 56 52 70 52C84 52 92 65 92 88V138H46V88Z" fill="#1E3A8A" stroke="#0F172A" stroke-width="1.4"/>
+                    <rect x="14" y="76" width="38" height="50" rx="5" transform="rotate(-12 14 76)" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5"/>
+                    <rect x="21" y="92" width="5" height="16" transform="rotate(-12 21 92)" fill="#2563EB"/>
+                    <rect x="29" y="86" width="5" height="22" transform="rotate(-12 29 86)" fill="#E07A5F"/>
+                    <rect x="37" y="94" width="5" height="14" transform="rotate(-12 37 94)" fill="#0F172A"/>
+                  </g>
+
+                  <!-- Polígono Radar -->
+                  <g transform="translate(340, 56)">
+                    <polygon points="34,4 62,24 52,58 16,58 6,24" fill="none" stroke="#94A3B8" stroke-width="1"/>
+                    <polygon points="34,15 51,27 45,48 23,48 17,27" fill="none" stroke="#CBD5E1" stroke-width="1"/>
+                    <polygon points="34,8 58,26 44,54 20,50 12,25" fill="#2563EB" fill-opacity="0.22" stroke="#2563EB" stroke-width="1.5"/>
+                    <polygon points="34,14 50,30 48,50 18,46 16,22" fill="#E07A5F" fill-opacity="0.22" stroke="#E07A5F" stroke-width="1.3"/>
+                  </g>
+                </svg>
+              </div>
+
+              <div class="space-y-2 border-t border-slate-200 pt-3 md:col-span-5 md:border-l md:border-t-0 md:pl-4 md:pt-0">
+                <div class="flex items-center justify-between font-mono text-xs">
+                  <span class="text-slate-500">Percentil Global</span>
+                  <span id="telemetry-percentile" class="rounded border border-slate-900/15 bg-alabaster px-2 py-0.5 font-bold text-ink">P88 · Decatipo 8</span>
+                </div>
+                <div class="flex items-center justify-between font-mono text-xs">
+                  <span class="text-slate-500">Escalas Validez</span>
+                  <span class="font-semibold text-emerald-700">MI:5 · IN:1 · AQ:52%</span>
+                </div>
+                <div class="flex items-center justify-between font-mono text-xs">
+                  <span class="text-slate-500">Suma T / Consistencia</span>
+                  <span class="font-semibold text-cobalt">Verificada ✓</span>
+                </div>
+                <p id="telemetry-summary" class="pt-1 text-[11px] leading-snug text-slate-600">
+                  Alto empuje ejecutivo (D+) y apego normativo (C+) con estabilidad operativa bajo presión.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -145,154 +221,382 @@
   </div>
 </section>
 
-<!-- Assessment Catalog -->
-<section id="tests" class="mx-auto max-w-6xl px-4 pt-12 sm:px-6">
-  <div class="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-    <div>
-      <p class="text-xs font-semibold uppercase tracking-wider text-teal-700">Catálogo Psicométrico</p>
-      <h2 class="mt-1 text-2xl font-bold tracking-tight text-slate-900">Instrumentos de Evaluación ({{ assessments|length }})</h2>
+<!-- 2. PERFILES DE USO (01, 02, 03) -->
+<section id="perfiles" class="border-b border-slate-900/15 bg-paper py-16 lg:py-20">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="mb-12 flex flex-col justify-between gap-4 border-b border-slate-900/15 pb-6 md:flex-row md:items-end">
+      <div>
+        <span class="mb-2 block font-mono text-xs font-bold uppercase tracking-widest text-cobalt">
+          ARQUITECTURA DE EVALUACIÓN · 3 PERFILES
+        </span>
+        <h2 class="font-serif text-4xl tracking-tight text-ink sm:text-5xl">
+          Diseñado para cada actor del proceso
+        </h2>
+      </div>
+      <p class="max-w-md text-sm text-slate-600">
+        Flujos especializados para selección corporativa, orientación vocacional individual y dictamen clínico-psicométrico.
+      </p>
     </div>
-    <div class="flex flex-wrap gap-1.5" id="catalog-filters">
-      <button type="button" data-filter="all" class="cat-filter-btn rounded-xl bg-teal-700 px-3.5 py-1.5 text-xs font-semibold text-white transition cursor-pointer">
-        Todos
-      </button>
-      <button type="button" data-filter="personality" class="cat-filter-btn rounded-xl border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50 transition cursor-pointer">
-        Personalidad y Conducta
-      </button>
-      <button type="button" data-filter="cognitive" class="cat-filter-btn rounded-xl border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50 transition cursor-pointer">
-        Cognitivas / Inteligencia
-      </button>
-    </div>
-  </div>
 
-  <div class="grid gap-6 md:grid-cols-3">
-    {% for item in assessments %}
-      <article data-category="{{ item.category }}" class="assessment-card flex flex-col justify-between rounded-2xl border border-slate-200 bg-white shadow-xs transition hover:border-teal-300 hover:shadow-md overflow-hidden">
-        <!-- Top Clinical Accent Strip -->
-        {% if item.category == 'personality' %}
-          <div class="h-1.5 w-full bg-teal-700"></div>
-        {% elif item.category == 'cognitive' %}
-          <div class="h-1.5 w-full bg-sky-700"></div>
-        {% else %}
-          <div class="h-1.5 w-full bg-amber-600"></div>
-        {% endif %}
-
-        <div class="p-6 flex-1 flex flex-col justify-between">
-          <div>
-            <div class="mb-4 flex items-center justify-between gap-3">
-              {% if item.category == 'personality' %}
-                <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-teal-50 text-teal-700 border border-teal-200/70">
-                  <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 4.5a2.5 2.5 0 0 0-4.96-.46 2.5 2.5 0 0 0-1.98 3 2.5 2.5 0 0 0-1.32 4.24 3 3 0 0 0 .34 5.58 2.5 2.5 0 0 0 2.96 3.08A2.5 2.5 0 0 0 12 19.5"/>
-                    <path d="M12 4.5a2.5 2.5 0 0 1 4.96-.46 2.5 2.5 0 0 1 1.98 3 2.5 2.5 0 0 1 1.32 4.24 3 3 0 0 1-.34 5.58 2.5 2.5 0 0 1-2.96 3.08A2.5 2.5 0 0 1 12 19.5"/>
-                  </svg>
-                </div>
-                <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-teal-800 bg-teal-50 border border-teal-200/70 rounded-md px-2 py-0.5">
-                  Personalidad
-                </span>
-              {% elif item.category == 'cognitive' %}
-                <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-sky-50 text-sky-700 border border-sky-200/70">
-                  <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 2a7 7 0 0 0-7 7c0 2.38 1.19 4.47 3 5.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26c1.81-1.27 3-3.36 3-5.74a7 7 0 0 0-7-7Z"/>
-                    <path d="M9 21h6"/>
-                    <path d="M10 9h4"/>
-                    <path d="M12 7v4"/>
-                  </svg>
-                </div>
-                <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-sky-800 bg-sky-50 border border-sky-200/70 rounded-md px-2 py-0.5">
-                  Cognitivo
-                </span>
-              {% else %}
-                <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-amber-50 text-amber-700 border border-amber-200/70">
-                  <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 19l7-7 3 3-7 7-3-3z"/>
-                    <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/>
-                  </svg>
-                </div>
-                <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-amber-800 bg-amber-50 border border-amber-200/70 rounded-md px-2 py-0.5">
-                  Proyectivo
-                </span>
-              {% endif %}
-            </div>
-
-            <h3 class="text-lg font-bold text-slate-900 leading-snug">{{ item.title }}</h3>
-            <p class="mt-2 text-sm text-slate-600 leading-relaxed">{{ item.description }}</p>
-
-            <!-- Structured Clinical Metadata -->
-            <dl class="mt-5 grid grid-cols-2 gap-2 rounded-xl border border-slate-100 bg-slate-50/80 p-3 text-xs">
-              <div>
-                <dt class="text-slate-400">Extensión</dt>
-                <dd class="font-mono font-semibold text-slate-800">{{ item.question_count }} preguntas</dd>
-              </div>
-              <div>
-                <dt class="text-slate-400">Duración est.</dt>
-                <dd class="font-mono font-semibold text-slate-800">~{{ item.estimated_minutes }} min</dd>
-              </div>
-              <div class="col-span-2 border-t border-slate-200/70 pt-2 mt-1">
-                <dt class="text-slate-400">Formato y Salida</dt>
-                <dd class="font-medium text-slate-700">
-                  {% if item.test_type == 'big_five' %}
-                    Escala Likert 1–5 · Perfil Radar 5 Dimensiones
-                  {% elif item.test_type == 'riasec' %}
-                    Escala Likert 1–5 · Código Holland y Roles
-                  {% elif item.test_type == 'disc' or item.test_type == 'cleaver' %}
-                    Elección Forzada (+ / -) · Perfil Conductual
-                  {% elif item.test_type == 'pf16' or item.test_type == 'ipv' %}
-                    Sí / Término medio / No · Perfil Factorial
-                  {% elif item.category == 'cognitive' %}
-                    Opción Múltiple · Puntuación Estándar de CI
-                  {% elif item.test_type == 'luscher' %}
-                    2 Rondas Cromáticas · Análisis Proyectivo
-                  {% else %}
-                    Lienzo Gráfico + Asociación · Protocolo Proyectivo
-                  {% endif %}
-                </dd>
-              </div>
-            </dl>
+    <div class="grid grid-cols-1 gap-7 lg:grid-cols-3">
+      <!-- 01 EMPRESAS Y RECURSOS HUMANOS -->
+      <article class="flex flex-col justify-between rounded-2xl border border-slate-900/20 bg-alabaster p-7 transition-colors hover:border-ink">
+        <div>
+          <div class="mb-5 flex items-center justify-between border-b border-slate-900/15 pb-4">
+            <span class="font-serif text-5xl leading-none text-cobalt">01</span>
+            <span class="rounded-md border border-slate-900/15 bg-paper px-2.5 py-1 font-mono text-[11px] font-semibold text-ink">
+              SELECCIÓN DE TALENTO
+            </span>
           </div>
 
-          <div class="mt-6">
-            {% if item.category == 'personality' %}
-              <a href="{% url 'assessments:take_assessment' item.slug %}" class="block w-full rounded-xl bg-teal-700 px-4 py-2.5 text-center text-sm font-semibold text-white shadow-xs hover:bg-teal-800 transition">
-                Iniciar Evaluación
-              </a>
-            {% elif item.category == 'cognitive' %}
-              <a href="{% url 'assessments:take_assessment' item.slug %}" class="block w-full rounded-xl bg-sky-700 px-4 py-2.5 text-center text-sm font-semibold text-white shadow-xs hover:bg-sky-800 transition">
-                Iniciar Evaluación
-              </a>
-            {% else %}
-              <a href="{% url 'assessments:take_assessment' item.slug %}" class="block w-full rounded-xl bg-amber-600 px-4 py-2.5 text-center text-sm font-semibold text-white shadow-xs hover:bg-amber-700 transition">
-                Iniciar Evaluación
-              </a>
-            {% endif %}
+          <h3 class="font-sans text-xl font-extrabold text-ink">Empresas y Recursos Humanos</h3>
+          <p class="mb-5 mt-1 font-mono text-xs font-semibold uppercase tracking-wide text-cobalt">
+            Selección de Personal y Talento
+          </p>
+
+          <div class="space-y-4 text-sm leading-relaxed text-slate-700">
+            <div>
+              <h4 class="mb-1 flex items-center gap-2 font-bold text-ink">
+                <span class="h-1.5 w-1.5 rounded-full bg-cobalt"></span>
+                Evaluar candidatos a distancia
+              </h4>
+              <p>
+                La empresa envía una invitación por correo electrónico con un enlace único de un solo uso y tiempo límite para que el postulante rinda la prueba desde cualquier lugar.
+              </p>
+            </div>
+            <div>
+              <h4 class="mb-1.5 flex items-center gap-2 font-bold text-ink">
+                <span class="h-1.5 w-1.5 rounded-full bg-coral"></span>
+                Tomar decisiones de contratación o ascenso
+              </h4>
+              <p class="mb-2.5">
+                Al finalizar el candidato, la empresa recibe el informe técnico en pantalla y en PDF para conocer:
+              </p>
+              <ul class="space-y-2 rounded-xl border border-slate-900/15 bg-paper p-3.5 text-xs text-slate-700">
+                <li class="flex items-start gap-2">
+                  <span class="font-mono font-bold text-cobalt">01.</span>
+                  <span>Cómo trabaja bajo presión y su estilo conductual (<strong>Cleaver, DISC</strong>).</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="font-mono font-bold text-cobalt">02.</span>
+                  <span>Si posee perfil comercial y tolerancia al rechazo en ventas (<strong>IPV</strong>).</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="font-mono font-bold text-cobalt">03.</span>
+                  <span>Su perfil profundo de personalidad (<strong>16PF-5, Big Five</strong>).</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="font-mono font-bold text-cobalt">04.</span>
+                  <span>Su agilidad mental, lógica y resolución de problemas (<strong>Raven, Dominó, Wonderlic, Terman-Merrill</strong>).</span>
+                </li>
+              </ul>
+            </div>
           </div>
         </div>
+
+        <div class="mt-6 border-t border-slate-900/15 pt-6">
+          <a href="{% url 'assessments:register' %}" class="flex w-full items-center justify-between rounded-xl bg-ink px-4 py-3 text-xs font-semibold text-white transition-colors hover:bg-cobalt sm:text-sm">
+            <span>Registrar cuenta empresarial</span>
+            <span class="font-mono">→</span>
+          </a>
+        </div>
       </article>
-    {% endfor %}
+
+      <!-- 02 PERSONAS / EVALUADOS -->
+      <article class="flex flex-col justify-between rounded-2xl border border-slate-900/20 bg-alabaster p-7 transition-colors hover:border-ink">
+        <div>
+          <div class="mb-5 flex items-center justify-between border-b border-slate-900/15 pb-4">
+            <span class="font-serif text-5xl leading-none text-coral">02</span>
+            <span class="rounded-md border border-slate-900/15 bg-paper px-2.5 py-1 font-mono text-[11px] font-semibold text-ink">
+              USO INDIVIDUAL
+            </span>
+          </div>
+
+          <h3 class="font-sans text-xl font-extrabold text-ink">Personas / Evaluados</h3>
+          <p class="mb-5 mt-1 font-mono text-xs font-semibold uppercase tracking-wide text-coral">
+            Uso Individual y Vocacional
+          </p>
+
+          <div class="space-y-5 text-sm leading-relaxed text-slate-700">
+            <div>
+              <h4 class="mb-1 flex items-center gap-2 font-bold text-ink">
+                <span class="h-1.5 w-1.5 rounded-full bg-coral"></span>
+                Autoconocimiento y orientación profesional
+              </h4>
+              <p>
+                Cualquier persona puede registrarse y realizar pruebas para descubrir sus fortalezas cognitivas, rasgos de personalidad o qué áreas profesionales y carreras se adaptan mejor a su perfil (<strong>RIASEC / Holland</strong>).
+              </p>
+            </div>
+
+            <div>
+              <h4 class="mb-1 flex items-center gap-2 font-bold text-ink">
+                <span class="h-1.5 w-1.5 rounded-full bg-cobalt"></span>
+                Historial y respaldo
+              </h4>
+              <p>
+                Guarda sus evaluaciones en su ficha personal (<strong>Mi Ficha</strong>) y puede descargar sus informes completos en PDF en cualquier momento.
+              </p>
+            </div>
+
+            <div class="space-y-1 rounded-xl border border-slate-900/15 bg-paper p-4 text-xs text-slate-600">
+              <span class="block font-mono font-bold uppercase text-ink">Confidencialidad y Privacidad</span>
+              <p>En cuentas Invitado y Personal, tus respuestas y resultados son estrictamente privados y nunca se comparten con terceros.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 border-t border-slate-900/15 pt-6">
+          <a href="#tests" class="flex w-full items-center justify-between rounded-xl bg-coral px-4 py-3 text-xs font-semibold text-white transition-opacity hover:opacity-95 sm:text-sm">
+            <span>Explorar batería de pruebas</span>
+            <span class="font-mono">→</span>
+          </a>
+        </div>
+      </article>
+
+      <!-- 03 PSICÓLOGOS Y CONSULTORES -->
+      <article class="flex flex-col justify-between rounded-2xl border border-slate-900/20 bg-alabaster p-7 transition-colors hover:border-ink">
+        <div>
+          <div class="mb-5 flex items-center justify-between border-b border-slate-900/15 pb-4">
+            <span class="font-serif text-5xl leading-none text-ink">03</span>
+            <span class="rounded-md border border-slate-900/15 bg-paper px-2.5 py-1 font-mono text-[11px] font-semibold text-ink">
+              CLÍNICA Y CONSULTORÍA
+            </span>
+          </div>
+
+          <h3 class="font-sans text-xl font-extrabold text-ink">Psicólogos y Consultores</h3>
+          <p class="mb-5 mt-1 font-mono text-xs font-semibold uppercase tracking-wide text-slate-600">
+            Apoyo Clínico y Orientación
+          </p>
+
+          <div class="space-y-5 text-sm leading-relaxed text-slate-700">
+            <div>
+              <h4 class="mb-1 flex items-center gap-2 font-bold text-ink">
+                <span class="h-1.5 w-1.5 rounded-full bg-ink"></span>
+                Automatizar la corrección y baremación
+              </h4>
+              <p>
+                Evita tener que corregir manualmente hojas de respuesta o buscar en tablas impresas (<strong>decatipos, percentiles, rangos I–V y discrepancias</strong>), generando gráficos e interpretaciones estandarizadas listas para complementar una entrevista clínica o laboral.
+              </p>
+            </div>
+
+            <div>
+              <h4 class="mb-1 flex items-center gap-2 font-bold text-ink">
+                <span class="h-1.5 w-1.5 rounded-full bg-cobalt"></span>
+                Trazabilidad y evidencia
+              </h4>
+              <p>
+                Cada instrumento cuenta con indicadores de validez (<strong>estilos de respuesta MI/IN/AQ, consistencia por serie o suma T</strong>) y referencias bibliográficas verificables.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 border-t border-slate-900/15 pt-6">
+          <a href="{% url 'assessments:scientific_info' %}" class="flex w-full items-center justify-between rounded-xl border border-slate-900/25 bg-paper px-4 py-3 text-xs font-semibold text-ink transition-colors hover:bg-ink hover:text-white sm:text-sm">
+            <span>Ver respaldo científico y bibliografía</span>
+            <span class="font-mono">→</span>
+          </a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 3. CATÁLOGO REAL DE INSTRUMENTOS + INSPECTOR TÉCNICO -->
+<section id="tests" class="bg-alabaster py-16 lg:py-20">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="mb-8 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+      <div class="max-w-3xl">
+        <span class="mb-2 block font-mono text-xs font-bold uppercase tracking-widest text-cobalt">
+          CATÁLOGO PSICOMÉTRICO · {{ assessments|length }} INSTRUMENTOS
+        </span>
+        <h2 class="font-serif text-4xl leading-tight tracking-tight text-ink sm:text-5xl">
+          Instrumentos de Evaluación ({{ assessments|length }})
+        </h2>
+        <p class="mt-2 text-sm text-slate-700 sm:text-base">
+          Selecciona cualquier instrumento para revisar su ficha técnica o iniciar la evaluación estandarizada en línea.
+        </p>
+      </div>
+
+      <!-- Buscador -->
+      <div class="w-full lg:w-80">
+        <label for="search-instrument" class="sr-only">Buscar instrumento</label>
+        <div class="relative">
+          <svg class="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input
+            type="text"
+            id="search-instrument"
+            placeholder="Filtrar por nombre, código o área..."
+            class="w-full rounded-xl border border-slate-900/20 bg-paper py-2.5 pl-10 pr-4 text-sm text-ink focus:border-cobalt focus:outline-none"
+          />
+        </div>
+      </div>
+    </div>
+
+    <!-- Filtros de Categoría -->
+    <div class="mb-6 flex flex-wrap items-center gap-2" id="catalog-filters">
+      <button type="button" data-filter="all" class="cat-filter-btn rounded-xl bg-ink px-3.5 py-2 font-mono text-xs font-semibold text-white transition-colors cursor-pointer">
+        TODOS ({{ assessments|length }})
+      </button>
+      <button type="button" data-filter="personality" class="cat-filter-btn rounded-xl border border-slate-900/15 bg-paper px-3.5 py-2 font-mono text-xs font-semibold text-ink transition-colors hover:border-ink cursor-pointer">
+        PERSONALIDAD Y CONDUCTA
+      </button>
+      <button type="button" data-filter="cognitive" class="cat-filter-btn rounded-xl border border-slate-900/15 bg-paper px-3.5 py-2 font-mono text-xs font-semibold text-ink transition-colors hover:border-ink cursor-pointer">
+        COGNITIVAS / INTELIGENCIA
+      </button>
+    </div>
+
+    <!-- Layout Maestro: Tabla de Instrumentos (8 cols) + Inspector Lateral (4 cols) -->
+    <div class="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
+      <div class="overflow-hidden rounded-2xl border border-slate-900/20 bg-paper shadow-2xs lg:col-span-8">
+        <div class="overflow-x-auto">
+          <table class="w-full border-collapse text-left">
+            <thead>
+              <tr class="border-b border-slate-800 bg-ink font-mono text-[11px] uppercase tracking-wider text-slate-200">
+                <th class="px-4 py-3.5 font-semibold">Instrumento</th>
+                <th class="px-3 py-3.5 font-semibold">Área</th>
+                <th class="hidden px-4 py-3.5 font-semibold sm:table-cell">Extensión</th>
+                <th class="px-4 py-3.5 text-right font-semibold">Acción</th>
+              </tr>
+            </thead>
+            <tbody id="instruments-table-body" class="divide-y divide-slate-900/10 text-sm">
+              {% for item in assessments %}
+                <tr
+                  class="assessment-row cursor-pointer transition-colors hover:bg-alabaster/80 {% if forloop.first %}bg-cobalt/[0.06]{% endif %}"
+                  data-category="{{ item.category }}"
+                  data-slug="{{ item.slug }}"
+                  data-title="{{ item.title }}"
+                  data-description="{{ item.description }}"
+                  data-questions="{{ item.question_count }}"
+                  data-minutes="{{ item.estimated_minutes }}"
+                  data-test-type="{{ item.test_type }}"
+                  data-url="{% url 'assessments:take_assessment' item.slug %}"
+                >
+                  <td class="px-4 py-4 align-top">
+                    <div class="flex items-start gap-2">
+                      <span class="row-dot mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-cobalt {% if not forloop.first %}hidden{% endif %}"></span>
+                      <div>
+                        <p class="font-sans font-bold text-ink">{{ item.title }}</p>
+                        <p class="mt-1 line-clamp-2 text-xs leading-relaxed text-slate-600">{{ item.description }}</p>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-3 py-4 align-top">
+                    {% if item.category == 'personality' %}
+                      <span class="inline-block rounded border border-slate-900/20 bg-alabaster px-2 py-0.5 font-mono text-[11px] font-semibold text-ink">
+                        Personalidad
+                      </span>
+                    {% elif item.category == 'cognitive' %}
+                      <span class="inline-block rounded border border-cobalt/30 bg-cobalt/10 px-2 py-0.5 font-mono text-[11px] font-semibold text-cobalt">
+                        Cognitivo
+                      </span>
+                    {% else %}
+                      <span class="inline-block rounded border border-coral/40 bg-coral/15 px-2 py-0.5 font-mono text-[11px] font-semibold text-ink">
+                        Proyectivo
+                      </span>
+                    {% endif %}
+                  </td>
+                  <td class="hidden px-4 py-4 align-top font-mono text-xs text-slate-700 sm:table-cell whitespace-nowrap">
+                    {{ item.question_count }} ítems<br />
+                    <span class="text-slate-500">~{{ item.estimated_minutes }} min</span>
+                  </td>
+                  <td class="px-4 py-4 text-right align-top whitespace-nowrap" onclick="event.stopPropagation()">
+                    <a
+                      href="{% url 'assessments:take_assessment' item.slug %}"
+                      class="inline-block rounded-lg bg-ink px-3 py-1.5 font-mono text-[11px] font-semibold text-white transition-colors hover:bg-cobalt"
+                    >
+                      Iniciar Evaluación →
+                    </a>
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+
+        <div id="empty-search-state" class="hidden px-4 py-12 text-center">
+          <p class="font-sans text-sm font-bold text-ink">Sin coincidencias en la batería psicométrica.</p>
+          <p class="mt-1 text-xs text-slate-500">Prueba buscando por nombre o categoría (Otis, Big Five, Cleaver, DISC, Raven, 16PF).</p>
+        </div>
+      </div>
+
+      <!-- Panel Lateral: Ficha Técnica Activa -->
+      <aside class="sticky top-24 rounded-2xl border border-slate-900/20 bg-paper p-6 shadow-2xs lg:col-span-4">
+        <div class="mb-4 flex items-center justify-between border-b border-slate-900/15 pb-3.5">
+          <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-slate-500">
+            FICHA TÉCNICA ACTIVA
+          </span>
+          <span id="inspector-slug" class="rounded bg-ink px-2.5 py-0.5 font-mono text-xs font-semibold text-white">
+            {% if assessments %}{{ assessments.0.slug }}{% endif %}
+          </span>
+        </div>
+
+        <h3 id="inspector-title" class="font-serif text-3xl leading-tight text-ink">
+          {% if assessments %}{{ assessments.0.title }}{% endif %}
+        </h3>
+        <p id="inspector-category" class="mb-4 mt-1 font-mono text-xs font-semibold uppercase text-cobalt">
+          {% if assessments %}{{ assessments.0.get_category_display|default:assessments.0.category }}{% endif %}
+        </p>
+
+        <div class="space-y-4 text-xs leading-relaxed text-slate-700">
+          <div class="rounded-xl border border-slate-900/15 bg-alabaster p-3.5">
+            <span class="mb-1 block font-mono font-bold uppercase text-ink">Descripción Clínica</span>
+            <p id="inspector-description">{% if assessments %}{{ assessments.0.description }}{% endif %}</p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 font-mono text-[11px]">
+            <div class="rounded-lg border border-slate-900/15 bg-alabaster p-2.5">
+              <span class="block text-slate-500">Extensión</span>
+              <span id="inspector-questions" class="font-bold text-ink">{% if assessments %}{{ assessments.0.question_count }} preguntas{% endif %}</span>
+            </div>
+            <div class="rounded-lg border border-slate-900/15 bg-alabaster p-2.5">
+              <span class="block text-slate-500">Duración est.</span>
+              <span id="inspector-minutes" class="font-bold text-cobalt">{% if assessments %}~{{ assessments.0.estimated_minutes }} min{% endif %}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-5 border-t border-slate-900/15 pt-5">
+          {% if assessments %}
+            <a
+              id="inspector-run-link"
+              href="{% url 'assessments:take_assessment' assessments.0.slug %}"
+              class="flex w-full items-center justify-center gap-2 rounded-xl bg-cobalt px-4 py-3 text-xs font-semibold text-white shadow-2xs transition-colors hover:bg-ink sm:text-sm"
+            >
+              <span>Iniciar Evaluación Estandarizada</span>
+              <span class="font-mono">→</span>
+            </a>
+          {% endif %}
+        </div>
+      </aside>
+    </div>
   </div>
 </section>
 
 {% if request.user.is_authenticated and recent_attempts %}
-<section class="mx-auto max-w-6xl px-4 pt-10 sm:px-6">
-  <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+<section class="mx-auto max-w-7xl px-4 pt-10 sm:px-6 lg:px-8">
+  <div class="rounded-2xl border border-slate-900/20 bg-paper p-6 shadow-2xs">
     <div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
       <div>
-        <h2 class="text-base font-bold text-slate-900">Historial de la Sesión Actual</h2>
+        <h2 class="font-sans text-base font-bold text-ink">Historial de la Sesión Actual</h2>
         <p class="text-xs text-slate-500">Acceso directo a los informes clínicos generados recientemente.</p>
       </div>
-      <span class="font-mono text-xs text-slate-400">{{ recent_attempts|length }} registro(s)</span>
+      <span class="font-mono text-xs text-slate-500">{{ recent_attempts|length }} registro(s)</span>
     </div>
     <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
       {% for attempt in recent_attempts %}
         <a
           href="{% url 'assessments:attempt_result' attempt.id %}"
-          class="flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-3 hover:border-teal-400 hover:bg-teal-50/40 transition"
+          class="flex items-center justify-between rounded-xl border border-slate-900/15 bg-alabaster px-4 py-3 transition-colors hover:border-cobalt hover:bg-white"
         >
           <div class="min-w-0">
-            <p class="truncate text-sm font-semibold text-slate-800">{{ attempt.assessment.title }}</p>
+            <p class="truncate text-sm font-semibold text-ink">{{ attempt.assessment.title }}</p>
             <p class="mt-0.5 font-mono text-xs text-slate-500">{{ attempt.summary_code }} · {{ attempt.completed_at|date:"d/m/Y H:i" }}</p>
           </div>
-          <span class="ml-3 shrink-0 text-xs font-semibold text-teal-700">Ver informe →</span>
+          <span class="ml-3 shrink-0 font-mono text-xs font-semibold text-cobalt">Ver informe →</span>
         </a>
       {% endfor %}
     </div>
@@ -301,45 +605,188 @@
 {% endif %}
 
 <script>
+  const TELEMETRY_PRESETS = {
+    gerencia: {
+      title: 'Cleaver: Natural (T) vs Presión (L)',
+      badge: 'D+ / C+',
+      tCurve: [82, 55, 45, 86],
+      lCurve: [88, 48, 42, 91],
+      disc: [84, 56, 44, 88],
+      percentile: 'P88 · Decatipo 8',
+      summary: 'Alto empuje ejecutivo (D+) y apego normativo (C+) con estabilidad operativa bajo presión.',
+    },
+    comercial: {
+      title: 'IPV & DISC: Disposición Venta (DGV)',
+      badge: 'I+ / D+',
+      tCurve: [78, 92, 52, 48],
+      lCurve: [84, 89, 46, 50],
+      disc: [78, 92, 52, 48],
+      percentile: 'P91 · Decatipo 9',
+      summary: 'Alta receptividad interpersonal (R), agresividad comercial (A) y tolerancia al rechazo.',
+    },
+    analitico: {
+      title: 'Raven SPM & Dominó: Factor G',
+      badge: 'RANGO V',
+      tCurve: [64, 44, 76, 94],
+      lCurve: [68, 42, 78, 96],
+      disc: [64, 42, 76, 95],
+      percentile: 'P95 · Decatipo 9',
+      summary: 'Abstracción lógica no verbal superior, precisión sistemática y consistencia por serie.',
+    },
+  };
+
+  let telemetryChart = null;
+
+  function setTelemetryPreset(key) {
+    const data = TELEMETRY_PRESETS[key];
+    if (!data) return;
+
+    document.querySelectorAll('.preset-btn').forEach((btn) => {
+      btn.classList.remove('bg-cobalt', 'text-white', 'font-semibold');
+      btn.classList.add('text-slate-300');
+    });
+    const activeBtn = document.getElementById(`preset-${key}`);
+    if (activeBtn) {
+      activeBtn.classList.add('bg-cobalt', 'text-white', 'font-semibold');
+      activeBtn.classList.remove('text-slate-300');
+    }
+
+    document.getElementById('telemetry-curve-title').textContent = data.title;
+    document.getElementById('telemetry-code-badge').textContent = data.badge;
+    document.getElementById('telemetry-percentile').textContent = data.percentile;
+    document.getElementById('telemetry-summary').textContent = data.summary;
+
+    document.getElementById('disc-bar-d').style.height = `${data.disc[0]}%`;
+    document.getElementById('disc-bar-i').style.height = `${data.disc[1]}%`;
+    document.getElementById('disc-bar-s').style.height = `${data.disc[2]}%`;
+    document.getElementById('disc-bar-c').style.height = `${data.disc[3]}%`;
+
+    if (telemetryChart) {
+      telemetryChart.data.datasets[0].data = data.tCurve;
+      telemetryChart.data.datasets[1].data = data.lCurve;
+      telemetryChart.update();
+    }
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
-    // Single-open accordion in Hero Resumen de Instrumentos
-    const accGroups = document.querySelectorAll('#hero-accordion .acc-group');
-    accGroups.forEach((group) => {
-      const toggle = group.querySelector('.acc-toggle');
-      const panel = group.querySelector('.acc-panel');
-      const chevron = group.querySelector('.acc-chevron');
-      if (!toggle || !panel) return;
-      toggle.addEventListener('click', () => {
-        const isOpen = !panel.classList.contains('hidden');
-        accGroups.forEach((other) => {
-          other.querySelector('.acc-panel')?.classList.add('hidden');
-          other.querySelector('.acc-toggle')?.setAttribute('aria-expanded', 'false');
-          other.querySelector('.acc-chevron')?.classList.remove('rotate-180');
+    const canvas = document.getElementById('telemetryCurvesChart');
+    if (canvas && typeof Chart !== 'undefined') {
+      const preset = TELEMETRY_PRESETS.gerencia;
+      telemetryChart = new Chart(canvas.getContext('2d'), {
+        type: 'line',
+        data: {
+          labels: ['Empuje (D)', 'Influencia (I)', 'Constancia (S)', 'Apego (C)'],
+          datasets: [
+            {
+              label: 'Natural (T)',
+              data: preset.tCurve,
+              borderColor: '#0F172A',
+              backgroundColor: 'rgba(15, 23, 42, 0.06)',
+              borderWidth: 2,
+              tension: 0.35,
+              pointRadius: 3.5,
+              pointBackgroundColor: '#0F172A',
+            },
+            {
+              label: 'Presión (L)',
+              data: preset.lCurve,
+              borderColor: '#2563EB',
+              backgroundColor: 'rgba(37, 99, 235, 0.08)',
+              borderWidth: 2,
+              borderDash: [4, 3],
+              tension: 0.35,
+              pointRadius: 3.5,
+              pointBackgroundColor: '#2563EB',
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            y: {
+              min: 20,
+              max: 100,
+              ticks: { font: { family: 'JetBrains Mono', size: 9 }, color: '#64748B' },
+              grid: { color: '#E2E8F0' },
+            },
+            x: {
+              ticks: { font: { family: 'JetBrains Mono', size: 10, weight: '600' }, color: '#0F172A' },
+              grid: { display: false },
+            },
+          },
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: { boxWidth: 10, font: { family: 'JetBrains Mono', size: 10 }, color: '#334155' },
+            },
+          },
+        },
+      });
+    }
+
+    const rows = document.querySelectorAll('.assessment-row');
+    const buttons = document.querySelectorAll('.cat-filter-btn');
+    const searchInput = document.getElementById('search-instrument');
+    const emptyState = document.getElementById('empty-search-state');
+    let currentFilter = 'all';
+    let currentQuery = '';
+
+    function applyCatalogFilters() {
+      let visibleCount = 0;
+      rows.forEach((row) => {
+        const cat = row.dataset.category;
+        const text = `${row.dataset.title} ${row.dataset.slug} ${row.dataset.description}`.toLowerCase();
+        const matchesCat = currentFilter === 'all' || cat === currentFilter;
+        const matchesQuery = !currentQuery || text.includes(currentQuery);
+        const visible = matchesCat && matchesQuery;
+        row.classList.toggle('hidden', !visible);
+        if (visible) visibleCount++;
+      });
+      if (emptyState) {
+        emptyState.classList.toggle('hidden', visibleCount > 0);
+      }
+    }
+
+    rows.forEach((row) => {
+      row.addEventListener('click', () => {
+        rows.forEach((r) => {
+          r.classList.remove('bg-cobalt/[0.06]');
+          r.querySelector('.row-dot')?.classList.add('hidden');
         });
-        if (!isOpen) {
-          panel.classList.remove('hidden');
-          toggle.setAttribute('aria-expanded', 'true');
-          chevron?.classList.add('rotate-180');
-        }
+        row.classList.add('bg-cobalt/[0.06]');
+        row.querySelector('.row-dot')?.classList.remove('hidden');
+
+        document.getElementById('inspector-slug').textContent = row.dataset.slug;
+        document.getElementById('inspector-title').textContent = row.dataset.title;
+        document.getElementById('inspector-category').textContent =
+          row.dataset.category === 'cognitive' ? 'Área Cognitiva / Factor G' : 'Personalidad y Conducta';
+        document.getElementById('inspector-description').textContent = row.dataset.description;
+        document.getElementById('inspector-questions').textContent = `${row.dataset.questions} preguntas`;
+        document.getElementById('inspector-minutes').textContent = `~${row.dataset.minutes} min`;
+        document.getElementById('inspector-run-link').setAttribute('href', row.dataset.url);
       });
     });
 
-    const buttons = document.querySelectorAll('.cat-filter-btn');
-    const cards = document.querySelectorAll('.assessment-card');
     buttons.forEach((btn) => {
       btn.addEventListener('click', () => {
-        const filter = btn.dataset.filter;
+        currentFilter = btn.dataset.filter;
         buttons.forEach((b) => {
           const active = b === btn;
           b.className = active
-            ? 'cat-filter-btn rounded-xl bg-teal-700 px-3.5 py-1.5 text-xs font-semibold text-white transition cursor-pointer'
-            : 'cat-filter-btn rounded-xl border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50 transition cursor-pointer';
+            ? 'cat-filter-btn rounded-xl bg-ink px-3.5 py-2 font-mono text-xs font-semibold text-white transition-colors cursor-pointer'
+            : 'cat-filter-btn rounded-xl border border-slate-900/15 bg-paper px-3.5 py-2 font-mono text-xs font-semibold text-ink transition-colors hover:border-ink cursor-pointer';
         });
-        cards.forEach((card) => {
-          card.classList.toggle('hidden', filter !== 'all' && card.dataset.category !== filter);
-        });
+        applyCatalogFilters();
       });
     });
+
+    if (searchInput) {
+      searchInput.addEventListener('input', (e) => {
+        currentQuery = e.target.value.toLowerCase().trim();
+        applyCatalogFilters();
+      });
+    }
   });
 </script>
 {% endblock %}
